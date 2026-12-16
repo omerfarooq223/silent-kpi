@@ -1,0 +1,31 @@
+# Excluded from version control
+paper/
+research/data/
+AGENTS.md
+PLAN.md
+Datawarehouse Proposal.pdf
+Supervisor_Defense_Brief.pdf
+research/experiments/check_prose_audit.py
+research/experiments/check_latex_refs.py
+research/experiments/export_tikz.py
+
+# Python / uv environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# DuckDB / scratch artifacts
+*.duckdb
+*.duckdb.wal
+*.tmp
+*.log
+
+# OS / IDE files
+.DS_Store
+.vscode/
+.idea/

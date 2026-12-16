@@ -1,0 +1,20 @@
+[project]
+name = "silentkpi"
+version = "0.1.0"
+description = "Constraint-Guided Stress Testing of BI Data-Quality Controls Under Compensating Errors"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "duckdb>=1.2.0",
+    "numpy>=2.0.0",
+    "ortools>=9.11.0",
+    "pandas>=2.2.0",
+    "pyarrow>=18.0.0",
+    "pytest>=8.3.0",
+    "scipy>=1.14.0",
+    "z3-solver>=4.13.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["research"]
+pythonpath = ["."]
