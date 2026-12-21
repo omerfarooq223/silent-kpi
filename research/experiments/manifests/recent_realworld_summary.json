@@ -1,0 +1,207 @@
+{
+  "system_info": "Darwin arm64 | Python 3.12.13 | DuckDB 2.0.1 | OR-Tools 9.15.6755",
+  "total_wall_sec": 1592.76,
+  "total_main_runs": 350,
+  "paired_v1_vs_v2": {
+    "n_pairs": 70,
+    "v1_success_rate": 0.0714,
+    "v1_success_count": 5,
+    "v2_success_rate": 1.0,
+    "v2_success_count": 70,
+    "mcnemar_exact_p": 5.421010862427522e-20,
+    "v1_median_time_sec": 8.1825,
+    "v1_iqr_time_sec": 0.3585,
+    "v2_median_time_sec": 0.4519,
+    "v2_iqr_time_sec": 0.429,
+    "raw_median_speedup": 18.01,
+    "raw_speedup_ci95": [
+      15.6662,
+      21.9219
+    ],
+    "capped_median_speedup": 17.71,
+    "capped_speedup_ci95": [
+      15.5819,
+      21.5739
+    ],
+    "wilcoxon_p": 3.559469460061398e-13,
+    "rank_biserial_r": 1.0,
+    "v1_wins": 0,
+    "v2_wins": 70
+  },
+  "by_dataset_paired": {
+    "nyc_tlc": {
+      "n_pairs": 40,
+      "v1_success_rate": 0.125,
+      "v1_success_count": 5,
+      "v2_success_rate": 1.0,
+      "v2_success_count": 40,
+      "mcnemar_exact_p": 5.820766091346741e-11,
+      "v1_median_time_sec": 8.1775,
+      "v1_iqr_time_sec": 0.3138,
+      "v2_median_time_sec": 0.4769,
+      "v2_iqr_time_sec": 0.5878,
+      "raw_median_speedup": 17.13,
+      "raw_speedup_ci95": [
+        13.0463,
+        21.5193
+      ],
+      "capped_median_speedup": 16.77,
+      "capped_speedup_ci95": [
+        12.5074,
+        21.5193
+      ],
+      "wilcoxon_p": 1.8189894035458565e-12,
+      "rank_biserial_r": 1.0,
+      "v1_wins": 0,
+      "v2_wins": 40
+    },
+    "uk_land_registry": {
+      "n_pairs": 30,
+      "v1_success_rate": 0.0,
+      "v1_success_count": 0,
+      "v2_success_rate": 1.0,
+      "v2_success_count": 30,
+      "mcnemar_exact_p": 1.862645149230957e-09,
+      "v1_median_time_sec": 8.2052,
+      "v1_iqr_time_sec": 5.4641,
+      "v2_median_time_sec": 0.3784,
+      "v2_iqr_time_sec": 0.2602,
+      "raw_median_speedup": 22.28,
+      "raw_speedup_ci95": [
+        16.4404,
+        29.4419
+      ],
+      "capped_median_speedup": 21.15,
+      "capped_speedup_ci95": [
+        16.362,
+        24.3315
+      ],
+      "wilcoxon_p": 1.862645149230957e-09,
+      "rank_biserial_r": 1.0,
+      "v1_wins": 0,
+      "v2_wins": 30
+    }
+  },
+  "r3_opt_gap": [
+    {
+      "workload_id": "nyc_shift_26",
+      "n_rows": 97518,
+      "n_pairs": 10,
+      "proj_succ": 10,
+      "v2_succ": 10,
+      "zero_gap_count": 10,
+      "max_gap": 0,
+      "proj_med_sec": 0.15577249999999998,
+      "v2_med_sec": 0.1312875,
+      "med_cost": 4.0
+    },
+    {
+      "workload_id": "uk_scd2",
+      "n_rows": 169662,
+      "n_pairs": 10,
+      "proj_succ": 10,
+      "v2_succ": 10,
+      "zero_gap_count": 10,
+      "max_gap": 0,
+      "proj_med_sec": 2.1632555,
+      "v2_med_sec": 0.2294525,
+      "med_cost": 2.0
+    },
+    {
+      "workload_id": "uk_shift",
+      "n_rows": 169662,
+      "n_pairs": 10,
+      "proj_succ": 10,
+      "v2_succ": 10,
+      "zero_gap_count": 10,
+      "max_gap": 0,
+      "proj_med_sec": 0.2521565,
+      "v2_med_sec": 0.2152995,
+      "med_cost": 7.0
+    }
+  ],
+  "r5_longitudinal": [
+    {
+      "benchmark": "nyc_tlc",
+      "n_transitions": 10,
+      "static_fp_rate": 0.9,
+      "static_fp_count": 9,
+      "adaptive_fp_rate": 0.9,
+      "adaptive_fp_count": 9,
+      "median_rel_shift": 0.09885,
+      "max_rel_shift": 0.2009,
+      "median_adaptive_band": 0.047549999999999995
+    },
+    {
+      "benchmark": "uk_land_registry",
+      "n_transitions": 50,
+      "static_fp_rate": 0.78,
+      "static_fp_count": 39,
+      "adaptive_fp_rate": 0.24,
+      "adaptive_fp_count": 12,
+      "median_rel_shift": 0.04685,
+      "max_rel_shift": 0.2863,
+      "median_adaptive_band": 0.1061
+    }
+  ],
+  "walkthroughs": {
+    "nyc_full_1m": {
+      "target_group": "230_Times_Sq_Theatre_District",
+      "compare_group": "236_Upper_East_Side_North",
+      "clean_target": 25246468.0,
+      "clean_compare": 25070039.0,
+      "dirty_target": 25155754.0,
+      "dirty_compare": 25160753.0,
+      "max_h_diff": 0,
+      "solve_sec": 1.5718,
+      "edit_cost": 3,
+      "edits": [
+        {
+          "row_id": 742880,
+          "orig_store": "230_Times_Sq_Theatre_District",
+          "new_store": "236_Upper_East_Side_North",
+          "date_key": 20251226,
+          "category": "RC4",
+          "sales_cents": 37578
+        },
+        {
+          "row_id": 748189,
+          "orig_store": "230_Times_Sq_Theatre_District",
+          "new_store": "236_Upper_East_Side_North",
+          "date_key": 20251227,
+          "category": "RC4",
+          "sales_cents": 26917
+        },
+        {
+          "row_id": 653139,
+          "orig_store": "230_Times_Sq_Theatre_District",
+          "new_store": "236_Upper_East_Side_North",
+          "date_key": 20251215,
+          "category": "RC5",
+          "sales_cents": 26219
+        }
+      ]
+    },
+    "uk_full_1m": {
+      "target_group": "SURREY",
+      "compare_group": "ESSEX",
+      "clean_target": 1021417581.0,
+      "clean_compare": 1019798242.0,
+      "dirty_target": 999457581.0,
+      "dirty_compare": 1041758242.0,
+      "max_h_diff": 0,
+      "solve_sec": 1.153,
+      "edit_cost": 1,
+      "edits": [
+        {
+          "row_id": 997549,
+          "orig_store": "SURREY",
+          "new_store": "ESSEX",
+          "date_key": 20251219,
+          "category": "Other",
+          "sales_cents": 21960000
+        }
+      ]
+    }
+  }
+}

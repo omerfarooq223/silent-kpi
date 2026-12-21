@@ -1,0 +1,58 @@
+{
+  "mixed": [
+    {
+      "workload": "nyc_mixed",
+      "reass_succ": 1.0,
+      "reass_med_c": 3.0,
+      "shift_succ": 1.0,
+      "shift_med_c": 6.0,
+      "v1j_succ": 0.0,
+      "v1j_med_sec": 8.6896,
+      "v2j_succ": 1.0,
+      "v2j_med_sec": 0.1507,
+      "v2j_med_c": 3.0
+    },
+    {
+      "workload": "uk_mixed",
+      "reass_succ": 1.0,
+      "reass_med_c": 1.0,
+      "shift_succ": 0.0,
+      "shift_med_c": NaN,
+      "v1j_succ": 0.0,
+      "v1j_med_sec": 8.6316,
+      "v2j_succ": 1.0,
+      "v2j_med_sec": 0.2121,
+      "v2j_med_c": 1.0
+    }
+  ],
+  "mixed_ops_used": {
+    "nyc_mixed|reassign_store": 5,
+    "uk_mixed|reassign_store": 5
+  },
+  "rq4_zero_retune": {
+    "n_faults": 30,
+    "det_3rule_count": 20,
+    "det_4rule_count": 30,
+    "by_mechanism": {
+      "date_shift": {
+        "n": 10,
+        "det_3rule": 0,
+        "det_4rule": 10
+      },
+      "dup_omit": {
+        "n": 10,
+        "det_3rule": 10,
+        "det_4rule": 10
+      },
+      "reassign_store": {
+        "n": 10,
+        "det_3rule": 10,
+        "det_4rule": 10
+      }
+    },
+    "n_benign": 20,
+    "fp_3rule_count": 5,
+    "fp_4rule_count": 5,
+    "median_4rule_sec": 0.037719
+  }
+}

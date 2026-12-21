@@ -1,0 +1,61 @@
+benchmark,store_id,month,prev_share,cur_share,rel_shift_prev,adaptive_band,static_fp,adaptive_fp
+nyc_tlc,132_JFK_Airport,202512,0.11858,0.09475,0.2009,0.0513,True,True
+nyc_tlc,132_JFK_Airport,202601,0.09475,0.10443,0.1021,0.1044,True,True
+nyc_tlc,138_LaGuardia_Airport,202512,0.06993,0.05815,0.1684,0.025,True,True
+nyc_tlc,138_LaGuardia_Airport,202601,0.05815,0.05259,0.0956,0.0424,True,True
+nyc_tlc,161_Midtown_Center,202512,0.04163,0.03617,0.131,0.0438,True,True
+nyc_tlc,161_Midtown_Center,202601,0.03617,0.03596,0.0058,0.089,False,True
+nyc_tlc,237_Upper_East_Side_South,202512,0.03746,0.03342,0.1078,0.0392,True,True
+nyc_tlc,237_Upper_East_Side_South,202601,0.03342,0.03124,0.0652,0.0795,True,True
+nyc_tlc,230_Times_Sq_Theatre_District,202512,0.03282,0.03073,0.0637,0.0774,True,False
+nyc_tlc,230_Times_Sq_Theatre_District,202601,0.03073,0.02861,0.0689,0.0422,True,True
+uk_land_registry,GREATER LONDON,202503,0.22357,0.23256,0.0402,0.0735,True,False
+uk_land_registry,GREATER LONDON,202504,0.23256,0.21338,0.0825,0.029,True,True
+uk_land_registry,GREATER LONDON,202505,0.21338,0.20933,0.019,0.0739,False,True
+uk_land_registry,GREATER LONDON,202506,0.20933,0.2065,0.0135,0.1368,False,False
+uk_land_registry,GREATER LONDON,202507,0.2065,0.22016,0.0662,0.1451,True,False
+uk_land_registry,GREATER LONDON,202508,0.22016,0.20909,0.0503,0.1476,True,False
+uk_land_registry,GREATER LONDON,202509,0.20909,0.25003,0.1958,0.1047,True,True
+uk_land_registry,GREATER LONDON,202510,0.25003,0.21199,0.1521,0.1509,True,False
+uk_land_registry,GREATER LONDON,202511,0.21199,0.20158,0.0491,0.1047,True,False
+uk_land_registry,GREATER LONDON,202512,0.20158,0.19362,0.0395,0.0968,True,False
+uk_land_registry,GREATER MANCHESTER,202503,0.03398,0.03435,0.0107,0.1075,False,False
+uk_land_registry,GREATER MANCHESTER,202504,0.03435,0.04268,0.2425,0.0322,True,True
+uk_land_registry,GREATER MANCHESTER,202505,0.04268,0.0338,0.208,0.1192,True,False
+uk_land_registry,GREATER MANCHESTER,202506,0.0338,0.03285,0.028,0.0322,True,True
+uk_land_registry,GREATER MANCHESTER,202507,0.03285,0.033,0.0046,0.0661,False,False
+uk_land_registry,GREATER MANCHESTER,202508,0.033,0.03431,0.0395,0.0706,True,False
+uk_land_registry,GREATER MANCHESTER,202509,0.03431,0.03298,0.0386,0.0595,True,False
+uk_land_registry,GREATER MANCHESTER,202510,0.03298,0.03634,0.1019,0.0706,True,True
+uk_land_registry,GREATER MANCHESTER,202511,0.03634,0.03722,0.024,0.0795,False,True
+uk_land_registry,GREATER MANCHESTER,202512,0.03722,0.03878,0.0419,0.0882,True,True
+uk_land_registry,SURREY,202503,0.03449,0.03454,0.0014,0.1938,False,False
+uk_land_registry,SURREY,202504,0.03454,0.02982,0.1367,0.025,True,True
+uk_land_registry,SURREY,202505,0.02982,0.03055,0.0245,0.2052,False,False
+uk_land_registry,SURREY,202506,0.03055,0.03045,0.0033,0.3431,False,False
+uk_land_registry,SURREY,202507,0.03045,0.03673,0.2064,0.1888,True,False
+uk_land_registry,SURREY,202508,0.03673,0.03553,0.0328,0.3431,True,False
+uk_land_registry,SURREY,202509,0.03553,0.03409,0.0405,0.2687,True,False
+uk_land_registry,SURREY,202510,0.03409,0.03199,0.0615,0.1947,True,False
+uk_land_registry,SURREY,202511,0.03199,0.03415,0.0676,0.2074,True,False
+uk_land_registry,SURREY,202512,0.03415,0.03072,0.1006,0.1899,True,False
+uk_land_registry,ESSEX,202503,0.03597,0.03479,0.0327,0.2709,True,False
+uk_land_registry,ESSEX,202504,0.03479,0.02483,0.2863,0.1016,True,True
+uk_land_registry,ESSEX,202505,0.02483,0.02807,0.1306,0.2758,True,False
+uk_land_registry,ESSEX,202506,0.02807,0.0321,0.1437,0.4778,True,False
+uk_land_registry,ESSEX,202507,0.0321,0.03312,0.0315,0.3245,True,False
+uk_land_registry,ESSEX,202508,0.03312,0.03281,0.0092,0.2508,False,False
+uk_land_registry,ESSEX,202509,0.03281,0.02982,0.0913,0.2209,True,False
+uk_land_registry,ESSEX,202510,0.02982,0.0319,0.0699,0.2139,True,False
+uk_land_registry,ESSEX,202511,0.0319,0.03286,0.03,0.1959,True,False
+uk_land_registry,ESSEX,202512,0.03286,0.03067,0.0666,0.1958,True,False
+uk_land_registry,KENT,202503,0.03081,0.03218,0.0446,0.0269,True,True
+uk_land_registry,KENT,202504,0.03218,0.02717,0.1556,0.0533,True,True
+uk_land_registry,KENT,202505,0.02717,0.03007,0.1065,0.0663,True,False
+uk_land_registry,KENT,202506,0.03007,0.02874,0.0443,0.072,True,False
+uk_land_registry,KENT,202507,0.02874,0.03171,0.1034,0.1295,True,False
+uk_land_registry,KENT,202508,0.03171,0.03059,0.0352,0.0877,True,False
+uk_land_registry,KENT,202509,0.03059,0.02995,0.0209,0.0818,False,False
+uk_land_registry,KENT,202510,0.02995,0.03145,0.05,0.0758,True,False
+uk_land_registry,KENT,202511,0.03145,0.03132,0.004,0.0732,False,False
+uk_land_registry,KENT,202512,0.03132,0.02926,0.0661,0.072,True,False

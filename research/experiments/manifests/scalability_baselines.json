@@ -1,0 +1,87 @@
+{
+  "wall_sec": 514.24,
+  "million_row_baselines": [
+    {
+      "workload_id": "nyc_full_1m",
+      "variant": "V1+DepProj",
+      "succ_rate": 0.0,
+      "med_sec": 10.2132,
+      "vars": 0,
+      "med_cost": NaN
+    },
+    {
+      "workload_id": "nyc_full_1m",
+      "variant": "V1+DepProj+CapPrune",
+      "succ_rate": 0.0,
+      "med_sec": 10.6053,
+      "vars": 0,
+      "med_cost": NaN
+    },
+    {
+      "workload_id": "nyc_full_1m",
+      "variant": "V1+DepProj+Hints",
+      "succ_rate": 0.0,
+      "med_sec": 9.4811,
+      "vars": 0,
+      "med_cost": NaN
+    },
+    {
+      "workload_id": "nyc_full_1m",
+      "variant": "V2",
+      "succ_rate": 1.0,
+      "med_sec": 1.5885,
+      "vars": 10200,
+      "med_cost": 3.0
+    },
+    {
+      "workload_id": "uk_full_1m",
+      "variant": "V1+DepProj",
+      "succ_rate": 0.0,
+      "med_sec": 25.5615,
+      "vars": 912927,
+      "med_cost": NaN
+    },
+    {
+      "workload_id": "uk_full_1m",
+      "variant": "V1+DepProj+CapPrune",
+      "succ_rate": 0.0,
+      "med_sec": 28.1846,
+      "vars": 912927,
+      "med_cost": NaN
+    },
+    {
+      "workload_id": "uk_full_1m",
+      "variant": "V1+DepProj+Hints",
+      "succ_rate": 0.0,
+      "med_sec": 9.6744,
+      "vars": 0,
+      "med_cost": NaN
+    },
+    {
+      "workload_id": "uk_full_1m",
+      "variant": "V2",
+      "succ_rate": 1.0,
+      "med_sec": 1.1886,
+      "vars": 4520,
+      "med_cost": 1.0
+    }
+  ],
+  "count_preserving_swap": {
+    "hi_jan_row": {
+      "row_id": 784938,
+      "date_key": 20260102,
+      "sales_cents": 18291
+    },
+    "lo_dec_row": {
+      "row_id": 765014,
+      "date_key": 20251230,
+      "sales_cents": 176
+    },
+    "net_jan_revenue_drop_cents": 18115,
+    "duckdb_verified_witness": true,
+    "max_h_diff": 0,
+    "det_3rule": false,
+    "det_4rule_flux": false,
+    "evaded_all_4_guards": true
+  }
+}

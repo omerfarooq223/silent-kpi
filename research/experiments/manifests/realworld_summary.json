@@ -1,0 +1,64 @@
+{
+  "system_info": "Darwin arm64 | Python 3.12.13 | DuckDB 2.0.1 | OR-Tools 9.15.6755",
+  "total_wall_sec": 789.54,
+  "total_runs": 220,
+  "paired_v1_vs_v2": {
+    "n_pairs": 55,
+    "v1_success_rate": 0.5818181818181818,
+    "v2_success_rate": 1.0,
+    "v1_median_time_sec": 7.415591,
+    "v1_iqr_time_sec": 2.4682055,
+    "v2_median_time_sec": 0.081936,
+    "v2_iqr_time_sec": 0.057398500000000005,
+    "median_speedup": 75.57852407142319,
+    "iqr_speedup": 53.471242797890284,
+    "wilcoxon_p": 5.5380757730678676e-11
+  },
+  "by_dataset_paired": {
+    "olist": {
+      "n_pairs": 35,
+      "v1_success_rate": 0.7714285714285715,
+      "v2_success_rate": 1.0,
+      "v1_median_time_sec": 6.102234,
+      "v1_iqr_time_sec": 5.798799500000001,
+      "v2_median_time_sec": 0.060594,
+      "v2_iqr_time_sec": 0.03387750000000001,
+      "median_speedup": 81.14482182562558,
+      "iqr_speedup": 54.62764322862705,
+      "wilcoxon_p": 2.9103830456733704e-11
+    },
+    "uci_retail": {
+      "n_pairs": 20,
+      "v1_success_rate": 0.25,
+      "v2_success_rate": 1.0,
+      "v1_median_time_sec": 8.023107,
+      "v1_iqr_time_sec": 0.24303400000000064,
+      "v2_median_time_sec": 0.109816,
+      "v2_iqr_time_sec": 0.20148475000000002,
+      "median_speedup": 60.695427348021056,
+      "iqr_speedup": 64.8473221425524,
+      "wilcoxon_p": 9.5367431640625e-07
+    }
+  },
+  "rq4": {
+    "n_faults": 30,
+    "fault_detection_rate": 0.6666666666666666,
+    "by_mechanism": {
+      "date_shift": {
+        "n": 10,
+        "detection_rate": 0.0
+      },
+      "dup_omit": {
+        "n": 10,
+        "detection_rate": 1.0
+      },
+      "reassign_store": {
+        "n": 10,
+        "detection_rate": 1.0
+      }
+    },
+    "n_benign": 20,
+    "false_positive_rate": 0.0,
+    "median_eval_sec": 0.017148499999999997
+  }
+}
