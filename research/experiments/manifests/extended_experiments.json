@@ -1,0 +1,325 @@
+{
+  "wall_sec": 56.85,
+  "j1_sensitivity": [
+    {
+      "prefix_mult": 1,
+      "succ": 1.0,
+      "med_sec": 0.053507,
+      "med_vars": 192.5,
+      "stage1_rate": 0.5,
+      "med_cost": 3.0
+    },
+    {
+      "prefix_mult": 2,
+      "succ": 1.0,
+      "med_sec": 0.045230000000000006,
+      "med_vars": 364.5,
+      "stage1_rate": 0.75,
+      "med_cost": 3.0
+    },
+    {
+      "prefix_mult": 4,
+      "succ": 1.0,
+      "med_sec": 0.053195000000000006,
+      "med_vars": 728.5,
+      "stage1_rate": 1.0,
+      "med_cost": 3.0
+    },
+    {
+      "prefix_mult": 8,
+      "succ": 1.0,
+      "med_sec": 0.054485,
+      "med_vars": 1456.5,
+      "stage1_rate": 1.0,
+      "med_cost": 3.0
+    }
+  ],
+  "j1_by_workload": [
+    {
+      "workload_id": "ds_margin_tight",
+      "prefix_mult": 1,
+      "succ": 1.0,
+      "med_sec": 0.038465,
+      "med_vars": 144.0,
+      "stage": 1.0,
+      "med_cost": 2.0
+    },
+    {
+      "workload_id": "ds_margin_tight",
+      "prefix_mult": 2,
+      "succ": 1.0,
+      "med_sec": 0.032662,
+      "med_vars": 288.0,
+      "stage": 1.0,
+      "med_cost": 2.0
+    },
+    {
+      "workload_id": "ds_margin_tight",
+      "prefix_mult": 4,
+      "succ": 1.0,
+      "med_sec": 0.035487,
+      "med_vars": 576.0,
+      "stage": 1.0,
+      "med_cost": 2.0
+    },
+    {
+      "workload_id": "ds_margin_tight",
+      "prefix_mult": 8,
+      "succ": 1.0,
+      "med_sec": 0.040863,
+      "med_vars": 1152.0,
+      "stage": 1.0,
+      "med_cost": 2.0
+    },
+    {
+      "workload_id": "ds_rank_catbal",
+      "prefix_mult": 1,
+      "succ": 1.0,
+      "med_sec": 0.036679,
+      "med_vars": 241.0,
+      "stage": 1.0,
+      "med_cost": 4.0
+    },
+    {
+      "workload_id": "ds_rank_catbal",
+      "prefix_mult": 2,
+      "succ": 1.0,
+      "med_sec": 0.040407,
+      "med_vars": 481.0,
+      "stage": 1.0,
+      "med_cost": 4.0
+    },
+    {
+      "workload_id": "ds_rank_catbal",
+      "prefix_mult": 4,
+      "succ": 1.0,
+      "med_sec": 0.047418,
+      "med_vars": 961.0,
+      "stage": 1.0,
+      "med_cost": 4.0
+    },
+    {
+      "workload_id": "ds_rank_catbal",
+      "prefix_mult": 8,
+      "succ": 1.0,
+      "med_sec": 0.056631,
+      "med_vars": 1921.0,
+      "stage": 1.0,
+      "med_cost": 4.0
+    },
+    {
+      "workload_id": "olist_dup",
+      "prefix_mult": 1,
+      "succ": 1.0,
+      "med_sec": 0.055729,
+      "med_vars": 80.0,
+      "stage": 2.0,
+      "med_cost": 4.0
+    },
+    {
+      "workload_id": "olist_dup",
+      "prefix_mult": 2,
+      "succ": 1.0,
+      "med_sec": 0.053036,
+      "med_vars": 160.0,
+      "stage": 2.0,
+      "med_cost": 4.0
+    },
+    {
+      "workload_id": "olist_dup",
+      "prefix_mult": 4,
+      "succ": 1.0,
+      "med_sec": 0.055222,
+      "med_vars": 80.0,
+      "stage": 1.0,
+      "med_cost": 4.0
+    },
+    {
+      "workload_id": "olist_dup",
+      "prefix_mult": 8,
+      "succ": 1.0,
+      "med_sec": 0.052055,
+      "med_vars": 160.0,
+      "stage": 1.0,
+      "med_cost": 4.0
+    },
+    {
+      "workload_id": "olist_rank_cat",
+      "prefix_mult": 1,
+      "succ": 1.0,
+      "med_sec": 0.066013,
+      "med_vars": 881.0,
+      "stage": 2.0,
+      "med_cost": 2.0
+    },
+    {
+      "workload_id": "olist_rank_cat",
+      "prefix_mult": 2,
+      "succ": 1.0,
+      "med_sec": 0.054927,
+      "med_vars": 441.0,
+      "stage": 1.0,
+      "med_cost": 2.0
+    },
+    {
+      "workload_id": "olist_rank_cat",
+      "prefix_mult": 4,
+      "succ": 1.0,
+      "med_sec": 0.055292,
+      "med_vars": 881.0,
+      "stage": 1.0,
+      "med_cost": 2.0
+    },
+    {
+      "workload_id": "olist_rank_cat",
+      "prefix_mult": 8,
+      "succ": 1.0,
+      "med_sec": 0.066639,
+      "med_vars": 1761.0,
+      "stage": 1.0,
+      "med_cost": 2.0
+    }
+  ],
+  "j2_large_opt_gap": {
+    "total_pairs": 60,
+    "both_solved": 60,
+    "zero_gap_count": 60,
+    "max_gap": 0.0,
+    "by_workload": [
+      {
+        "workload_id": "ds_margin_tight",
+        "n": 10,
+        "proj_succ": 1.0,
+        "v2_succ": 1.0,
+        "zero_gap": 10,
+        "proj_med_sec": 0.3127945,
+        "v2_med_sec": 0.033590499999999995,
+        "med_cost": 2.0
+      },
+      {
+        "workload_id": "ds_period_shift",
+        "n": 10,
+        "proj_succ": 1.0,
+        "v2_succ": 1.0,
+        "zero_gap": 10,
+        "proj_med_sec": 0.076048,
+        "v2_med_sec": 0.037055,
+        "med_cost": 3.0
+      },
+      {
+        "workload_id": "ds_rank_catbal",
+        "n": 10,
+        "proj_succ": 1.0,
+        "v2_succ": 1.0,
+        "zero_gap": 10,
+        "proj_med_sec": 0.7523135000000001,
+        "v2_med_sec": 0.0494005,
+        "med_cost": 4.0
+      },
+      {
+        "workload_id": "ds_tier_strong",
+        "n": 10,
+        "proj_succ": 1.0,
+        "v2_succ": 1.0,
+        "zero_gap": 10,
+        "proj_med_sec": 1.168568,
+        "v2_med_sec": 0.0379145,
+        "med_cost": 4.0
+      },
+      {
+        "workload_id": "olist_rank_cat",
+        "n": 10,
+        "proj_succ": 1.0,
+        "v2_succ": 1.0,
+        "zero_gap": 10,
+        "proj_med_sec": 0.6835074999999999,
+        "v2_med_sec": 0.0588795,
+        "med_cost": 2.0
+      },
+      {
+        "workload_id": "uci_rank_1m",
+        "n": 10,
+        "proj_succ": 1.0,
+        "v2_succ": 1.0,
+        "zero_gap": 10,
+        "proj_med_sec": 0.9341065,
+        "v2_med_sec": 0.09922149999999999,
+        "med_cost": 1.0
+      }
+    ]
+  },
+  "j3_longitudinal": [
+    {
+      "benchmark": "olist",
+      "transitions": 15,
+      "static_fp_count": 11,
+      "static_fp_rate": 0.7333333333333333,
+      "adaptive_fp_count": 4,
+      "adaptive_fp_rate": 0.26666666666666666,
+      "med_adaptive_band": 0.2269
+    },
+    {
+      "benchmark": "uci_retail",
+      "transitions": 20,
+      "static_fp_count": 20,
+      "static_fp_rate": 1.0,
+      "adaptive_fp_count": 2,
+      "adaptive_fp_rate": 0.1,
+      "med_adaptive_band": 0.56705
+    }
+  ],
+  "j4_walkthroughs": {
+    "olist_rank_cat": {
+      "clean_PR": 7558737.0,
+      "clean_RJ": 7083184.0,
+      "dirty_PR": 7178937.0,
+      "dirty_RJ": 7462984.0,
+      "max_h_diff": 0,
+      "edits": [
+        {
+          "row_id": 84401,
+          "orig_store": "PR",
+          "new_store": "RJ",
+          "date_key": 20180510,
+          "category": "musical_instruments",
+          "sales_cents": 189900
+        },
+        {
+          "row_id": 85561,
+          "orig_store": "PR",
+          "new_store": "RJ",
+          "date_key": 20180514,
+          "category": "musical_instruments",
+          "sales_cents": 189900
+        }
+      ],
+      "time_sec": 0.078
+    },
+    "uci_full_530k": {
+      "clean_france": 3175871.0,
+      "clean_eire": 3073843.0,
+      "dirty_france": 3115727.0,
+      "dirty_eire": 3133987.0,
+      "max_h_diff": 0,
+      "edits": [
+        {
+          "row_id": 422675,
+          "orig_store": "France",
+          "new_store": "EIRE",
+          "date_key": 20111101,
+          "stock_code": "23084",
+          "sales_cents": 38664
+        },
+        {
+          "row_id": 488946,
+          "orig_store": "France",
+          "new_store": "EIRE",
+          "date_key": 20111125,
+          "stock_code": "23084",
+          "sales_cents": 21480
+        }
+      ],
+      "time_sec": 0.8802
+    }
+  }
+}

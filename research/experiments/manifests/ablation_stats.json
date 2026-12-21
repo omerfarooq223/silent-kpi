@@ -1,0 +1,121 @@
+{
+  "system_info": "Darwin arm64 | Python 3.12.13 | DuckDB 2.0.1 | OR-Tools 9.15.6755",
+  "wall_sec": 632.32,
+  "bench_stats": {
+    "n_pairs": 100,
+    "v1_success_rate": 0.85,
+    "v2_success_rate": 1.0,
+    "mcnemar_n01": 15,
+    "mcnemar_n10": 0,
+    "mcnemar_exact_p": 6.103515625e-05,
+    "v1_median_raw": 2.1192405,
+    "v1_median_capped": 2.1192405,
+    "v2_median": 0.0369985,
+    "speedup_median_raw": 51.31083278773946,
+    "speedup_ci95_raw": [
+      47.31,
+      56.9
+    ],
+    "speedup_median_capped": 51.31083278773946,
+    "speedup_ci95_capped": [
+      47.31,
+      56.9
+    ],
+    "wilcoxon_p_raw": 3.89655984509591e-18,
+    "wilcoxon_p_capped": 3.89655984509591e-18,
+    "rank_biserial_r": 1.0
+  },
+  "realworld_stats": {
+    "n_pairs": 55,
+    "v1_success_rate": 0.5818181818181818,
+    "v2_success_rate": 1.0,
+    "mcnemar_n01": 23,
+    "mcnemar_n10": 0,
+    "mcnemar_exact_p": 2.384185791015625e-07,
+    "v1_median_raw": 7.415591,
+    "v1_median_capped": 7.415591,
+    "v2_median": 0.081936,
+    "speedup_median_raw": 75.57852407142319,
+    "speedup_ci95_raw": [
+      51.18,
+      88.35
+    ],
+    "speedup_median_capped": 68.12743236223355,
+    "speedup_ci95_capped": [
+      51.18,
+      85.34
+    ],
+    "wilcoxon_p_raw": 1.1076151546135735e-10,
+    "wilcoxon_p_capped": 1.1076151546135735e-10,
+    "rank_biserial_r": 1.0
+  },
+  "ablation_summary": [
+    {
+      "method": "greedy_conserv",
+      "succ": 0.125,
+      "med_total": 0.038048,
+      "med_prep": 0.013267999999999999,
+      "med_solver": 0.0,
+      "med_vars": 0.0,
+      "med_ram_mb": 4.88,
+      "med_cost": 1.0
+    },
+    {
+      "method": "v1_cpsat",
+      "succ": 0.475,
+      "med_total": 4.6814675,
+      "med_prep": 0.012738,
+      "med_solver": 1.3263455,
+      "med_vars": 120000.0,
+      "med_ram_mb": 44.1375,
+      "med_cost": 3.0
+    },
+    {
+      "method": "v1_dep_cap",
+      "succ": 0.75,
+      "med_total": 0.6844275,
+      "med_prep": 0.0181205,
+      "med_solver": 0.20789200000000002,
+      "med_vars": 20592.0,
+      "med_ram_mb": 11.366,
+      "med_cost": 2.5
+    },
+    {
+      "method": "v1_dep_hints",
+      "succ": 0.75,
+      "med_total": 0.8187925,
+      "med_prep": 0.0180045,
+      "med_solver": 0.2147035,
+      "med_vars": 20592.0,
+      "med_ram_mb": 11.368,
+      "med_cost": 2.5
+    },
+    {
+      "method": "v1_dep_proj",
+      "succ": 0.75,
+      "med_total": 0.6821815,
+      "med_prep": 0.0191575,
+      "med_solver": 0.20364500000000002,
+      "med_vars": 20592.0,
+      "med_ram_mb": 11.353,
+      "med_cost": 2.5
+    },
+    {
+      "method": "v2_structure",
+      "succ": 0.875,
+      "med_total": 0.037351999999999996,
+      "med_prep": 0.0173005,
+      "med_solver": 0.002954,
+      "med_vars": 690.0,
+      "med_ram_mb": 5.1355,
+      "med_cost": 2.0
+    }
+  ],
+  "v3_optimality": {
+    "n_instances": 25,
+    "v3_solved": 25,
+    "v2_solved": 25,
+    "zero_gap_count": 25,
+    "max_gap": 0.0
+  }
+}

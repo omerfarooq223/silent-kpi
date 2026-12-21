@@ -1,0 +1,35 @@
+{
+  "mixed": [
+    {
+      "workload": "ds_mixed",
+      "reass_succ": 1.0,
+      "reass_med_c": 6.0,
+      "shift_succ": 0.0,
+      "shift_med_c": NaN,
+      "v1j_succ": 1.0,
+      "v1j_med_sec": 5.4965,
+      "v2j_succ": 1.0,
+      "v2j_med_sec": 0.0319,
+      "v2j_med_c": 6.0
+    },
+    {
+      "workload": "olist_mixed",
+      "reass_succ": 1.0,
+      "reass_med_c": 3.0,
+      "shift_succ": 1.0,
+      "shift_med_c": 4.0,
+      "v1j_succ": 0.8,
+      "v1j_med_sec": 8.5205,
+      "v2j_succ": 1.0,
+      "v2j_med_sec": 0.0422,
+      "v2j_med_c": 2.0
+    }
+  ],
+  "flux_guard_rq4": {
+    "commercial_date_shift_detected": 10,
+    "commercial_date_shift_total": 10,
+    "commercial_benign_fp": 0,
+    "commercial_benign_total": 20,
+    "median_4rule_sec": 0.040576
+  }
+}
