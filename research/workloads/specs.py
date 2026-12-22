@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from typing import Literal
 import duckdb
 
+KpiValue = int | float
+
 DecisionType = Literal["threshold_ge", "pairwise_rank", "period_sign"]
 ValidationTier = Literal["schema_only", "schema_balancing", "strong_subgroup"]
 
@@ -78,12 +80,12 @@ def pick_default_months(con: duckdb.DuckDBPyConnection) -> tuple[int, int, int, 
     return m1, m2, int(min(by_m[m1][2], by_m[m2][2])), int(max(by_m[m1][3], by_m[m2][3]))
 
 
-def eval_kpi_sql(con: duckdb.DuckDBPyConnection, wl: WorkloadSpec, schema_prefix: str = "") -> dict[str, float]:
-    """Execute the exact SQL KPI query in DuckDB and return {group_key: metric_value}."""
+def eval_kpi_sql(con: duckdb.DuckDBPyConnection, wl: WorkloadSpec, schema_prefix: str = "") -> dict[str, KpiValue]:
+    """Return DuckDB KPI values, preserving integer totals and counts."""
     p = f"{schema_prefix}." if schema_prefix else ""
     if wl.query_template == "store_rev":
         rows = con.execute(f"""
-            SELECT s.store_id AS grp, CAST(SUM(f.sales_cents) AS DOUBLE) AS val
+            SELECT s.store_id AS grp, SUM(f.sales_cents) AS val
             FROM {p}FactSales f
             JOIN {p}DimStore s ON f.store_key = s.store_key
             JOIN {p}DimDate d ON f.date_key = d.date_key
@@ -93,7 +95,7 @@ def eval_kpi_sql(con: duckdb.DuckDBPyConnection, wl: WorkloadSpec, schema_prefix
         """, [wl.target_month]).fetchall()
     elif wl.query_template == "store_cat_rev":
         rows = con.execute(f"""
-            SELECT s.store_id || '|' || p.category AS grp, CAST(SUM(f.sales_cents) AS DOUBLE) AS val
+            SELECT s.store_id || '|' || p.category AS grp, SUM(f.sales_cents) AS val
             FROM {p}FactSales f
             JOIN {p}DimStore s ON f.store_key = s.store_key
             JOIN {p}DimDate d ON f.date_key = d.date_key
@@ -104,7 +106,7 @@ def eval_kpi_sql(con: duckdb.DuckDBPyConnection, wl: WorkloadSpec, schema_prefix
         """, [wl.target_month]).fetchall()
     elif wl.query_template == "store_cnt":
         rows = con.execute(f"""
-            SELECT s.store_id AS grp, CAST(COUNT(*) AS DOUBLE) AS val
+            SELECT s.store_id AS grp, COUNT(*) AS val
             FROM {p}FactSales f
             JOIN {p}DimStore s ON f.store_key = s.store_key
             JOIN {p}DimDate d ON f.date_key = d.date_key
@@ -116,10 +118,8 @@ def eval_kpi_sql(con: duckdb.DuckDBPyConnection, wl: WorkloadSpec, schema_prefix
         assert wl.prev_month is not None
         rows = con.execute(f"""
             SELECT s.store_id AS grp,
-                   CAST(
-                     COALESCE(SUM(CASE WHEN d.calendar_month = ? THEN f.sales_cents ELSE 0 END), 0)
-                   - COALESCE(SUM(CASE WHEN d.calendar_month = ? THEN f.sales_cents ELSE 0 END), 0)
-                   AS DOUBLE) AS val
+                   COALESCE(SUM(CASE WHEN d.calendar_month = ? THEN f.sales_cents ELSE 0 END), 0)
+                   - COALESCE(SUM(CASE WHEN d.calendar_month = ? THEN f.sales_cents ELSE 0 END), 0) AS val
             FROM {p}FactSales f
             JOIN {p}DimStore s ON f.store_key = s.store_key
             JOIN {p}DimDate d ON f.date_key = d.date_key
@@ -141,7 +141,7 @@ def eval_kpi_sql(con: duckdb.DuckDBPyConnection, wl: WorkloadSpec, schema_prefix
     elif wl.query_template == "having_filtered_rev":
         min_c = int(wl.having_min_cnt or 1)
         rows = con.execute(f"""
-            SELECT s.store_id AS grp, CAST(SUM(f.sales_cents) AS DOUBLE) AS val
+            SELECT s.store_id AS grp, SUM(f.sales_cents) AS val
             FROM {p}FactSales f
             JOIN {p}DimStore s ON f.store_key = s.store_key
             JOIN {p}DimDate d ON f.date_key = d.date_key
@@ -177,13 +177,13 @@ def eval_kpi_sql(con: duckdb.DuckDBPyConnection, wl: WorkloadSpec, schema_prefix
                 FROM roll
                 WHERE calendar_month = ?
             )
-            SELECT store_id AS grp, CAST(rolling_rev AS DOUBLE) AS val
+            SELECT store_id AS grp, rolling_rev AS val
             FROM ranked
             ORDER BY rnk, store_id;
         """, [wl.prev_month, wl.target_month, wl.target_month]).fetchall()
     elif wl.query_template == "scd_tier_rev":
         rows = con.execute(f"""
-            SELECT scd.tier AS grp, CAST(SUM(f.sales_cents) AS DOUBLE) AS val
+            SELECT scd.tier AS grp, SUM(f.sales_cents) AS val
             FROM {p}FactSales f
             JOIN {p}DimStoreSCD2 scd ON f.store_version_key = scd.version_key
             JOIN {p}DimDate d ON f.date_key = d.date_key
@@ -194,24 +194,24 @@ def eval_kpi_sql(con: duckdb.DuckDBPyConnection, wl: WorkloadSpec, schema_prefix
     else:
         raise ValueError(f"Unknown template: {wl.query_template}")
 
-    return {str(r[0]): float(r[1]) for r in rows if r[1] is not None}
+    return {str(r[0]): r[1] for r in rows if r[1] is not None}
 
 
-def eval_decision(kpi: dict[str, float], wl: WorkloadSpec) -> bool | str:
+def eval_decision(kpi: dict[str, KpiValue], wl: WorkloadSpec) -> bool | str:
     """Evaluate the declared BI decision rule f(Q(D))."""
     if wl.decision_type == "threshold_ge":
         assert wl.target_group is not None and wl.threshold_cents is not None
-        val = kpi.get(wl.target_group, 0.0)
-        return bool(val >= float(wl.threshold_cents))
+        val = kpi.get(wl.target_group, 0)
+        return bool(val >= wl.threshold_cents)
     elif wl.decision_type == "pairwise_rank":
         assert wl.target_group is not None and wl.compare_group is not None
-        v1 = kpi.get(wl.target_group, 0.0)
-        v2 = kpi.get(wl.compare_group, 0.0)
+        v1 = kpi.get(wl.target_group, 0)
+        v2 = kpi.get(wl.compare_group, 0)
         return bool(v1 > v2)
     elif wl.decision_type == "period_sign":
         assert wl.target_group is not None
-        val = kpi.get(wl.target_group, 0.0)
-        return bool(val > 0.0)
+        val = kpi.get(wl.target_group, 0)
+        return bool(val > 0)
     raise ValueError(f"Unknown decision_type: {wl.decision_type}")
 
 

@@ -5,6 +5,7 @@ conservation capacity bounds, and margin-ranked local CP-SAT realization.
 from __future__ import annotations
 
 import math
+import random
 import time
 import duckdb
 from ortools.sat.python import cp_model
@@ -70,6 +71,7 @@ def _solve_subproblem_cpsat(
 ) -> list[EditOp] | None:
     """Solve exact CP-SAT on the pruned/projected active subset rows_sub."""
     op_type = grammar.allowed_ops[0]
+    build_start = time.perf_counter()
     model = cp_model.CpModel()
     hint_set = hint_row_ids or set()
 
@@ -362,6 +364,8 @@ def _solve_subproblem_cpsat(
         model.Add(e_t <= 0 if dec_clean else e_t > 0)
 
     model.Minimize(total_cost)
+    if metrics_out is not None:
+        metrics_out["model_build_sec"] = metrics_out.get("model_build_sec", 0.0) + (time.perf_counter() - build_start)
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = max(0.05, time_budget_sec)
     solver.parameters.random_seed = seed
@@ -372,6 +376,10 @@ def _solve_subproblem_cpsat(
     status = solver.Solve(model)
     if metrics_out is not None:
         metrics_out["solver_sec"] = metrics_out.get("solver_sec", 0.0) + (time.perf_counter() - t_s0)
+        metrics_out.setdefault("cp_sat_attempts", []).append({
+            "status": solver.StatusName(status),
+            "objective_bound": solver.BestObjectiveBound() if status in (cp_model.OPTIMAL, cp_model.FEASIBLE, cp_model.UNKNOWN) else None,
+        })
     if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         if metrics_out is not None and status != cp_model.INFEASIBLE:
             metrics_out["timed_out"] = True
@@ -422,16 +430,17 @@ def run_v2_structure_aware(
     metrics_out: dict | None = None,
     prefix_mult: int = 4,
     min_pool: int = 25,
+    randomize_prefix_order: bool = False,
 ) -> SearchOutcome:
     """Structure-aware search:
-    1. Relational & temporal dependency projection in SQL (prune invariant rows).
-    2. Conservation capacity & margin pruning (certify infeasibility early if capacity < margin).
+    1. Fetch reporting-window rows in DuckDB and project eligible rows in Python.
+    2. Check capacity bounds on the candidate pool before constructing a model.
     3. Margin-ranked bounded candidate selection + progressive local CP-SAT.
     4. Mandatory DuckDB verification.
     """
     t0 = time.perf_counter()
     if metrics_out is not None:
-        metrics_out.update({"sql_prep_sec": 0.0, "solver_sec": 0.0, "verify_sec": 0.0, "n_solver_vars": 0, "timed_out": False})
+        metrics_out.update({"sql_prep_sec": 0.0, "solver_sec": 0.0, "verify_sec": 0.0, "n_solver_vars": 0, "timed_out": False, "model_build_sec": 0.0, "cp_sat_attempts": []})
     base_cache = _setup_clean_baseline_tables(con, wl)
     kpi_clean, dec_clean, h_clean = base_cache
     op_type = grammar.allowed_ops[0]
@@ -468,7 +477,7 @@ def run_v2_structure_aware(
     """, [wl.window_start_date_key, wl.window_end_date_key]).fetchall()
 
     if not rows_all:
-        return SearchOutcome(method_label, False, [], None, None, time.perf_counter() - t0, 0, "INFEASIBLE")
+        return SearchOutcome(method_label, False, [], None, None, time.perf_counter() - t0, 0, "NO_WITNESS_FOUND")
 
     # Stage 1: Relational / Temporal Dependency Projection
     target_groups = {wl.target_group} if wl.target_group else set()
@@ -550,7 +559,7 @@ def run_v2_structure_aware(
             if max_out < req_shift:
                 if metrics_out is not None:
                     metrics_out["sql_prep_sec"] = time.perf_counter() - t0
-                return SearchOutcome(method_label, False, [], None, None, time.perf_counter() - t0, 0, "INFEASIBLE")
+                return SearchOutcome(method_label, False, [], None, None, time.perf_counter() - t0, 0, "NO_WITNESS_FOUND")
             if wl.validation_tier == "strong_subgroup":
                 beta = wl.subgroup_max_rel_shift
                 total_headroom = sum(
@@ -559,7 +568,7 @@ def run_v2_structure_aware(
                 if min(int(abs(t_clean) * beta), total_headroom) < req_shift:
                     if metrics_out is not None:
                         metrics_out["sql_prep_sec"] = time.perf_counter() - t0
-                    return SearchOutcome(method_label, False, [], None, None, time.perf_counter() - t0, 0, "INFEASIBLE")
+                    return SearchOutcome(method_label, False, [], None, None, time.perf_counter() - t0, 0, "NO_WITNESS_FOUND")
 
     # Stage 3: Margin-Ranked Progressive Subproblem Solving
     def _rank_key(row: tuple) -> float:
@@ -620,6 +629,9 @@ def run_v2_structure_aware(
     else:
         ranked_pool = sorted(eligible_rows, key=_rank_key, reverse=True)
 
+    if randomize_prefix_order:
+        random.Random(seed).shuffle(ranked_pool)
+
     # Progressive window sizes: small fast core first, then fallback to full eligible_rows if needed
     base_k = max(min_pool, grammar.max_edit_cost * prefix_mult)
     if use_prefix_pool:
@@ -633,6 +645,13 @@ def run_v2_structure_aware(
                 window_sizes.append(w_clamped)
     else:
         window_sizes = [len(eligible_rows)] if eligible_rows else []
+
+    if metrics_out is not None:
+        metrics_out["projected_rows"] = len(eligible_rows)
+        metrics_out["prefix_schedule"] = [
+            min(size, len(ranked_pool)) if index < len(window_sizes) - 1 else len(eligible_rows)
+            for index, size in enumerate(window_sizes)
+        ]
 
     hint_ids: set[int] | None = {int(r[0]) for r in ranked_pool[:base_k]} if use_hints else None
 
@@ -746,10 +765,10 @@ def run_v2_structure_aware(
             if ver.valid:
                 if metrics_out is not None:
                     metrics_out["prefix_stage"] = idx_w + 1
-                    metrics_out["prefix_rows"] = w_sz
+                    metrics_out["prefix_rows"] = len(sub_rows)
                 return SearchOutcome(method_label, True, edits, ver, elapsed, elapsed, eval_count, "WITNESS_FOUND")
 
-    st_final = "TIMEOUT" if (metrics_out and metrics_out.get("timed_out")) or ((time.perf_counter() - t0) >= time_budget_sec) else "INFEASIBLE"
+    st_final = "TIMEOUT" if (metrics_out and metrics_out.get("timed_out")) or ((time.perf_counter() - t0) >= time_budget_sec) else "NO_WITNESS_FOUND"
     return SearchOutcome(method_label, False, [], None, None, time.perf_counter() - t0, eval_count, st_final)
 
 

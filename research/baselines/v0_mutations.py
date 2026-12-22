@@ -25,7 +25,7 @@ class SearchOutcome:
     time_to_first_sec: float | None
     total_time_sec: float
     candidates_evaluated: int
-    status: str  # "WITNESS_FOUND", "TIMEOUT", "BUDGET_EXHAUSTED", "INFEASIBLE"
+    status: str  # "WITNESS_FOUND", "TIMEOUT", "BUDGET_EXHAUSTED", "NO_WITNESS_FOUND", "INFEASIBLE"
 
 
 def _fetch_candidate_pool(

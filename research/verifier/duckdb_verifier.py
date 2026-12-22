@@ -7,6 +7,7 @@ import duckdb
 
 from research.faults.grammar import EditOp, FaultGrammar, total_edit_cost
 from research.workloads.specs import (
+    KpiValue,
     WorkloadSpec,
     eval_decision,
     eval_kpi_sql,
@@ -22,11 +23,11 @@ class VerificationResult:
     clean_decision: bool | str
     perturbed_decision: bool | str | None
     max_h_diff: int
-    kpi_clean_target: float | None
-    kpi_perturbed_target: float | None
+    kpi_clean_target: KpiValue | None
+    kpi_perturbed_target: KpiValue | None
 
 
-def _setup_clean_baseline_tables(con: duckdb.DuckDBPyConnection, wl: WorkloadSpec) -> tuple[dict[str, float], bool | str, dict[str, int]]:
+def _setup_clean_baseline_tables(con: duckdb.DuckDBPyConnection, wl: WorkloadSpec) -> tuple[dict[str, KpiValue], bool | str, dict[str, int]]:
     kpi_clean = eval_kpi_sql(con, wl)
     dec_clean = eval_decision(kpi_clean, wl)
     h_clean = eval_reconciliation_sql(con, wl)
@@ -38,12 +39,12 @@ def verify_edits_duckdb(
     wl: WorkloadSpec,
     grammar: FaultGrammar,
     edits: list[EditOp],
-    baseline_cache: tuple[dict[str, float], bool | str, dict[str, int]] | None = None,
+    baseline_cache: tuple[dict[str, KpiValue], bool | str, dict[str, int]] | None = None,
 ) -> VerificationResult:
     """Apply edits in an isolated temp schema in DuckDB and verify all 4 conditions:
       (i) D' in E(D)
       (ii) every validation check V(D') passes
-      (iii) ||H(D') - H(D)||_inf <= eta (row count exact unless eta allows)
+      (iii) ||H(D') - H(D)||_inf <= eta (row count exact for balancing tiers)
       (iv) f(Q(D')) != f(Q(D))
     """
     if baseline_cache is None:
@@ -60,6 +61,9 @@ def verify_edits_duckdb(
     for e in edits:
         if e.op_type not in grammar.allowed_ops:
             return VerificationResult(False, f"disallowed_op:{e.op_type}", cost, dec_clean, None, 0, None, None)
+
+    window_start = wl.window_start_date_key
+    window_end = wl.window_end_date_key
 
     # Create isolated temp tables in a scratch schema inside clean_con, then drop after verify
     clean_con.execute("CREATE SCHEMA IF NOT EXISTS cand;")
@@ -117,6 +121,8 @@ def verify_edits_duckdb(
                 """, [int(e.new_date_key), int(e.row_id)]).fetchone()
                 if dates is None or int(dates[2]) == int(e.new_date_key):
                     return VerificationResult(False, "invalid_or_noop_date_shift", cost, dec_clean, None, 0, None, None)
+                if not (window_start <= dates[2] <= window_end and window_start <= e.new_date_key <= window_end):
+                    return VerificationResult(False, "date_shift_outside_workload_window", cost, dec_clean, None, 0, None, None)
                 day_diff = abs((dates[1] - dates[0]).days)
                 if day_diff > grammar.max_date_shift_days:
                     return VerificationResult(False, f"date_shift_exceeds_window:{day_diff}", cost, dec_clean, None, 0, None, None)
@@ -135,11 +141,13 @@ def verify_edits_duckdb(
                     "SELECT store_key, date_key, product_key, sales_cents, quantity, store_version_key FROM cand.FactSales WHERE row_id = ?",
                     [int(e.row_id)],
                 ).fetchone()
-                omit_exists = clean_con.execute(
-                    "SELECT 1 FROM cand.FactSales WHERE row_id = ?", [int(e.omit_row_id)]
+                omit_row = clean_con.execute(
+                    "SELECT date_key FROM cand.FactSales WHERE row_id = ?", [int(e.omit_row_id)]
                 ).fetchone()
-                if dup_row is None or omit_exists is None:
+                if dup_row is None or omit_row is None:
                     return VerificationResult(False, "dup_omit_missing_row", cost, dec_clean, None, 0, None, None)
+                if not (window_start <= dup_row[1] <= window_end and window_start <= omit_row[0] <= window_end):
+                    return VerificationResult(False, "dup_omit_outside_workload_window", cost, dec_clean, None, 0, None, None)
                 clean_con.execute("DELETE FROM cand.FactSales WHERE row_id = ?", [int(e.omit_row_id)])
                 clean_con.execute(
                     "INSERT INTO cand.FactSales VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -254,7 +262,7 @@ def verify_edits_duckdb(
 def _check_validations_sql(
     con: duckdb.DuckDBPyConnection,
     wl: WorkloadSpec,
-    kpi_clean: dict[str, float],
+    kpi_clean: dict[str, KpiValue],
 ) -> str | None:
     """Run SQL validation rules V(D') on cand.*; return failure reason or None."""
     # Schema, nullability, positivity, uniqueness, referential integrity

@@ -60,6 +60,8 @@ def run_v1_cpsat(
     seed: int = 42,
     time_budget_sec: float = 10.0,
     metrics_out: dict | None = None,
+    *,
+    num_workers: int = 1,
 ) -> SearchOutcome:
     """Generic OR-Tools CP-SAT encoding over full window rows."""
     t0 = time.perf_counter()
@@ -77,6 +79,7 @@ def run_v1_cpsat(
         # Support single primary fault op cleanly; multi-op dispatch uses first or iterates
         pass
 
+    build_start = time.perf_counter()
     op_type = grammar.allowed_ops[0]
     model = cp_model.CpModel()
 
@@ -94,7 +97,7 @@ def run_v1_cpsat(
 
     n_rows = len(rows)
     if n_rows == 0:
-        return SearchOutcome("v1_cpsat", False, [], None, None, time.perf_counter() - t0, 0, "INFEASIBLE")
+        return SearchOutcome("v1_cpsat", False, [], None, None, time.perf_counter() - t0, 0, "NO_WITNESS_FOUND")
 
     # Helper: map KPI group label -> linear expression over mutated rows
     # Group keys: store_id (for store_rev/store_cnt/period_delta/store_avg_ticket) or "store_id|category"
@@ -395,12 +398,14 @@ def run_v1_cpsat(
             model.Add(e_t > 0)
 
     model.Minimize(total_cost)
+    if metrics_out is not None:
+        metrics_out["model_build_sec"] = time.perf_counter() - build_start
 
     solver = cp_model.CpSolver()
     remaining = max(0.05, time_budget_sec - (time.perf_counter() - t0))
     solver.parameters.max_time_in_seconds = remaining
     solver.parameters.random_seed = seed
-    solver.parameters.num_workers = 1  # single-thread deterministic fair timing
+    solver.parameters.num_workers = num_workers
     if metrics_out is not None:
         metrics_out["n_solver_vars"] = len(model.Proto().variables)
 
@@ -408,6 +413,10 @@ def run_v1_cpsat(
     status = solver.Solve(model)
     if metrics_out is not None:
         metrics_out["solver_sec"] = time.perf_counter() - t_s0
+        metrics_out["cp_sat_attempts"] = [{
+            "status": solver.StatusName(status),
+            "objective_bound": solver.BestObjectiveBound() if status in (cp_model.OPTIMAL, cp_model.FEASIBLE, cp_model.UNKNOWN) else None,
+        }]
     if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         st_label = "INFEASIBLE" if status == cp_model.INFEASIBLE else "TIMEOUT"
         return SearchOutcome("v1_cpsat", False, [], None, None, time.perf_counter() - t0, 0, st_label)
