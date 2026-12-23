@@ -4,7 +4,7 @@ This document describes the complete, self-contained artifact for:
 **Constraint-Guided Stress Testing of BI Data-Quality Controls Under Compensating Errors**.
 
 ## 1. Environment & Software Stack
-- **Reference Hardware / OS:** Apple M2 (8 GB unified RAM, macOS / Darwin arm64), single-threaded solver execution (`num_workers = 1`).
+- **Reference Hardware / OS:** Apple M2 (8 GB unified RAM, macOS / Darwin arm64), one CP-SAT worker (`num_workers = 1`). The warehouse builder sets DuckDB to four threads for SQL execution.
 - **Python Environment (`uv`):** Python `3.12.13` (`pyproject.toml`, `uv.lock`).
 - **Pinned Core Packages:** `duckdb==2.0.1`, `ortools==9.15.6755`, `z3-solver>=4.13.0`, `scipy>=1.14.0`, `numpy>=2.0.0`, `pandas>=2.2.0`, `pyarrow>=18.0.0`, `pytest>=8.3.0`.
 
@@ -14,10 +14,10 @@ uv sync --python 3.12
 
 ## 2. Dataset Preparation & Cleaning Predicates
 All warehouses run strictly in-memory inside DuckDB (`:memory:`) via [research/schemas/warehouse.py](research/schemas/warehouse.py):
-1. **TPC-DS & TPC-H:** Built deterministically via DuckDB's `dsdgen` (`sf=1.0`, contiguous reporting windows) and `dbgen` (`sf=0.25`, `25` nations/stores) extensions.
+1. **TPC-DS & TPC-H:** Built deterministically via DuckDB's `dsdgen` (`sf=1.0`, contiguous reporting windows) and `dbgen` (`sf=0.05` in the main benchmark runner, `25` nations/stores) extensions.
 2. **Olist Brazilian E-Commerce** (`research/data/olist/`): Joins `olist_order_items_dataset.csv`, `olist_orders_dataset.csv`, `olist_sellers_dataset.csv`, `olist_products_dataset.csv`, and `product_category_name_translation.csv`. Filters strictly to `o.order_status = 'delivered'`, valid non-null purchase timestamps, and integer `ROUND(price * 100) >= 1`, yielding `110,197` clean items across `22` seller states (`DimStore`, mapped to `5` IBGE macro-regions) and `74` English categories (`DimProduct`).
 3. **UCI Online Retail** (`research/data/uci_retail/online-retail-dataset.csv`): Parses `%m/%d/%Y %H:%M` invoice timestamps; excludes cancellations, non-positive quantities/unit prices (`Quantity > 0 AND UnitPrice > 0`), null countries, and sub-penny items (`ROUND(Quantity * UnitPrice * 100) >= 1`), yielding `530,100` clean positive line items across `38` countries (`DimStore`).
-4. **NYC TLC Yellow Taxi Financial Ledger (Oct 2025--Jan 2026)** (`research/data/nyc_tlc/yellow_tripdata_2025-{10,11,12}.parquet`, `2026-01.parquet`, `taxi_zone_lookup.csv`): Official City of New York Parquet trip records joined to NYC Taxi Zones (`242` named zones across `8` Boroughs) and `59` vendor/rate/payment classes (`DimProduct`), filtered to positive settlements (`ROUND(total_amount * 100) >= 1`) in `2025-10-01`..`2026-01-31` and tested on deterministic `200,000`-row and `1,000,000`-row slices.
+4. **NYC TLC Yellow Taxi Financial Ledger (Oct 2025--Jan 2026)** (`research/data/nyc_tlc/yellow_tripdata_2025-{10,11,12}.parquet`, yellow_tripdata_2026-01.parquet, `taxi_zone_lookup.csv`): Official City of New York Parquet trip records joined to the taxi-zone lookup. The store dimension groups pickup zones by borough, and the product dimension records vendor, rate and payment classes. Trips are filtered to positive settlements (`ROUND(total_amount * 100) >= 1`) in `2025-10-01`..`2026-01-31` and sampled by a seeded hash at 200,000 and 1,000,000 rows. The December ranking KPI on the million-row sample returns 249 pickup zones.
 5. **UK HM Land Registry Price Paid (2025)** (`research/data/uk_land_registry/pp-2025.csv`): Complete `Jan--Dec 2025` Crown financial settlements (`1,004,363` positive transactions in integer GBP across `113` counties in `4` macro-regions and `35` property-type/tenure classes).
 6. **SCD Type 2 Version Dimension (`DimStoreSCD2`):** Deterministic effective-date tier intervals (`Standard` vs. `Flagship` partitioned at median `date_key`) attached across even-indexed stores so clean tuples carry temporally valid `store_version_key` FKs; `scd_version_split` models surrogate-resolution bugs assigning another valid key of the same store across tiers while keeping store-level and global sums invariant.
 
@@ -92,3 +92,89 @@ curl -4 -fSL "http://prod.publicdata.landregistry.gov.uk.s3-website-eu-west-1.am
 - `sensitivity_runs.csv`, `large_opt_gap.csv`, `longitudinal_guards.csv`, & `extended_experiments.json`: Prefix multiplier sweep (`1B, 2B, 4B, 8B`; 80 runs), 10-seed large-scale projected optimality gap (60 pairs / 120 runs), longitudinal month-to-month MAD drift evaluation (35 clean transitions), and Olist / UCI witness logs.
 - `million_row_baselines.csv` & `scalability_baselines.json`: Projected/hinted `V1` baselines (`V1+DepProj`, `V1+DepProj+CapPrune`, `V1+DepProj+Hints`, `V2`) across 1M-row NYC TLC and 1.004M-row UK Land Registry (`40` runs), plus the count-preserving cross-month boundary swap test.
 - `summary_stats.json`, `realworld_summary.json`, & `ablation_stats.json`: Aggregated statistics, 95% bootstrap CIs, effect sizes, McNemar tests, and timeout-capped sensitivity audits.
+
+
+### Replaying saved witnesses
+
+After downloading the public data described above, run the replay check from
+the repository root. It uses the archived row edits without running a search.
+
+```bash
+uv run python -m research.experiments.recheck_saved_witnesses
+```
+
+The expected results are in [saved_witness_recheck.json](research/experiments/manifests/saved_witness_recheck.json).
+The paired benchmark manifests retain outcomes and timings for the original
+runs. They do not contain per-run edit lists.
+
+### Reviewer reruns
+
+Run the separate worker-count check and the historical search suites from the
+repository root after preparing the source datasets.
+
+```bash
+uv run python -m research.experiments.run_reviewer_replays \
+  workers prefix_order mixed_and_flux extended ablation_and_exact million_row \
+  benchmark benchmark_extensions retail recent
+```
+
+The worker-count check uses the same workload, seed, budget and DuckDB thread
+count for the one- and eight-worker full-window runs. Its results are kept
+separately in `reviewer_worker_probe.json`. The historical suites run
+sequentially and retain their original solver settings and workload seeds.
+Their per-call records are in `research/experiments/manifests/reviewer_replays/`.
+Each record identifies the warehouse, workload, fault grammar, solver options,
+search outcome and any edit list accepted by DuckDB. The runner resumes an
+interrupted suite from its last recorded call and skips completed suites.
+The archives are new search runs and leave the original timing and outcome
+manifests in place.
+
+After the suites finish, audit coverage and the recorded verification results.
+
+```bash
+uv run python -m research.experiments.summarize_reviewer_replays
+```
+
+### Reconciliation granularity
+
+With the benchmark and retail replay records available, run:
+
+```bash
+uv run python -m research.experiments.run_reconciliation_granularity
+```
+
+The experiment repeats six monthly-revenue workloads at four cumulative levels
+of exact reconciliation. Each level uses the same workload snapshots, edit
+budgets and five seeds. The runner uses one DuckDB thread and one CP-SAT worker
+with an eight-second budget. The
+[granularity manifest](research/experiments/manifests/reconciliation_granularity.json)
+records the configuration, outcome, elapsed time and DuckDB-verified edits for
+every run.
+
+### Supporting tables and SQL
+
+The [full experimental tables](research/experiments/supporting_material/tables.md)
+include the workload inventory, detailed comparison tables, ablation and
+sensitivity results, and guard outcomes. The
+[SQL catalog](research/experiments/supporting_material/queries.sql) contains the
+representative KPI and reconciliation checks and the extended templates. Bind
+the workload parameters and prepare the DuckDB schemas before running queries
+from the catalog.
+
+### Comparing prefix order
+
+Run the paired ranked-versus-shuffled comparison from the repository root.
+
+\`\`\`bash
+uv run python -m research.experiments.run_random_prefix_ablation
+\`\`\`
+
+This uses the existing component-ablation workloads and the current verifier.
+Both arms use one DuckDB thread, one CP-SAT worker and an eight-second budget.
+The shuffled arm permutes the same candidate list using the paired solver seed.
+For replay with omission, both arms keep the list created by matching and
+padding. The full-projection attempt uses the same rows in the same order.
+The runner checks that the planned prefix sizes and projected row counts match
+within pairs. It writes the run-level CSV and summary JSON to
+\`research/experiments/manifests/\`. Re-running it replaces those two outputs with
+the newly measured timings.

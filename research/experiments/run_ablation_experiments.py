@@ -8,6 +8,7 @@ import json
 import time
 import tracemalloc
 import uuid
+from contextlib import ExitStack, closing
 
 import numpy as np
 import pandas as pd
@@ -97,11 +98,9 @@ def _stat_bundle(df: pd.DataFrame, budget_sec: float = 8.0) -> dict:
     }
 
 
-def run_ablation_and_strong_baselines(seeds: list[int], time_budget: float = 8.0) -> pd.DataFrame:
-    print("[Exp A] Running Component Ablation + Stronger Baselines...")
-    records: list[dict] = []
-
-    con_ds = build_clean_warehouse(WarehouseSpec("tpcds", scale_factor=1.0, seed=42, max_fact_rows=10000))
+def build_ablation_suite(stack: ExitStack):
+    """Build the fixed workload suite and register connection cleanup."""
+    con_ds = stack.enter_context(closing(build_clean_warehouse(WarehouseSpec("tpcds", scale_factor=1.0, seed=42, max_fact_rows=10000))))
     m1_d, m2_d, d1_d, d2_d = pick_default_months(con_ds)
     win_ds = int(con_ds.execute("SELECT COUNT(*) FROM FactSales WHERE date_key BETWEEN ? AND ?", [d1_d, d2_d]).fetchone()[0])
     kpi_ds = eval_kpi_sql(con_ds, WorkloadSpec("tmp", "store_rev", "threshold_ge", m2_d, m1_d, d1_d, d2_d))
@@ -112,10 +111,10 @@ def run_ablation_and_strong_baselines(seeds: list[int], time_budget: float = 8.0
     pos_pd = [(g, v) for g, v in kpi_pd.items() if v > 0]
     min_pos_pd_s, _ = min(pos_pd, key=lambda kv: kv[1]) if pos_pd else (top_s, 1.0)
 
-    con_o = build_clean_warehouse(WarehouseSpec("olist"))
+    con_o = stack.enter_context(closing(build_clean_warehouse(WarehouseSpec("olist"))))
     win_o = int(con_o.execute("SELECT COUNT(*) FROM FactSales WHERE date_key BETWEEN 20180401 AND 20180531").fetchone()[0])
 
-    con_u = build_clean_warehouse(WarehouseSpec("uci_retail"))
+    con_u = stack.enter_context(closing(build_clean_warehouse(WarehouseSpec("uci_retail"))))
     win_u = int(con_u.execute("SELECT COUNT(*) FROM FactSales WHERE date_key BETWEEN 20110801 AND 20110831").fetchone()[0])
 
     suite: list[tuple[object, str, int, WorkloadSpec, FaultGrammar, str]] = [
@@ -128,39 +127,44 @@ def run_ablation_and_strong_baselines(seeds: list[int], time_budget: float = 8.0
         (con_o, "olist", win_o, WorkloadSpec("olist_rank_cat", "store_rev", "pairwise_rank", 201805, 201804, 20180401, 20180531, target_group="PR", compare_group="RJ", validation_tier="schema_balancing", preserve_category_balance=True), FaultGrammar(("reassign_store",), max_edit_cost=10), "rank_cat74"),
         (con_u, "uci_retail", win_u, WorkloadSpec("uci_rank_1m", "store_rev", "pairwise_rank", 201108, None, 20110801, 20110831, target_group="Germany", compare_group="EIRE", validation_tier="schema_balancing"), FaultGrammar(("reassign_store",), max_edit_cost=10), "rank_34k"),
     ]
+    return suite
 
-    variants = [
-        ("v1_cpsat", lambda c, w, g, s, p=False: _run_timed(run_v1_cpsat, c, w, g, seed=s, time_budget_sec=time_budget, profile_ram=p)),
-        ("v1_dep_proj", lambda c, w, g, s, p=False: _run_timed(run_v2_structure_aware, c, w, g, seed=s, time_budget_sec=time_budget, profile_ram=p, use_dep_proj=True, use_cap_prune=False, use_prefix_pool=False, use_hints=False, method_label="v1_dep_proj")),
-        ("v1_dep_cap", lambda c, w, g, s, p=False: _run_timed(run_v2_structure_aware, c, w, g, seed=s, time_budget_sec=time_budget, profile_ram=p, use_dep_proj=True, use_cap_prune=True, use_prefix_pool=False, use_hints=False, method_label="v1_dep_cap")),
-        ("v1_dep_hints", lambda c, w, g, s, p=False: _run_timed(run_v2_structure_aware, c, w, g, seed=s, time_budget_sec=time_budget, profile_ram=p, use_dep_proj=True, use_cap_prune=True, use_prefix_pool=False, use_hints=True, method_label="v1_dep_hints")),
-        ("greedy_conserv", lambda c, w, g, s, p=False: _run_timed(run_greedy_conserv, c, w, g, seed=s, time_budget_sec=time_budget, profile_ram=p)),
-        ("v2_structure", lambda c, w, g, s, p=False: _run_timed(run_v2_structure_aware, c, w, g, seed=s, time_budget_sec=time_budget, profile_ram=p, method_label="v2_structure")),
-    ]
 
-    for con, bname, nrows, wl, gram, mreg in suite:
-        ngrp = len(eval_kpi_sql(con, wl))
-        # Separate single-seed RAM probe so tracemalloc never skews timed wall-clock runs
-        ram_by_v = {}
-        for vname, fn in variants:
-            _, rmet = fn(con, wl, gram, seeds[0], p=True)
-            ram_by_v[vname] = float(rmet.get("peak_mb", 0.0))
-        for seed in seeds:
+def run_ablation_and_strong_baselines(seeds: list[int], time_budget: float = 8.0) -> pd.DataFrame:
+    print("[Exp A] Running Component Ablation + Stronger Baselines...")
+    records: list[dict] = []
+
+    with ExitStack() as stack:
+        suite = build_ablation_suite(stack)
+        variants = [
+            ("v1_cpsat", lambda c, w, g, s, p=False: _run_timed(run_v1_cpsat, c, w, g, seed=s, time_budget_sec=time_budget, profile_ram=p)),
+            ("v1_dep_proj", lambda c, w, g, s, p=False: _run_timed(run_v2_structure_aware, c, w, g, seed=s, time_budget_sec=time_budget, profile_ram=p, use_dep_proj=True, use_cap_prune=False, use_prefix_pool=False, use_hints=False, method_label="v1_dep_proj")),
+            ("v1_dep_cap", lambda c, w, g, s, p=False: _run_timed(run_v2_structure_aware, c, w, g, seed=s, time_budget_sec=time_budget, profile_ram=p, use_dep_proj=True, use_cap_prune=True, use_prefix_pool=False, use_hints=False, method_label="v1_dep_cap")),
+            ("v1_dep_hints", lambda c, w, g, s, p=False: _run_timed(run_v2_structure_aware, c, w, g, seed=s, time_budget_sec=time_budget, profile_ram=p, use_dep_proj=True, use_cap_prune=True, use_prefix_pool=False, use_hints=True, method_label="v1_dep_hints")),
+            ("greedy_conserv", lambda c, w, g, s, p=False: _run_timed(run_greedy_conserv, c, w, g, seed=s, time_budget_sec=time_budget, profile_ram=p)),
+            ("v2_structure", lambda c, w, g, s, p=False: _run_timed(run_v2_structure_aware, c, w, g, seed=s, time_budget_sec=time_budget, profile_ram=p, method_label="v2_structure")),
+        ]
+
+        for con, bname, nrows, wl, gram, mreg in suite:
+            ngrp = len(eval_kpi_sql(con, wl))
+            # Separate single-seed RAM probe so tracemalloc never skews timed wall-clock runs
+            ram_by_v = {}
             for vname, fn in variants:
-                rid = uuid.uuid4().hex[:10]
-                out, met = fn(con, wl, gram, seed, p=False)
-                row = _record_row(rid, seed, bname, nrows, ngrp, wl, mreg, gram.allowed_ops[0], gram.max_edit_cost, time_budget, out)
-                row["sql_prep_sec"] = round(met.get("sql_prep_sec", 0.0), 6)
-                row["solver_sec"] = round(met.get("solver_sec", 0.0), 6)
-                row["verify_sec"] = round(met.get("verify_sec", 0.0), 6)
-                row["n_solver_vars"] = int(met.get("n_solver_vars", 0))
-                row["peak_mb"] = ram_by_v[vname]
-                records.append(row)
-        print(f"  Completed ablation workload: {wl.workload_id}")
+                _, rmet = fn(con, wl, gram, seeds[0], p=True)
+                ram_by_v[vname] = float(rmet.get("peak_mb", 0.0))
+            for seed in seeds:
+                for vname, fn in variants:
+                    rid = uuid.uuid4().hex[:10]
+                    out, met = fn(con, wl, gram, seed, p=False)
+                    row = _record_row(rid, seed, bname, nrows, ngrp, wl, mreg, gram.allowed_ops[0], gram.max_edit_cost, time_budget, out)
+                    row["sql_prep_sec"] = round(met.get("sql_prep_sec", 0.0), 6)
+                    row["solver_sec"] = round(met.get("solver_sec", 0.0), 6)
+                    row["verify_sec"] = round(met.get("verify_sec", 0.0), 6)
+                    row["n_solver_vars"] = int(met.get("n_solver_vars", 0))
+                    row["peak_mb"] = ram_by_v[vname]
+                    records.append(row)
+            print(f"  Completed ablation workload: {wl.workload_id}")
 
-    con_ds.close()
-    con_o.close()
-    con_u.close()
     return pd.DataFrame(records)
 
 

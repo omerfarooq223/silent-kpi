@@ -218,12 +218,19 @@ def verify_edits_duckdb(
                             None,
                             None,
                         )
-            if wl.preserve_store_balance:
-                for k, v in h_clean.items():
-                    if k.startswith("store_sum::") and abs(h_pert.get(k, 0) - v) > wl.eta_cents:
-                        return VerificationResult(False, f"store_sum_balance_failed:{k}", cost, dec_clean, None, abs(h_pert.get(k, 0) - v), None, None)
-                    if k.startswith("store_cnt::") and h_pert.get(k, 0) != v:
-                        return VerificationResult(False, f"store_cnt_balance_failed:{k}", cost, dec_clean, None, abs(h_pert.get(k, 0) - v), None, None)
+            if wl.preserve_store_balance or wl.preserve_store_month_balance:
+                for k in sorted(h_clean.keys() | h_pert.keys()):
+                    kind = k.split("::", 1)[0]
+                    if kind in ("store_sum", "store_month_sum"):
+                        tolerance = wl.eta_cents
+                    elif kind in ("store_cnt", "store_month_cnt"):
+                        tolerance = 0
+                    else:
+                        continue
+                    difference = abs(h_pert.get(k, 0) - h_clean.get(k, 0))
+                    if difference > tolerance:
+                        return VerificationResult(False, f"{kind}_balance_failed:{k}", cost, dec_clean, None, difference, None, None)
+                    max_sum_diff = max(max_sum_diff, difference)
         else:
             max_sum_diff = abs(h_pert["global_sum_cents"] - h_clean["global_sum_cents"])
 

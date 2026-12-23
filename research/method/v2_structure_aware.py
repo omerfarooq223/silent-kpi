@@ -89,6 +89,22 @@ def _solve_subproblem_cpsat(
     global_sum_terms: list = [fixed_global_sum]
     global_cnt_terms: list = [fixed_global_cnt]
     cost_terms: list = []
+    store_balance = wl.validation_tier in ("schema_balancing", "strong_subgroup") and (
+        wl.preserve_store_balance or wl.preserve_store_month_balance
+    )
+    store_sum_deltas: dict[tuple[str, int | None], list] = {}
+    store_count_deltas: dict[tuple[str, int | None], list] = {}
+
+    def add_store_delta(store: str, month: int, amount: int, count_delta) -> None:
+        periods = []
+        if wl.preserve_store_balance:
+            periods.append(None)
+        if wl.preserve_store_month_balance:
+            periods.append(month)
+        for period in periods:
+            group = (store, period)
+            store_sum_deltas.setdefault(group, []).append(amount * count_delta)
+            store_count_deltas.setdefault(group, []).append(count_delta)
 
     if op_type == "reassign_store":
         x = {}
@@ -119,6 +135,9 @@ def _solve_subproblem_cpsat(
                     model.AddHint(v, 0)
                 if sk != orig_sk:
                     cost_terms.append(v)
+                    if store_balance:
+                        add_store_delta(store_id_by_key[orig_sk], c_month, amt, -v)
+                        add_store_delta(store_id_by_key[sk], c_month, amt, v)
                 sid = store_id_by_key[sk]
                 if wl.query_template == "store_cat_rev":
                     grp = f"{sid}|{cat}"
@@ -180,6 +199,9 @@ def _solve_subproblem_cpsat(
                 if dk != orig_dk:
                     cost_terms.append(v)
                 m = date_month_by_key[dk]
+                if store_balance and wl.preserve_store_month_balance and m != int(row[6]):
+                    add_store_delta(sid, int(row[6]), amt, -v)
+                    add_store_delta(sid, m, amt, v)
                 if wl.query_template == "store_cat_rev":
                     grp = f"{sid}|{cat}"
                     if m == wl.target_month:
@@ -236,6 +258,8 @@ def _solve_subproblem_cpsat(
             omit_v[r_i] = o_var
             cost_terms.append(d_var)
             cost_terms.append(o_var)
+            if store_balance:
+                add_store_delta(sid, c_month, amt, d_var - o_var)
 
             if wl.query_template == "store_cat_rev":
                 grp = f"{sid}|{cat}"
@@ -300,6 +324,11 @@ def _solve_subproblem_cpsat(
     total_cost = sum(cost_terms)
     model.Add(total_cost >= 1)
     model.Add(total_cost <= grammar.max_edit_cost)
+
+    # Rows outside the prefix do not contribute a delta.
+    for group, deltas in store_sum_deltas.items():
+        model.AddLinearConstraint(sum(deltas), -wl.eta_cents, wl.eta_cents)
+        model.Add(sum(store_count_deltas[group]) == 0)
 
     if wl.validation_tier in ("schema_balancing", "strong_subgroup"):
         model.Add(sum(global_cnt_terms) == h_clean["global_row_count"])

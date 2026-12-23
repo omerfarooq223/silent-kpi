@@ -1,0 +1,1708 @@
+{
+  "sources": [
+    "runs.csv",
+    "realworld_runs.csv",
+    "recent_realworld_runs.csv",
+    "ablation_runs.csv",
+    "recent_mixed_flux.json",
+    "longitudinal_guards.csv",
+    "recent_longitudinal_guards.csv"
+  ],
+  "n_pairs": 225,
+  "n_workloads": 45,
+  "capping_seconds": 8.0,
+  "workload_wilcoxon_p": 5.684341886080802e-14,
+  "faster_workloads": 45,
+  "configurations": [
+    {
+      "benchmark": "tpcds",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 15,
+      "time_budget_sec": 8.0,
+      "margin_regime": "tight_1.5pct",
+      "query_template": "store_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "scale_2000",
+      "n_rows": [
+        2000
+      ],
+      "n_groups": [
+        6
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": 35566398,
+      "target_group": "AAAAAAAAIAAAAAAA",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 15,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 15,
+      "time_budget_sec": 8.0,
+      "margin_regime": "tight_1.5pct",
+      "query_template": "store_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "scale_5000",
+      "n_rows": [
+        5000
+      ],
+      "n_groups": [
+        6
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": 83187220,
+      "target_group": "AAAAAAAACAAAAAAA",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 15,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 15,
+      "time_budget_sec": 8.0,
+      "margin_regime": "tight_1.5pct",
+      "query_template": "store_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "scale_10000",
+      "n_rows": [
+        10000
+      ],
+      "n_groups": [
+        6
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": 162904483,
+      "target_group": "AAAAAAAACAAAAAAA",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 15,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 15,
+      "time_budget_sec": 8.0,
+      "margin_regime": "tight_1.5pct",
+      "query_template": "store_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "scale_20000",
+      "n_rows": [
+        20000
+      ],
+      "n_groups": [
+        6
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": 310617550,
+      "target_group": "AAAAAAAACAAAAAAA",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 15,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 15,
+      "time_budget_sec": 8.0,
+      "margin_regime": "tight_1.5pct",
+      "query_template": "store_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "scale_35000",
+      "n_rows": [
+        35000
+      ],
+      "n_groups": [
+        6
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": 525475543,
+      "target_group": "AAAAAAAAKAAAAAAA",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 15,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 12,
+      "time_budget_sec": 8.0,
+      "margin_regime": "tight_1pct",
+      "query_template": "store_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "ds_margin_tight",
+      "n_rows": [
+        10000
+      ],
+      "n_groups": [
+        6
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": 163731409,
+      "target_group": "AAAAAAAACAAAAAAA",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 12,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 15,
+      "time_budget_sec": 8.0,
+      "margin_regime": "medium_4pct",
+      "query_template": "store_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "ds_margin_med",
+      "n_rows": [
+        10000
+      ],
+      "n_groups": [
+        6
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": 158769851,
+      "target_group": "AAAAAAAACAAAAAAA",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 15,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "reassign_store",
+      "validation_tier": "strong_subgroup",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "infeasible_50pct",
+      "query_template": "store_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "ds_infeasible",
+      "n_rows": [
+        10000
+      ],
+      "n_groups": [
+        6
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": 82692631,
+      "target_group": "AAAAAAAACAAAAAAA",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_only",
+      "edit_budget": 15,
+      "time_budget_sec": 8.0,
+      "margin_regime": "medium_3pct",
+      "query_template": "store_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "ds_tier_schema",
+      "n_rows": [
+        10000
+      ],
+      "n_groups": [
+        6
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": 160423704,
+      "target_group": "AAAAAAAACAAAAAAA",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 15,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "reassign_store",
+      "validation_tier": "strong_subgroup",
+      "edit_budget": 15,
+      "time_budget_sec": 8.0,
+      "margin_regime": "medium_3pct",
+      "query_template": "store_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "ds_tier_strong",
+      "n_rows": [
+        10000
+      ],
+      "n_groups": [
+        6
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": 160423704,
+      "target_group": "AAAAAAAACAAAAAAA",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 15,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 20,
+      "time_budget_sec": 8.0,
+      "margin_regime": "rank_gap",
+      "query_template": "store_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "ds_rank_catbal",
+      "n_rows": [
+        10000
+      ],
+      "n_groups": [
+        6
+      ],
+      "decision_type": "pairwise_rank",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": null,
+      "target_group": "AAAAAAAACAAAAAAA",
+      "compare_group": "AAAAAAAAIAAAAAAA",
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": true,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 20,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 12,
+      "time_budget_sec": 8.0,
+      "margin_regime": "medium_4pct",
+      "query_template": "store_cat_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "ds_store_cat",
+      "n_rows": [
+        10000
+      ],
+      "n_groups": [
+        64
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": 20906559,
+      "target_group": "AAAAAAAACAAAAAAA|Sports",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 12,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "date_shift",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 15,
+      "time_budget_sec": 8.0,
+      "margin_regime": "period_sign",
+      "query_template": "period_delta",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "ds_period_shift",
+      "n_rows": [
+        10000
+      ],
+      "n_groups": [
+        6
+      ],
+      "decision_type": "period_sign",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": null,
+      "target_group": "AAAAAAAAIAAAAAAA",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "date_shift"
+      ],
+      "max_date_shift_days": 5,
+      "max_edit_cost": 15,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "dup_omit",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 8,
+      "time_budget_sec": 8.0,
+      "margin_regime": "exact_pair",
+      "query_template": "store_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "ds_dup_omit",
+      "n_rows": [
+        10000
+      ],
+      "n_groups": [
+        6
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": 165381262,
+      "target_group": "AAAAAAAACAAAAAAA",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "dup_omit"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 8,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 12,
+      "time_budget_sec": 8.0,
+      "margin_regime": "ratio_0.5pct",
+      "query_template": "store_avg_ticket",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "ds_avg_ticket",
+      "n_rows": [
+        10000
+      ],
+      "n_groups": [
+        6
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": 184689,
+      "target_group": "AAAAAAAACAAAAAAA",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 12,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpch",
+      "fault_op": "reassign_store",
+      "validation_tier": "strong_subgroup",
+      "edit_budget": 12,
+      "time_budget_sec": 8.0,
+      "margin_regime": "tight_10pct",
+      "query_template": "store_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "tpch_rev_region",
+      "n_rows": [
+        8113
+      ],
+      "n_groups": [
+        25
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 199401,
+      "prev_month": 199312,
+      "window_start_date_key": 19931201,
+      "window_end_date_key": 19940131,
+      "threshold_cents": 668209726,
+      "target_group": "STORE_10",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 12,
+      "same_region_only": true
+    },
+    {
+      "benchmark": "tpch",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "cnt_3",
+      "query_template": "store_cnt",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "tpch_cnt",
+      "n_rows": [
+        8113
+      ],
+      "n_groups": [
+        25
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 199401,
+      "prev_month": 199312,
+      "window_start_date_key": 19931201,
+      "window_end_date_key": 19940131,
+      "threshold_cents": 213,
+      "target_group": "STORE_10",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "synthetic",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 4,
+      "time_budget_sec": 10.0,
+      "margin_regime": "exact_grid",
+      "query_template": "store_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "syn_exact",
+      "n_rows": [
+        20
+      ],
+      "n_groups": [
+        3,
+        4
+      ],
+      "seed_parameters": [
+        {
+          "seed": 11,
+          "target_month": 202501,
+          "target_group": "S2",
+          "threshold_cents": 8500,
+          "eta_cents": 0
+        },
+        {
+          "seed": 22,
+          "target_month": 202501,
+          "target_group": "S4",
+          "threshold_cents": 15500,
+          "eta_cents": 0
+        },
+        {
+          "seed": 33,
+          "target_month": 202501,
+          "target_group": "S3",
+          "threshold_cents": 8000,
+          "eta_cents": 0
+        },
+        {
+          "seed": 44,
+          "target_month": 202501,
+          "target_group": "S1",
+          "threshold_cents": 8000,
+          "eta_cents": 0
+        },
+        {
+          "seed": 55,
+          "target_month": 202501,
+          "target_group": "S1",
+          "threshold_cents": 10000,
+          "eta_cents": 0
+        }
+      ]
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 8,
+      "time_budget_sec": 8.0,
+      "margin_regime": "having_cnt_3",
+      "query_template": "having_filtered_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "ds_having_evict",
+      "n_rows": [
+        10000
+      ],
+      "n_groups": [
+        2
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": 82692631,
+      "target_group": "AAAAAAAACAAAAAAA",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": 889,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 8,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 20,
+      "time_budget_sec": 8.0,
+      "margin_regime": "rolling_rank",
+      "query_template": "window_rolling_rank",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "ds_window_rank",
+      "n_rows": [
+        10000
+      ],
+      "n_groups": [
+        6
+      ],
+      "decision_type": "pairwise_rank",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": null,
+      "target_group": "AAAAAAAACAAAAAAA",
+      "compare_group": "AAAAAAAAIAAAAAAA",
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 20,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "tpcds",
+      "fault_op": "scd_version_split",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 12,
+      "time_budget_sec": 8.0,
+      "margin_regime": "scd2_2pct",
+      "query_template": "scd_tier_rev",
+      "suite": "TPC-derived and synthetic",
+      "workload_id": "ds_scd2_split",
+      "n_rows": [
+        10000
+      ],
+      "n_groups": [
+        2
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 200212,
+      "prev_month": 200211,
+      "window_start_date_key": 2452580,
+      "window_end_date_key": 2452640,
+      "threshold_cents": 260184643,
+      "target_group": "Flagship",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": true,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "scd_version_split"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 12,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "olist",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "4pct_drop",
+      "query_template": "store_rev",
+      "suite": "Olist and UCI",
+      "workload_id": "olist_thresh",
+      "n_rows": [
+        15637
+      ],
+      "n_groups": [
+        17
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 201805,
+      "prev_month": 201804,
+      "window_start_date_key": 20180401,
+      "window_end_date_key": 20180531,
+      "threshold_cents": 7256387,
+      "target_group": "PR",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "olist",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "rank_cat74",
+      "query_template": "store_rev",
+      "suite": "Olist and UCI",
+      "workload_id": "olist_rank_cat",
+      "n_rows": [
+        15637
+      ],
+      "n_groups": [
+        17
+      ],
+      "decision_type": "pairwise_rank",
+      "target_month": 201805,
+      "prev_month": 201804,
+      "window_start_date_key": 20180401,
+      "window_end_date_key": 20180531,
+      "threshold_cents": null,
+      "target_group": "PR",
+      "compare_group": "RJ",
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": true,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "olist",
+      "fault_op": "date_shift",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 12,
+      "time_budget_sec": 8.0,
+      "margin_regime": "shift_2pct",
+      "query_template": "store_rev",
+      "suite": "Olist and UCI",
+      "workload_id": "olist_shift",
+      "n_rows": [
+        15637
+      ],
+      "n_groups": [
+        17
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 201805,
+      "prev_month": 201804,
+      "window_start_date_key": 20180401,
+      "window_end_date_key": 20180531,
+      "threshold_cents": 7407562,
+      "target_group": "PR",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "date_shift"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 12,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "olist",
+      "fault_op": "dup_omit",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "dup_1.5pct",
+      "query_template": "store_rev",
+      "suite": "Olist and UCI",
+      "workload_id": "olist_dup",
+      "n_rows": [
+        15637
+      ],
+      "n_groups": [
+        17
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 201805,
+      "prev_month": 201804,
+      "window_start_date_key": 20180401,
+      "window_end_date_key": 20180531,
+      "threshold_cents": 7445355,
+      "target_group": "PR",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "dup_omit"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "olist",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 16,
+      "time_budget_sec": 8.0,
+      "margin_regime": "rolling_rank",
+      "query_template": "window_rolling_rank",
+      "suite": "Olist and UCI",
+      "workload_id": "olist_window",
+      "n_rows": [
+        15637
+      ],
+      "n_groups": [
+        17
+      ],
+      "decision_type": "pairwise_rank",
+      "target_month": 201805,
+      "prev_month": 201804,
+      "window_start_date_key": 20180401,
+      "window_end_date_key": 20180531,
+      "threshold_cents": null,
+      "target_group": "RJ",
+      "compare_group": "MG",
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 16,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "olist",
+      "fault_op": "scd_version_split",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 12,
+      "time_budget_sec": 8.0,
+      "margin_regime": "scd2_2pct",
+      "query_template": "scd_tier_rev",
+      "suite": "Olist and UCI",
+      "workload_id": "olist_scd2",
+      "n_rows": [
+        15637
+      ],
+      "n_groups": [
+        2
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 201805,
+      "prev_month": 201804,
+      "window_start_date_key": 20180401,
+      "window_end_date_key": 20180531,
+      "threshold_cents": 12090253,
+      "target_group": "Flagship",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": true,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "scd_version_split"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 12,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "olist",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "full_110k",
+      "query_template": "store_rev",
+      "suite": "Olist and UCI",
+      "workload_id": "olist_full_110k",
+      "n_rows": [
+        110197
+      ],
+      "n_groups": [
+        17
+      ],
+      "decision_type": "pairwise_rank",
+      "target_month": 201805,
+      "prev_month": 201804,
+      "window_start_date_key": 20160915,
+      "window_end_date_key": 20180829,
+      "threshold_cents": null,
+      "target_group": "PR",
+      "compare_group": "RJ",
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "uci_retail",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "rank_34k",
+      "query_template": "store_rev",
+      "suite": "Olist and UCI",
+      "workload_id": "uci_rank_1m",
+      "n_rows": [
+        34483
+      ],
+      "n_groups": [
+        24
+      ],
+      "decision_type": "pairwise_rank",
+      "target_month": 201108,
+      "prev_month": null,
+      "window_start_date_key": 20110801,
+      "window_end_date_key": 20110831,
+      "threshold_cents": null,
+      "target_group": "Germany",
+      "compare_group": "EIRE",
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "uci_retail",
+      "fault_op": "dup_omit",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "dup_34k",
+      "query_template": "store_rev",
+      "suite": "Olist and UCI",
+      "workload_id": "uci_dup_1m",
+      "n_rows": [
+        34483
+      ],
+      "n_groups": [
+        24
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 201108,
+      "prev_month": null,
+      "window_start_date_key": 20110801,
+      "window_end_date_key": 20110831,
+      "threshold_cents": 1893245,
+      "target_group": "Germany",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "dup_omit"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "uci_retail",
+      "fault_op": "date_shift",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "shift_73k",
+      "query_template": "store_rev",
+      "suite": "Olist and UCI",
+      "workload_id": "uci_shift_2m",
+      "n_rows": [
+        73127
+      ],
+      "n_groups": [
+        24
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 201108,
+      "prev_month": 201107,
+      "window_start_date_key": 20110701,
+      "window_end_date_key": 20110831,
+      "threshold_cents": 1902856,
+      "target_group": "Germany",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "date_shift"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "uci_retail",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "full_530k",
+      "query_template": "store_rev",
+      "suite": "Olist and UCI",
+      "workload_id": "uci_full_530k",
+      "n_rows": [
+        530100
+      ],
+      "n_groups": [
+        23
+      ],
+      "decision_type": "pairwise_rank",
+      "target_month": 201111,
+      "prev_month": 201110,
+      "window_start_date_key": 20101201,
+      "window_end_date_key": 20111209,
+      "threshold_cents": null,
+      "target_group": "France",
+      "compare_group": "EIRE",
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "nyc_tlc",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "thresh_1.5pct",
+      "query_template": "store_rev",
+      "suite": "NYC and UK",
+      "workload_id": "nyc_thresh",
+      "n_rows": [
+        101931
+      ],
+      "n_groups": [
+        229
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 202512,
+      "prev_month": 202511,
+      "window_start_date_key": 20251101,
+      "window_end_date_key": 20251231,
+      "threshold_cents": 5791424,
+      "target_group": "161_Midtown_Center",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "nyc_tlc",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "rank_cat",
+      "query_template": "store_rev",
+      "suite": "NYC and UK",
+      "workload_id": "nyc_rank_cat",
+      "n_rows": [
+        101931
+      ],
+      "n_groups": [
+        229
+      ],
+      "decision_type": "pairwise_rank",
+      "target_month": 202512,
+      "prev_month": 202511,
+      "window_start_date_key": 20251101,
+      "window_end_date_key": 20251231,
+      "threshold_cents": null,
+      "target_group": "234_Union_Sq",
+      "compare_group": "068_East_Chelsea",
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": true,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "nyc_tlc",
+      "fault_op": "date_shift",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 12,
+      "time_budget_sec": 8.0,
+      "margin_regime": "ny_boundary_shift",
+      "query_template": "store_rev",
+      "suite": "NYC and UK",
+      "workload_id": "nyc_shift_26",
+      "n_rows": [
+        97518
+      ],
+      "n_groups": [
+        230
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 202601,
+      "prev_month": 202512,
+      "window_start_date_key": 20251201,
+      "window_end_date_key": 20260131,
+      "threshold_cents": 4927713,
+      "target_group": "161_Midtown_Center",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "date_shift"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 12,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "nyc_tlc",
+      "fault_op": "dup_omit",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "dup_0.8pct",
+      "query_template": "store_rev",
+      "suite": "NYC and UK",
+      "workload_id": "nyc_dup",
+      "n_rows": [
+        101931
+      ],
+      "n_groups": [
+        229
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 202512,
+      "prev_month": 202511,
+      "window_start_date_key": 20251101,
+      "window_end_date_key": 20251231,
+      "threshold_cents": 5832582,
+      "target_group": "161_Midtown_Center",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "dup_omit"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "nyc_tlc",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 12,
+      "time_budget_sec": 8.0,
+      "margin_regime": "rolling_rank",
+      "query_template": "window_rolling_rank",
+      "suite": "NYC and UK",
+      "workload_id": "nyc_window",
+      "n_rows": [
+        101931
+      ],
+      "n_groups": [
+        229
+      ],
+      "decision_type": "pairwise_rank",
+      "target_month": 202512,
+      "prev_month": 202511,
+      "window_start_date_key": 20251101,
+      "window_end_date_key": 20251231,
+      "threshold_cents": null,
+      "target_group": "068_East_Chelsea",
+      "compare_group": "163_Midtown_North",
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 12,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "nyc_tlc",
+      "fault_op": "scd_version_split",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "scd2_0.3pct",
+      "query_template": "scd_tier_rev",
+      "suite": "NYC and UK",
+      "workload_id": "nyc_scd2",
+      "n_rows": [
+        101931
+      ],
+      "n_groups": [
+        2
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 202512,
+      "prev_month": 202511,
+      "window_start_date_key": 20251101,
+      "window_end_date_key": 20251231,
+      "threshold_cents": 97579557,
+      "target_group": "Flagship",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": true,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "scd_version_split"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "uk_land_registry",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "thresh_2pct",
+      "query_template": "store_rev",
+      "suite": "NYC and UK",
+      "workload_id": "uk_thresh",
+      "n_rows": [
+        169662
+      ],
+      "n_groups": [
+        113
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 202512,
+      "prev_month": 202511,
+      "window_start_date_key": 20251101,
+      "window_end_date_key": 20251231,
+      "threshold_cents": 1000989229,
+      "target_group": "SURREY",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "uk_land_registry",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "rank_cat5",
+      "query_template": "store_rev",
+      "suite": "NYC and UK",
+      "workload_id": "uk_rank_cat",
+      "n_rows": [
+        169662
+      ],
+      "n_groups": [
+        113
+      ],
+      "decision_type": "pairwise_rank",
+      "target_month": 202512,
+      "prev_month": 202511,
+      "window_start_date_key": 20251101,
+      "window_end_date_key": 20251231,
+      "threshold_cents": null,
+      "target_group": "SURREY",
+      "compare_group": "ESSEX",
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": true,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "uk_land_registry",
+      "fault_op": "date_shift",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 12,
+      "time_budget_sec": 8.0,
+      "margin_regime": "shift_1pct",
+      "query_template": "store_rev",
+      "suite": "NYC and UK",
+      "workload_id": "uk_shift",
+      "n_rows": [
+        169662
+      ],
+      "n_groups": [
+        113
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 202512,
+      "prev_month": 202511,
+      "window_start_date_key": 20251101,
+      "window_end_date_key": 20251231,
+      "threshold_cents": 1011203405,
+      "target_group": "SURREY",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "date_shift"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 12,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "uk_land_registry",
+      "fault_op": "dup_omit",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "dup_0.5pct",
+      "query_template": "store_rev",
+      "suite": "NYC and UK",
+      "workload_id": "uk_dup",
+      "n_rows": [
+        169662
+      ],
+      "n_groups": [
+        113
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 202512,
+      "prev_month": 202511,
+      "window_start_date_key": 20251101,
+      "window_end_date_key": 20251231,
+      "threshold_cents": 1016310493,
+      "target_group": "SURREY",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "dup_omit"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "uk_land_registry",
+      "fault_op": "scd_version_split",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "scd2_1pct",
+      "query_template": "scd_tier_rev",
+      "suite": "NYC and UK",
+      "workload_id": "uk_scd2",
+      "n_rows": [
+        169662
+      ],
+      "n_groups": [
+        2
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 202512,
+      "prev_month": 202511,
+      "window_start_date_key": 20251101,
+      "window_end_date_key": 20251231,
+      "threshold_cents": 17729119065,
+      "target_group": "Flagship",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": true,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "scd_version_split"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "uk_land_registry",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "full_1004k",
+      "query_template": "store_rev",
+      "suite": "NYC and UK",
+      "workload_id": "uk_full_1m",
+      "n_rows": [
+        1004363
+      ],
+      "n_groups": [
+        113
+      ],
+      "decision_type": "pairwise_rank",
+      "target_month": 202512,
+      "prev_month": 202511,
+      "window_start_date_key": 20250101,
+      "window_end_date_key": 20251231,
+      "threshold_cents": null,
+      "target_group": "SURREY",
+      "compare_group": "ESSEX",
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "nyc_tlc",
+      "fault_op": "reassign_store",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 10,
+      "time_budget_sec": 8.0,
+      "margin_regime": "full_1000k_rank",
+      "query_template": "store_rev",
+      "suite": "NYC and UK",
+      "workload_id": "nyc_full_1m",
+      "n_rows": [
+        1000000
+      ],
+      "n_groups": [
+        249
+      ],
+      "decision_type": "pairwise_rank",
+      "target_month": 202512,
+      "prev_month": 202511,
+      "window_start_date_key": 20251001,
+      "window_end_date_key": 20260131,
+      "threshold_cents": null,
+      "target_group": "230_Times_Sq_Theatre_District",
+      "compare_group": "236_Upper_East_Side_North",
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "reassign_store"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 10,
+      "same_region_only": false
+    },
+    {
+      "benchmark": "nyc_tlc",
+      "fault_op": "date_shift",
+      "validation_tier": "schema_balancing",
+      "edit_budget": 12,
+      "time_budget_sec": 8.0,
+      "margin_regime": "full_1000k_shift",
+      "query_template": "store_rev",
+      "suite": "NYC and UK",
+      "workload_id": "nyc_shift_1m",
+      "n_rows": [
+        1000000
+      ],
+      "n_groups": [
+        248
+      ],
+      "decision_type": "threshold_ge",
+      "target_month": 202601,
+      "prev_month": 202512,
+      "window_start_date_key": 20251001,
+      "window_end_date_key": 20260131,
+      "threshold_cents": 24087877,
+      "target_group": "161_Midtown_Center",
+      "compare_group": null,
+      "eta_cents": 0,
+      "subgroup_max_rel_shift": 0.25,
+      "preserve_category_balance": false,
+      "preserve_store_balance": false,
+      "having_min_cnt": null,
+      "allowed_ops": [
+        "date_shift"
+      ],
+      "max_date_shift_days": 3,
+      "max_edit_cost": 12,
+      "same_region_only": false
+    }
+  ],
+  "full_window_verified_cutoff_total": 118,
+  "prefix_protocol": {
+    "normal_floor": 25,
+    "normal_multiplier": 4,
+    "sensitivity_floor": 10,
+    "sensitivity_multipliers": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "main_duckdb_threads": 4,
+    "prefix_order_probe_duckdb_threads": 1,
+    "cp_sat_workers": 1
+  }
+}

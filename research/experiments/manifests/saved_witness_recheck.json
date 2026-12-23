@@ -1,0 +1,62 @@
+{
+  "olist_rank_cat": {
+    "valid": true,
+    "reason": "VALID_WITNESS",
+    "edit_cost": 2,
+    "clean_decision": true,
+    "perturbed_decision": false,
+    "max_h_diff": 0,
+    "kpi_clean_target": 7558737,
+    "kpi_perturbed_target": 7178937,
+    "clean_compare": 7083184,
+    "perturbed_compare": 7462984
+  },
+  "uci_full_530k": {
+    "valid": true,
+    "reason": "VALID_WITNESS",
+    "edit_cost": 2,
+    "clean_decision": true,
+    "perturbed_decision": false,
+    "max_h_diff": 0,
+    "kpi_clean_target": 3175871,
+    "kpi_perturbed_target": 3115727,
+    "clean_compare": 3073843,
+    "perturbed_compare": 3133987
+  },
+  "nyc_full_1m": {
+    "valid": true,
+    "reason": "VALID_WITNESS",
+    "edit_cost": 3,
+    "clean_decision": true,
+    "perturbed_decision": false,
+    "max_h_diff": 0,
+    "kpi_clean_target": 25246468,
+    "kpi_perturbed_target": 25155754,
+    "clean_compare": 25070039,
+    "perturbed_compare": 25160753
+  },
+  "nyc_1m_count_preserving_swap": {
+    "valid": true,
+    "reason": "VALID_WITNESS",
+    "edit_cost": 2,
+    "clean_decision": true,
+    "perturbed_decision": false,
+    "max_h_diff": 0,
+    "kpi_clean_target": 24160359,
+    "kpi_perturbed_target": 24142244,
+    "det_3rule": false,
+    "det_4rule_flux": false
+  },
+  "uk_full_1m": {
+    "valid": true,
+    "reason": "VALID_WITNESS",
+    "edit_cost": 1,
+    "clean_decision": true,
+    "perturbed_decision": false,
+    "max_h_diff": 0,
+    "kpi_clean_target": 1021417581,
+    "kpi_perturbed_target": 999457581,
+    "clean_compare": 1019798242,
+    "perturbed_compare": 1041758242
+  }
+}

@@ -1,0 +1,1659 @@
+{
+  "seed": 11,
+  "duckdb_threads": 1,
+  "cp_sat_workers": 1,
+  "budget_sec": 8,
+  "runs": [
+    {
+      "workload": "ds_margin_tight",
+      "method": "v1_cpsat",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 1.9906223340003635,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 6953,
+          "new_store_key": 12,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 8397,
+          "new_store_key": 12,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.013787834002869204,
+        "solver_sec": 0.5921947500028182,
+        "verify_sec": 0.011148917001264635,
+        "n_solver_vars": 120000,
+        "model_build_sec": 1.3088849159976235,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "workload": "ds_margin_tight",
+      "method": "v1_dep_proj",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.33389850000094157,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 6953,
+          "new_store_key": 12,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 8397,
+          "new_store_key": 12,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.017429291001462843,
+        "solver_sec": 0.10270250000030501,
+        "verify_sec": 0.00905104199773632,
+        "n_solver_vars": 20592,
+        "timed_out": false,
+        "projected_rows": 1716,
+        "prefix_schedule": [
+          1716
+        ],
+        "model_build_sec": 0.17547325000487035,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 2.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 1716
+      }
+    },
+    {
+      "workload": "ds_margin_tight",
+      "method": "v1_dep_cap",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.33456324999860954,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 6953,
+          "new_store_key": 12,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 8397,
+          "new_store_key": 12,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.01693666700157337,
+        "solver_sec": 0.10178187500423519,
+        "verify_sec": 0.00989879199914867,
+        "n_solver_vars": 20592,
+        "timed_out": false,
+        "projected_rows": 1716,
+        "prefix_schedule": [
+          1716
+        ],
+        "model_build_sec": 0.17652395900222473,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 2.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 1716
+      }
+    },
+    {
+      "workload": "ds_margin_tight",
+      "method": "v1_dep_hints",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.40825654200307326,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 6953,
+          "new_store_key": 12,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 8397,
+          "new_store_key": 12,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.016716042002371978,
+        "solver_sec": 0.1029377079976257,
+        "verify_sec": 0.008294250001199543,
+        "n_solver_vars": 20592,
+        "timed_out": false,
+        "projected_rows": 1716,
+        "prefix_schedule": [
+          1716
+        ],
+        "model_build_sec": 0.2509653749948484,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 2.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 1716
+      }
+    },
+    {
+      "workload": "ds_margin_tight",
+      "method": "v2_structure",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.032741832997999154,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 5572,
+          "new_store_key": 12,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 6378,
+          "new_store_key": 12,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.01672975000110455,
+        "solver_sec": 0.0023157090035965666,
+        "verify_sec": 0.008081250001851004,
+        "n_solver_vars": 576,
+        "timed_out": false,
+        "projected_rows": 1716,
+        "prefix_schedule": [
+          48,
+          192,
+          1716
+        ],
+        "model_build_sec": 0.0050792920010280795,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 2.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 48
+      }
+    },
+    {
+      "workload": "ds_tier_strong",
+      "method": "v1_cpsat",
+      "status": "TIMEOUT",
+      "elapsed_sec": 8.028134542000771,
+      "verified": false,
+      "verified_edits": [],
+      "metrics": {
+        "sql_prep_sec": 0.011755916995753068,
+        "solver_sec": 6.866753458001767,
+        "verify_sec": 0.0,
+        "n_solver_vars": 120000,
+        "model_build_sec": 1.1495257089991355,
+        "cp_sat_attempts": [
+          {
+            "status": "UNKNOWN",
+            "objective_bound": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "workload": "ds_tier_strong",
+      "method": "v1_dep_proj",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 1.258294624996779,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 6953,
+          "new_store_key": 7,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 8397,
+          "new_store_key": 12,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9427,
+          "new_store_key": 6,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9491,
+          "new_store_key": 7,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.019090041998424567,
+        "solver_sec": 0.9993193330010399,
+        "verify_sec": 0.010328208998544142,
+        "n_solver_vars": 20592,
+        "timed_out": false,
+        "projected_rows": 1716,
+        "prefix_schedule": [
+          1716
+        ],
+        "model_build_sec": 0.19802379199973075,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 4.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 1716
+      }
+    },
+    {
+      "workload": "ds_tier_strong",
+      "method": "v1_dep_cap",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 1.2102774169979966,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 6953,
+          "new_store_key": 7,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 8397,
+          "new_store_key": 12,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9427,
+          "new_store_key": 6,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9491,
+          "new_store_key": 7,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.01675770899601048,
+        "solver_sec": 0.9628690829995321,
+        "verify_sec": 0.010397499994724058,
+        "n_solver_vars": 20592,
+        "timed_out": false,
+        "projected_rows": 1716,
+        "prefix_schedule": [
+          1716
+        ],
+        "model_build_sec": 0.1908722919979482,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 4.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 1716
+      }
+    },
+    {
+      "workload": "ds_tier_strong",
+      "method": "v1_dep_hints",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 1.3737160840028082,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 6953,
+          "new_store_key": 7,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 8397,
+          "new_store_key": 12,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9427,
+          "new_store_key": 6,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9491,
+          "new_store_key": 6,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.016452958996524103,
+        "solver_sec": 1.0419340829976136,
+        "verify_sec": 0.009956415997294243,
+        "n_solver_vars": 20592,
+        "timed_out": false,
+        "projected_rows": 1716,
+        "prefix_schedule": [
+          1716
+        ],
+        "model_build_sec": 0.27667712500260677,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 4.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 1716
+      }
+    },
+    {
+      "workload": "ds_tier_strong",
+      "method": "v2_structure",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.03541308300191304,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 8397,
+          "new_store_key": 7,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 6953,
+          "new_store_key": 7,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9427,
+          "new_store_key": 7,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9491,
+          "new_store_key": 7,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.01687474999926053,
+        "solver_sec": 0.0029079999949317425,
+        "verify_sec": 0.008455292001599446,
+        "n_solver_vars": 720,
+        "timed_out": false,
+        "projected_rows": 1716,
+        "prefix_schedule": [
+          60,
+          240,
+          1716
+        ],
+        "model_build_sec": 0.006529624995891936,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 4.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 60
+      }
+    },
+    {
+      "workload": "ds_rank_catbal",
+      "method": "v1_cpsat",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 2.350264333996165,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 5572,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 6953,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 8397,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9427,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.012780249999195803,
+        "solver_sec": 1.0712606250017416,
+        "verify_sec": 0.010492791996512096,
+        "n_solver_vars": 120000,
+        "model_build_sec": 1.190123250002216,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "workload": "ds_rank_catbal",
+      "method": "v1_dep_proj",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.706539792001422,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 6953,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 8397,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9427,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9491,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.02137287500227103,
+        "solver_sec": 0.21761204100039322,
+        "verify_sec": 0.010032042002421804,
+        "n_solver_vars": 41280,
+        "timed_out": false,
+        "projected_rows": 3440,
+        "prefix_schedule": [
+          3440
+        ],
+        "model_build_sec": 0.39479970800312003,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 4.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 3440
+      }
+    },
+    {
+      "workload": "ds_rank_catbal",
+      "method": "v1_dep_cap",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.7109939579968341,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 6953,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 8397,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9427,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9491,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.018098667002050206,
+        "solver_sec": 0.21773170799860964,
+        "verify_sec": 0.011977958005445544,
+        "n_solver_vars": 41280,
+        "timed_out": false,
+        "projected_rows": 3440,
+        "prefix_schedule": [
+          3440
+        ],
+        "model_build_sec": 0.40132412499951897,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 4.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 3440
+      }
+    },
+    {
+      "workload": "ds_rank_catbal",
+      "method": "v1_dep_hints",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.8840442079963395,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 6953,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 8397,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9427,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9491,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.018885082994529512,
+        "solver_sec": 0.23572045900073135,
+        "verify_sec": 0.011391500003810506,
+        "n_solver_vars": 41280,
+        "timed_out": false,
+        "projected_rows": 3440,
+        "prefix_schedule": [
+          3440
+        ],
+        "model_build_sec": 0.5458739580062684,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 4.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 3440
+      }
+    },
+    {
+      "workload": "ds_rank_catbal",
+      "method": "v2_structure",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.05523879099928308,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 8397,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 6953,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9427,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 9491,
+          "new_store_key": 9,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.019558125000912696,
+        "solver_sec": 0.007840500002203044,
+        "verify_sec": 0.014152208997984417,
+        "n_solver_vars": 961,
+        "timed_out": false,
+        "projected_rows": 3440,
+        "prefix_schedule": [
+          80,
+          320,
+          3440
+        ],
+        "model_build_sec": 0.010025499999755993,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 4.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 80
+      }
+    },
+    {
+      "workload": "ds_period_shift",
+      "method": "v1_cpsat",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 1.6638339170021936,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 5020,
+          "new_store_key": null,
+          "new_date_key": 2452609,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 5251,
+          "new_store_key": null,
+          "new_date_key": 2452609,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 5278,
+          "new_store_key": null,
+          "new_date_key": 2452609,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.016828416999487672,
+        "solver_sec": 0.45321400000102585,
+        "verify_sec": 0.011413665997679345,
+        "n_solver_vars": 105245,
+        "model_build_sec": 1.0964852909964975,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 3.0
+          }
+        ]
+      }
+    },
+    {
+      "workload": "ds_period_shift",
+      "method": "v1_dep_proj",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.07908304100419628,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 5020,
+          "new_store_key": null,
+          "new_date_key": 2452609,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 5251,
+          "new_store_key": null,
+          "new_date_key": 2452609,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 5278,
+          "new_store_key": null,
+          "new_date_key": 2452609,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.017230333003681153,
+        "solver_sec": 0.015890499998931773,
+        "verify_sec": 0.01026537500001723,
+        "n_solver_vars": 3113,
+        "timed_out": false,
+        "projected_rows": 283,
+        "prefix_schedule": [
+          283
+        ],
+        "model_build_sec": 0.030774416998610832,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 3.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 283
+      }
+    },
+    {
+      "workload": "ds_period_shift",
+      "method": "v1_dep_cap",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.07772408400342101,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 5020,
+          "new_store_key": null,
+          "new_date_key": 2452609,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 5251,
+          "new_store_key": null,
+          "new_date_key": 2452609,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 5278,
+          "new_store_key": null,
+          "new_date_key": 2452609,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.01614658399921609,
+        "solver_sec": 0.01609120800276287,
+        "verify_sec": 0.010000374997616746,
+        "n_solver_vars": 3113,
+        "timed_out": false,
+        "projected_rows": 283,
+        "prefix_schedule": [
+          283
+        ],
+        "model_build_sec": 0.03026454099745024,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 3.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 283
+      }
+    },
+    {
+      "workload": "ds_period_shift",
+      "method": "v1_dep_hints",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.08583137499954319,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 5020,
+          "new_store_key": null,
+          "new_date_key": 2452609,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 5251,
+          "new_store_key": null,
+          "new_date_key": 2452609,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 5278,
+          "new_store_key": null,
+          "new_date_key": 2452609,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.016120666994538624,
+        "solver_sec": 0.015729083002952393,
+        "verify_sec": 0.01009929200517945,
+        "n_solver_vars": 3113,
+        "timed_out": false,
+        "projected_rows": 283,
+        "prefix_schedule": [
+          283
+        ],
+        "model_build_sec": 0.04012320800393354,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 3.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 283
+      }
+    },
+    {
+      "workload": "ds_period_shift",
+      "method": "v2_structure",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.03711545799887972,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 5251,
+          "new_store_key": null,
+          "new_date_key": 2452609,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 5020,
+          "new_store_key": null,
+          "new_date_key": 2452609,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 5278,
+          "new_store_key": null,
+          "new_date_key": 2452609,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.017293500000960194,
+        "solver_sec": 0.0029571250051958486,
+        "verify_sec": 0.009636666996811982,
+        "n_solver_vars": 660,
+        "timed_out": false,
+        "projected_rows": 283,
+        "prefix_schedule": [
+          60,
+          240,
+          283
+        ],
+        "model_build_sec": 0.006408332999853883,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 3.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 60
+      }
+    },
+    {
+      "workload": "ds_dup_omit",
+      "method": "v1_cpsat",
+      "status": "TIMEOUT",
+      "elapsed_sec": 7.998648834000051,
+      "verified": false,
+      "verified_edits": [],
+      "metrics": {
+        "sql_prep_sec": 0.012095167003280949,
+        "solver_sec": 7.797958417002519,
+        "verify_sec": 0.0,
+        "n_solver_vars": 20000,
+        "model_build_sec": 0.1884096670037252,
+        "cp_sat_attempts": [
+          {
+            "status": "UNKNOWN",
+            "objective_bound": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "workload": "ds_dup_omit",
+      "method": "v1_dep_proj",
+      "status": "TIMEOUT",
+      "elapsed_sec": 8.24546299999929,
+      "verified": false,
+      "verified_edits": [],
+      "metrics": {
+        "sql_prep_sec": 0.024077834001218434,
+        "solver_sec": 7.994611791000352,
+        "verify_sec": 0.0,
+        "n_solver_vars": 20000,
+        "timed_out": true,
+        "projected_rows": 10000,
+        "prefix_schedule": [
+          10000
+        ],
+        "model_build_sec": 0.19781762499769684,
+        "cp_sat_attempts": [
+          {
+            "status": "UNKNOWN",
+            "objective_bound": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "workload": "ds_dup_omit",
+      "method": "v1_dep_cap",
+      "status": "TIMEOUT",
+      "elapsed_sec": 8.30987233400083,
+      "verified": false,
+      "verified_edits": [],
+      "metrics": {
+        "sql_prep_sec": 0.11886579199926928,
+        "solver_sec": 7.897349999999278,
+        "verify_sec": 0.0,
+        "n_solver_vars": 20000,
+        "timed_out": true,
+        "projected_rows": 10000,
+        "prefix_schedule": [
+          10000
+        ],
+        "model_build_sec": 0.2613640839990694,
+        "cp_sat_attempts": [
+          {
+            "status": "UNKNOWN",
+            "objective_bound": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "workload": "ds_dup_omit",
+      "method": "v1_dep_hints",
+      "status": "TIMEOUT",
+      "elapsed_sec": 8.197377541997412,
+      "verified": false,
+      "verified_edits": [],
+      "metrics": {
+        "sql_prep_sec": 0.24358304199995473,
+        "solver_sec": 7.6264624999967054,
+        "verify_sec": 0.0,
+        "n_solver_vars": 20000,
+        "timed_out": true,
+        "projected_rows": 10000,
+        "prefix_schedule": [
+          10000
+        ],
+        "model_build_sec": 0.2991855829968699,
+        "cp_sat_attempts": [
+          {
+            "status": "UNKNOWN",
+            "objective_bound": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "workload": "ds_dup_omit",
+      "method": "v2_structure",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.047083375000511296,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 5591,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 8724,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.02685962499526795,
+        "solver_sec": 0.0022314169982564636,
+        "verify_sec": 0.015932374997646548,
+        "n_solver_vars": 64,
+        "timed_out": false,
+        "projected_rows": 10000,
+        "prefix_schedule": [
+          32,
+          128,
+          10000
+        ],
+        "model_build_sec": 0.0012715420016320422,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 2.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 32
+      }
+    },
+    {
+      "workload": "ds_infeasible",
+      "method": "v1_cpsat",
+      "status": "INFEASIBLE",
+      "elapsed_sec": 1.6717369170000893,
+      "verified": false,
+      "verified_edits": [],
+      "metrics": {
+        "sql_prep_sec": 0.012543958997412119,
+        "solver_sec": 0.5189815830017324,
+        "verify_sec": 0.0,
+        "n_solver_vars": 120000,
+        "model_build_sec": 1.1401351660024375,
+        "cp_sat_attempts": [
+          {
+            "status": "INFEASIBLE",
+            "objective_bound": null
+          }
+        ]
+      }
+    },
+    {
+      "workload": "ds_infeasible",
+      "method": "v1_dep_proj",
+      "status": "NO_WITNESS_FOUND",
+      "elapsed_sec": 0.4597082920008688,
+      "verified": false,
+      "verified_edits": [],
+      "metrics": {
+        "sql_prep_sec": 0.027768791995185893,
+        "solver_sec": 0.13674429099773988,
+        "verify_sec": 0.0,
+        "n_solver_vars": 20592,
+        "timed_out": false,
+        "projected_rows": 1716,
+        "prefix_schedule": [
+          1716
+        ],
+        "model_build_sec": 0.2779440840022289,
+        "cp_sat_attempts": [
+          {
+            "status": "INFEASIBLE",
+            "objective_bound": null
+          }
+        ]
+      }
+    },
+    {
+      "workload": "ds_infeasible",
+      "method": "v1_dep_cap",
+      "status": "NO_WITNESS_FOUND",
+      "elapsed_sec": 0.016149584000231698,
+      "verified": false,
+      "verified_edits": [],
+      "metrics": {
+        "sql_prep_sec": 0.01614812499610707,
+        "solver_sec": 0.0,
+        "verify_sec": 0.0,
+        "n_solver_vars": 0,
+        "timed_out": false
+      }
+    },
+    {
+      "workload": "ds_infeasible",
+      "method": "v1_dep_hints",
+      "status": "NO_WITNESS_FOUND",
+      "elapsed_sec": 0.013963875004264992,
+      "verified": false,
+      "verified_edits": [],
+      "metrics": {
+        "sql_prep_sec": 0.01396266700612614,
+        "solver_sec": 0.0,
+        "verify_sec": 0.0,
+        "n_solver_vars": 0,
+        "timed_out": false
+      }
+    },
+    {
+      "workload": "ds_infeasible",
+      "method": "v2_structure",
+      "status": "NO_WITNESS_FOUND",
+      "elapsed_sec": 0.01299016700068023,
+      "verified": false,
+      "verified_edits": [],
+      "metrics": {
+        "sql_prep_sec": 0.012989499999093823,
+        "solver_sec": 0.0,
+        "verify_sec": 0.0,
+        "n_solver_vars": 0,
+        "timed_out": false
+      }
+    },
+    {
+      "workload": "olist_rank_cat",
+      "method": "v1_cpsat",
+      "status": "TIMEOUT",
+      "elapsed_sec": 8.014671041994006,
+      "verified": false,
+      "verified_edits": [],
+      "metrics": {
+        "sql_prep_sec": 0.022374291998858098,
+        "solver_sec": 3.8260073329947772,
+        "verify_sec": 0.0,
+        "n_solver_vars": 344014,
+        "model_build_sec": 4.166038082999876,
+        "cp_sat_attempts": [
+          {
+            "status": "UNKNOWN",
+            "objective_bound": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "workload": "olist_rank_cat",
+      "method": "v1_dep_proj",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.6723856669996167,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 84401,
+          "new_store_key": 16,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 85561,
+          "new_store_key": 16,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.028372957996907644,
+        "solver_sec": 0.19197779100068146,
+        "verify_sec": 0.020943124996847473,
+        "n_solver_vars": 40283,
+        "timed_out": false,
+        "projected_rows": 1831,
+        "prefix_schedule": [
+          1831
+        ],
+        "model_build_sec": 0.3730869999999413,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 2.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 1831
+      }
+    },
+    {
+      "workload": "olist_rank_cat",
+      "method": "v1_dep_cap",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.6583465829971828,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 84401,
+          "new_store_key": 16,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 85561,
+          "new_store_key": 16,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.023859792003349867,
+        "solver_sec": 0.18549674999667332,
+        "verify_sec": 0.015641167003195733,
+        "n_solver_vars": 40283,
+        "timed_out": false,
+        "projected_rows": 1831,
+        "prefix_schedule": [
+          1831
+        ],
+        "model_build_sec": 0.3737938749982277,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 2.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 1831
+      }
+    },
+    {
+      "workload": "olist_rank_cat",
+      "method": "v1_dep_hints",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.9079724999974133,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 84401,
+          "new_store_key": 16,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 85561,
+          "new_store_key": 16,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.023764874997141305,
+        "solver_sec": 0.22655862499959767,
+        "verify_sec": 0.019566249997296836,
+        "n_solver_vars": 40283,
+        "timed_out": false,
+        "projected_rows": 1831,
+        "prefix_schedule": [
+          1831
+        ],
+        "model_build_sec": 0.5482832919951761,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 2.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 1831
+      }
+    },
+    {
+      "workload": "olist_rank_cat",
+      "method": "v2_structure",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.06295745800161967,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 84401,
+          "new_store_key": 16,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 85561,
+          "new_store_key": 16,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.02903537500242237,
+        "solver_sec": 0.004266667005140334,
+        "verify_sec": 0.018266458006110042,
+        "n_solver_vars": 881,
+        "timed_out": false,
+        "projected_rows": 1831,
+        "prefix_schedule": [
+          40,
+          160,
+          1831
+        ],
+        "model_build_sec": 0.010376166996138636,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 2.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 40
+      }
+    },
+    {
+      "workload": "uci_rank_1m",
+      "method": "v1_cpsat",
+      "status": "TIMEOUT",
+      "elapsed_sec": 17.044218625000212,
+      "verified": false,
+      "verified_edits": [],
+      "metrics": {
+        "sql_prep_sec": 0.0363798329999554,
+        "solver_sec": 1.7253866250030114,
+        "verify_sec": 0.0,
+        "n_solver_vars": 1310354,
+        "model_build_sec": 15.282129541999893,
+        "cp_sat_attempts": [
+          {
+            "status": "UNKNOWN",
+            "objective_bound": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "workload": "uci_rank_1m",
+      "method": "v1_dep_proj",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 1.051116416005243,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 301023,
+          "new_store_key": 11,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.12946075000218116,
+        "solver_sec": 0.2654826250000042,
+        "verify_sec": 0.054891833999136,
+        "n_solver_vars": 54986,
+        "timed_out": false,
+        "projected_rows": 1447,
+        "prefix_schedule": [
+          1447
+        ],
+        "model_build_sec": 0.49481295800069347,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 1.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 1447
+      }
+    },
+    {
+      "workload": "uci_rank_1m",
+      "method": "v1_dep_cap",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.9566727080018609,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 301023,
+          "new_store_key": 11,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.042433082999195904,
+        "solver_sec": 0.2337334580006427,
+        "verify_sec": 0.055284125002799556,
+        "n_solver_vars": 54986,
+        "timed_out": false,
+        "projected_rows": 1447,
+        "prefix_schedule": [
+          1447
+        ],
+        "model_build_sec": 0.4935141250025481,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 1.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 1447
+      }
+    },
+    {
+      "workload": "uci_rank_1m",
+      "method": "v1_dep_hints",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 1.5402363749963115,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 301023,
+          "new_store_key": 11,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.06351962500048103,
+        "solver_sec": 0.26697633400181076,
+        "verify_sec": 0.05157654100185027,
+        "n_solver_vars": 54986,
+        "timed_out": false,
+        "projected_rows": 1447,
+        "prefix_schedule": [
+          1447
+        ],
+        "model_build_sec": 1.0177721669970197,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 1.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 1447
+      }
+    },
+    {
+      "workload": "uci_rank_1m",
+      "method": "v2_structure",
+      "status": "WITNESS_FOUND",
+      "elapsed_sec": 0.1629975830001058,
+      "verified": true,
+      "verified_edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 301023,
+          "new_store_key": 11,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ],
+      "metrics": {
+        "sql_prep_sec": 0.09079037499759579,
+        "solver_sec": 0.007062625001708511,
+        "verify_sec": 0.04879204200551612,
+        "n_solver_vars": 1520,
+        "timed_out": false,
+        "projected_rows": 1447,
+        "prefix_schedule": [
+          40,
+          160,
+          1447
+        ],
+        "model_build_sec": 0.014336750005895738,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 1.0
+          }
+        ],
+        "prefix_stage": 1,
+        "prefix_rows": 40
+      }
+    }
+  ]
+}

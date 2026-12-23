@@ -1,0 +1,144 @@
+{
+  "budget_sec": 8.0,
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 42,
+  "timing": {
+    "benchmark": {
+      "source": "runs.csv",
+      "pairs": 100,
+      "discovery_at_run_end": {
+        "full_window_verified": 85,
+        "ranked_prefix_verified": 100,
+        "mcnemar_exact_p": 6.103515625e-05
+      },
+      "discovery_by_cutoff": {
+        "full_window_verified": 84,
+        "ranked_prefix_verified": 100,
+        "mcnemar_exact_p": 3.0517578125e-05
+      },
+      "full_window_elapsed_over_cutoff": 13,
+      "ranked_prefix_elapsed_over_cutoff": 0,
+      "elapsed_at_run_end": {
+        "median_ratio": 51.31083278773946,
+        "ci95": [
+          47.3110848308287,
+          56.901556916960956
+        ],
+        "wilcoxon_two_sided_p": 3.89655984509591e-18,
+        "rank_biserial_correlation": 1.0
+      },
+      "elapsed_capped_at_cutoff": {
+        "median_ratio": 51.31083278773946,
+        "ci95": [
+          47.3110848308287,
+          56.901556916960956
+        ],
+        "wilcoxon_two_sided_p": 3.89655984509591e-18,
+        "rank_biserial_correlation": 1.0
+      },
+      "first_verified_witness_when_both_succeed": {
+        "pairs": 85,
+        "full_window_median_sec": 1.764915,
+        "ranked_prefix_median_sec": 0.036333,
+        "paired_median_ratio": 47.67102083093567
+      }
+    },
+    "olist_uci": {
+      "source": "realworld_runs.csv",
+      "pairs": 55,
+      "discovery_at_run_end": {
+        "full_window_verified": 32,
+        "ranked_prefix_verified": 55,
+        "mcnemar_exact_p": 2.384185791015625e-07
+      },
+      "discovery_by_cutoff": {
+        "full_window_verified": 29,
+        "ranked_prefix_verified": 55,
+        "mcnemar_exact_p": 2.9802322387695312e-08
+      },
+      "full_window_elapsed_over_cutoff": 25,
+      "ranked_prefix_elapsed_over_cutoff": 0,
+      "elapsed_at_run_end": {
+        "median_ratio": 75.57852407142319,
+        "ci95": [
+          51.17521960240407,
+          88.35308722324667
+        ],
+        "wilcoxon_two_sided_p": 1.1076151546135735e-10,
+        "rank_biserial_correlation": 1.0
+      },
+      "elapsed_capped_at_cutoff": {
+        "median_ratio": 68.12743236223355,
+        "ci95": [
+          51.17521960240407,
+          85.3442573982803
+        ],
+        "wilcoxon_two_sided_p": 1.1076151546135735e-10,
+        "rank_biserial_correlation": 1.0
+      },
+      "first_verified_witness_when_both_succeed": {
+        "pairs": 32,
+        "full_window_median_sec": 5.9576925,
+        "ranked_prefix_median_sec": 0.0581045,
+        "paired_median_ratio": 74.32427611973512
+      }
+    },
+    "nyc_uk": {
+      "source": "recent_realworld_runs.csv",
+      "pairs": 70,
+      "discovery_at_run_end": {
+        "full_window_verified": 5,
+        "ranked_prefix_verified": 70,
+        "mcnemar_exact_p": 5.421010862427522e-20
+      },
+      "discovery_by_cutoff": {
+        "full_window_verified": 5,
+        "ranked_prefix_verified": 70,
+        "mcnemar_exact_p": 5.421010862427522e-20
+      },
+      "full_window_elapsed_over_cutoff": 65,
+      "ranked_prefix_elapsed_over_cutoff": 0,
+      "elapsed_at_run_end": {
+        "median_ratio": 18.005410900029062,
+        "ci95": [
+          15.666238484509954,
+          21.9218966832026
+        ],
+        "wilcoxon_two_sided_p": 3.559469460061398e-13,
+        "rank_biserial_correlation": 1.0
+      },
+      "elapsed_capped_at_cutoff": {
+        "median_ratio": 17.708236196749148,
+        "ci95": [
+          15.58193663995014,
+          21.573853698773064
+        ],
+        "wilcoxon_two_sided_p": 3.559469460061398e-13,
+        "rank_biserial_correlation": 1.0
+      },
+      "first_verified_witness_when_both_succeed": {
+        "pairs": 5,
+        "full_window_median_sec": 3.22054,
+        "ranked_prefix_median_sec": 0.147957,
+        "paired_median_ratio": 21.59081471584173
+      }
+    }
+  },
+  "cost_agreement": {
+    "exact_enumeration": {
+      "source": "v3_optimality_gap.csv",
+      "both_found": 25,
+      "costs_matched": 25
+    },
+    "full_projection": {
+      "source": "large_opt_gap.csv",
+      "both_found": 60,
+      "costs_matched": 60
+    },
+    "full_projection_recent": {
+      "source": "recent_opt_gap.csv",
+      "both_found": 30,
+      "costs_matched": 30
+    }
+  }
+}

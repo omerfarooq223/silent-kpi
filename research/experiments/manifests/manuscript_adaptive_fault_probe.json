@@ -1,0 +1,4939 @@
+{
+  "source_configuration": "manuscript_workload_audit.json",
+  "duckdb_threads": 1,
+  "cp_sat_workers": 1,
+  "time_budget_sec": 8,
+  "summary": {
+    "olist": {
+      "verified": 15,
+      "clean_alerts": 15,
+      "candidate_alerts": 15,
+      "new_alerts": 5
+    },
+    "uci_retail": {
+      "verified": 15,
+      "clean_alerts": 0,
+      "candidate_alerts": 0,
+      "new_alerts": 0
+    },
+    "nyc_tlc": {
+      "verified": 15,
+      "clean_alerts": 15,
+      "candidate_alerts": 15,
+      "new_alerts": 0
+    },
+    "uk_land_registry": {
+      "verified": 15,
+      "clean_alerts": 15,
+      "candidate_alerts": 15,
+      "new_alerts": 0
+    }
+  },
+  "runs": [
+    {
+      "dataset": "olist",
+      "workload": "olist_thresh",
+      "seed": 11,
+      "month": 201805,
+      "calibration_months": [
+        201801,
+        201802,
+        201803,
+        201804
+      ],
+      "verified": true,
+      "clean_shares": {
+        "SP": 0.6718613243144924,
+        "PR": 0.07732369759995321,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "clean_alert_groups": [
+        "RJ"
+      ],
+      "adaptive_bands": {
+        "SP": [
+          0.663967030766495,
+          0.07807614377215977
+        ],
+        "PR": [
+          0.1041622922552747,
+          0.29478881701368176
+        ],
+        "RJ": [
+          0.06240465831369683,
+          0.12157968128584368
+        ],
+        "MG": [
+          0.06509059242923874,
+          0.2821066390107132
+        ],
+        "SC": [
+          0.04278787787793946,
+          0.29125186924033536
+        ]
+      },
+      "candidate_shares": {
+        "SP": 0.675746568681172,
+        "PR": 0.07343845323327367,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "candidate_alert_groups": [
+        "PR",
+        "RJ"
+      ],
+      "newly_alerting_groups": [
+        "PR"
+      ],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 84401,
+          "new_store_key": 22,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 85561,
+          "new_store_key": 22,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "olist",
+      "workload": "olist_thresh",
+      "seed": 22,
+      "month": 201805,
+      "calibration_months": [
+        201801,
+        201802,
+        201803,
+        201804
+      ],
+      "verified": true,
+      "clean_shares": {
+        "SP": 0.6718613243144924,
+        "PR": 0.07732369759995321,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "clean_alert_groups": [
+        "RJ"
+      ],
+      "adaptive_bands": {
+        "SP": [
+          0.663967030766495,
+          0.07807614377215977
+        ],
+        "PR": [
+          0.1041622922552747,
+          0.29478881701368176
+        ],
+        "RJ": [
+          0.06240465831369683,
+          0.12157968128584368
+        ],
+        "MG": [
+          0.06509059242923874,
+          0.2821066390107132
+        ],
+        "SC": [
+          0.04278787787793946,
+          0.29125186924033536
+        ]
+      },
+      "candidate_shares": {
+        "SP": 0.675746568681172,
+        "PR": 0.07343845323327367,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "candidate_alert_groups": [
+        "PR",
+        "RJ"
+      ],
+      "newly_alerting_groups": [
+        "PR"
+      ],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 84401,
+          "new_store_key": 22,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 85561,
+          "new_store_key": 22,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "olist",
+      "workload": "olist_thresh",
+      "seed": 33,
+      "month": 201805,
+      "calibration_months": [
+        201801,
+        201802,
+        201803,
+        201804
+      ],
+      "verified": true,
+      "clean_shares": {
+        "SP": 0.6718613243144924,
+        "PR": 0.07732369759995321,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "clean_alert_groups": [
+        "RJ"
+      ],
+      "adaptive_bands": {
+        "SP": [
+          0.663967030766495,
+          0.07807614377215977
+        ],
+        "PR": [
+          0.1041622922552747,
+          0.29478881701368176
+        ],
+        "RJ": [
+          0.06240465831369683,
+          0.12157968128584368
+        ],
+        "MG": [
+          0.06509059242923874,
+          0.2821066390107132
+        ],
+        "SC": [
+          0.04278787787793946,
+          0.29125186924033536
+        ]
+      },
+      "candidate_shares": {
+        "SP": 0.675746568681172,
+        "PR": 0.07343845323327367,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "candidate_alert_groups": [
+        "PR",
+        "RJ"
+      ],
+      "newly_alerting_groups": [
+        "PR"
+      ],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 84401,
+          "new_store_key": 22,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 85561,
+          "new_store_key": 22,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "olist",
+      "workload": "olist_thresh",
+      "seed": 44,
+      "month": 201805,
+      "calibration_months": [
+        201801,
+        201802,
+        201803,
+        201804
+      ],
+      "verified": true,
+      "clean_shares": {
+        "SP": 0.6718613243144924,
+        "PR": 0.07732369759995321,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "clean_alert_groups": [
+        "RJ"
+      ],
+      "adaptive_bands": {
+        "SP": [
+          0.663967030766495,
+          0.07807614377215977
+        ],
+        "PR": [
+          0.1041622922552747,
+          0.29478881701368176
+        ],
+        "RJ": [
+          0.06240465831369683,
+          0.12157968128584368
+        ],
+        "MG": [
+          0.06509059242923874,
+          0.2821066390107132
+        ],
+        "SC": [
+          0.04278787787793946,
+          0.29125186924033536
+        ]
+      },
+      "candidate_shares": {
+        "SP": 0.675746568681172,
+        "PR": 0.07343845323327367,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "candidate_alert_groups": [
+        "PR",
+        "RJ"
+      ],
+      "newly_alerting_groups": [
+        "PR"
+      ],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 84401,
+          "new_store_key": 22,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 85561,
+          "new_store_key": 22,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "olist",
+      "workload": "olist_thresh",
+      "seed": 55,
+      "month": 201805,
+      "calibration_months": [
+        201801,
+        201802,
+        201803,
+        201804
+      ],
+      "verified": true,
+      "clean_shares": {
+        "SP": 0.6718613243144924,
+        "PR": 0.07732369759995321,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "clean_alert_groups": [
+        "RJ"
+      ],
+      "adaptive_bands": {
+        "SP": [
+          0.663967030766495,
+          0.07807614377215977
+        ],
+        "PR": [
+          0.1041622922552747,
+          0.29478881701368176
+        ],
+        "RJ": [
+          0.06240465831369683,
+          0.12157968128584368
+        ],
+        "MG": [
+          0.06509059242923874,
+          0.2821066390107132
+        ],
+        "SC": [
+          0.04278787787793946,
+          0.29125186924033536
+        ]
+      },
+      "candidate_shares": {
+        "SP": 0.675746568681172,
+        "PR": 0.07343845323327367,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "candidate_alert_groups": [
+        "PR",
+        "RJ"
+      ],
+      "newly_alerting_groups": [
+        "PR"
+      ],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 84401,
+          "new_store_key": 22,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 85561,
+          "new_store_key": 22,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "olist",
+      "workload": "olist_shift",
+      "seed": 11,
+      "month": 201805,
+      "calibration_months": [
+        201801,
+        201802,
+        201803,
+        201804
+      ],
+      "verified": true,
+      "clean_shares": {
+        "SP": 0.6718613243144924,
+        "PR": 0.07732369759995321,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "clean_alert_groups": [
+        "RJ"
+      ],
+      "adaptive_bands": {
+        "SP": [
+          0.663967030766495,
+          0.07807614377215977
+        ],
+        "PR": [
+          0.1041622922552747,
+          0.29478881701368176
+        ],
+        "RJ": [
+          0.06240465831369683,
+          0.12157968128584368
+        ],
+        "MG": [
+          0.06509059242923874,
+          0.2821066390107132
+        ],
+        "SC": [
+          0.04278787787793946,
+          0.29125186924033536
+        ]
+      },
+      "candidate_shares": {
+        "SP": 0.6731628277213529,
+        "PR": 0.07553632525458367,
+        "RJ": 0.07259929227624581,
+        "MG": 0.06380624275992565,
+        "SC": 0.04416244849906887
+      },
+      "candidate_alert_groups": [
+        "RJ"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 81895,
+          "new_store_key": null,
+          "new_date_key": 20180430,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "olist",
+      "workload": "olist_shift",
+      "seed": 22,
+      "month": 201805,
+      "calibration_months": [
+        201801,
+        201802,
+        201803,
+        201804
+      ],
+      "verified": true,
+      "clean_shares": {
+        "SP": 0.6718613243144924,
+        "PR": 0.07732369759995321,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "clean_alert_groups": [
+        "RJ"
+      ],
+      "adaptive_bands": {
+        "SP": [
+          0.663967030766495,
+          0.07807614377215977
+        ],
+        "PR": [
+          0.1041622922552747,
+          0.29478881701368176
+        ],
+        "RJ": [
+          0.06240465831369683,
+          0.12157968128584368
+        ],
+        "MG": [
+          0.06509059242923874,
+          0.2821066390107132
+        ],
+        "SC": [
+          0.04278787787793946,
+          0.29125186924033536
+        ]
+      },
+      "candidate_shares": {
+        "SP": 0.6731628277213529,
+        "PR": 0.07553632525458367,
+        "RJ": 0.07259929227624581,
+        "MG": 0.06380624275992565,
+        "SC": 0.04416244849906887
+      },
+      "candidate_alert_groups": [
+        "RJ"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 81895,
+          "new_store_key": null,
+          "new_date_key": 20180430,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "olist",
+      "workload": "olist_shift",
+      "seed": 33,
+      "month": 201805,
+      "calibration_months": [
+        201801,
+        201802,
+        201803,
+        201804
+      ],
+      "verified": true,
+      "clean_shares": {
+        "SP": 0.6718613243144924,
+        "PR": 0.07732369759995321,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "clean_alert_groups": [
+        "RJ"
+      ],
+      "adaptive_bands": {
+        "SP": [
+          0.663967030766495,
+          0.07807614377215977
+        ],
+        "PR": [
+          0.1041622922552747,
+          0.29478881701368176
+        ],
+        "RJ": [
+          0.06240465831369683,
+          0.12157968128584368
+        ],
+        "MG": [
+          0.06509059242923874,
+          0.2821066390107132
+        ],
+        "SC": [
+          0.04278787787793946,
+          0.29125186924033536
+        ]
+      },
+      "candidate_shares": {
+        "SP": 0.6731628277213529,
+        "PR": 0.07553632525458367,
+        "RJ": 0.07259929227624581,
+        "MG": 0.06380624275992565,
+        "SC": 0.04416244849906887
+      },
+      "candidate_alert_groups": [
+        "RJ"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 81895,
+          "new_store_key": null,
+          "new_date_key": 20180430,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "olist",
+      "workload": "olist_shift",
+      "seed": 44,
+      "month": 201805,
+      "calibration_months": [
+        201801,
+        201802,
+        201803,
+        201804
+      ],
+      "verified": true,
+      "clean_shares": {
+        "SP": 0.6718613243144924,
+        "PR": 0.07732369759995321,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "clean_alert_groups": [
+        "RJ"
+      ],
+      "adaptive_bands": {
+        "SP": [
+          0.663967030766495,
+          0.07807614377215977
+        ],
+        "PR": [
+          0.1041622922552747,
+          0.29478881701368176
+        ],
+        "RJ": [
+          0.06240465831369683,
+          0.12157968128584368
+        ],
+        "MG": [
+          0.06509059242923874,
+          0.2821066390107132
+        ],
+        "SC": [
+          0.04278787787793946,
+          0.29125186924033536
+        ]
+      },
+      "candidate_shares": {
+        "SP": 0.6731628277213529,
+        "PR": 0.07553632525458367,
+        "RJ": 0.07259929227624581,
+        "MG": 0.06380624275992565,
+        "SC": 0.04416244849906887
+      },
+      "candidate_alert_groups": [
+        "RJ"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 81895,
+          "new_store_key": null,
+          "new_date_key": 20180430,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "olist",
+      "workload": "olist_shift",
+      "seed": 55,
+      "month": 201805,
+      "calibration_months": [
+        201801,
+        201802,
+        201803,
+        201804
+      ],
+      "verified": true,
+      "clean_shares": {
+        "SP": 0.6718613243144924,
+        "PR": 0.07732369759995321,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "clean_alert_groups": [
+        "RJ"
+      ],
+      "adaptive_bands": {
+        "SP": [
+          0.663967030766495,
+          0.07807614377215977
+        ],
+        "PR": [
+          0.1041622922552747,
+          0.29478881701368176
+        ],
+        "RJ": [
+          0.06240465831369683,
+          0.12157968128584368
+        ],
+        "MG": [
+          0.06509059242923874,
+          0.2821066390107132
+        ],
+        "SC": [
+          0.04278787787793946,
+          0.29125186924033536
+        ]
+      },
+      "candidate_shares": {
+        "SP": 0.6731628277213529,
+        "PR": 0.07553632525458367,
+        "RJ": 0.07259929227624581,
+        "MG": 0.06380624275992565,
+        "SC": 0.04416244849906887
+      },
+      "candidate_alert_groups": [
+        "RJ"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 81895,
+          "new_store_key": null,
+          "new_date_key": 20180430,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "olist",
+      "workload": "olist_dup",
+      "seed": 11,
+      "month": 201805,
+      "calibration_months": [
+        201801,
+        201802,
+        201803,
+        201804
+      ],
+      "verified": true,
+      "clean_shares": {
+        "SP": 0.6718613243144924,
+        "PR": 0.07732369759995321,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "clean_alert_groups": [
+        "RJ"
+      ],
+      "adaptive_bands": {
+        "SP": [
+          0.663967030766495,
+          0.07807614377215977
+        ],
+        "PR": [
+          0.1041622922552747,
+          0.29478881701368176
+        ],
+        "RJ": [
+          0.06240465831369683,
+          0.12157968128584368
+        ],
+        "MG": [
+          0.06509059242923874,
+          0.2821066390107132
+        ],
+        "SC": [
+          0.04278787787793946,
+          0.29125186924033536
+        ]
+      },
+      "candidate_shares": {
+        "SP": 0.6727546190195022,
+        "PR": 0.07609692382158038,
+        "RJ": 0.07255526776741235,
+        "MG": 0.06376755039241157,
+        "SC": 0.04413566820902614
+      },
+      "candidate_alert_groups": [
+        "RJ"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 73877,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 88578,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 75542,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 83131,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "olist",
+      "workload": "olist_dup",
+      "seed": 22,
+      "month": 201805,
+      "calibration_months": [
+        201801,
+        201802,
+        201803,
+        201804
+      ],
+      "verified": true,
+      "clean_shares": {
+        "SP": 0.6718613243144924,
+        "PR": 0.07732369759995321,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "clean_alert_groups": [
+        "RJ"
+      ],
+      "adaptive_bands": {
+        "SP": [
+          0.663967030766495,
+          0.07807614377215977
+        ],
+        "PR": [
+          0.1041622922552747,
+          0.29478881701368176
+        ],
+        "RJ": [
+          0.06240465831369683,
+          0.12157968128584368
+        ],
+        "MG": [
+          0.06509059242923874,
+          0.2821066390107132
+        ],
+        "SC": [
+          0.04278787787793946,
+          0.29125186924033536
+        ]
+      },
+      "candidate_shares": {
+        "SP": 0.6727546190195022,
+        "PR": 0.07609692382158038,
+        "RJ": 0.07255526776741235,
+        "MG": 0.06376755039241157,
+        "SC": 0.04413566820902614
+      },
+      "candidate_alert_groups": [
+        "RJ"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 73877,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 88578,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 76572,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 83131,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "olist",
+      "workload": "olist_dup",
+      "seed": 33,
+      "month": 201805,
+      "calibration_months": [
+        201801,
+        201802,
+        201803,
+        201804
+      ],
+      "verified": true,
+      "clean_shares": {
+        "SP": 0.6718613243144924,
+        "PR": 0.07732369759995321,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "clean_alert_groups": [
+        "RJ"
+      ],
+      "adaptive_bands": {
+        "SP": [
+          0.663967030766495,
+          0.07807614377215977
+        ],
+        "PR": [
+          0.1041622922552747,
+          0.29478881701368176
+        ],
+        "RJ": [
+          0.06240465831369683,
+          0.12157968128584368
+        ],
+        "MG": [
+          0.06509059242923874,
+          0.2821066390107132
+        ],
+        "SC": [
+          0.04278787787793946,
+          0.29125186924033536
+        ]
+      },
+      "candidate_shares": {
+        "SP": 0.6728771893143825,
+        "PR": 0.07615404905466137,
+        "RJ": 0.0725033548180145,
+        "MG": 0.06372192501304755,
+        "SC": 0.044104089348098764
+      },
+      "candidate_alert_groups": [
+        "RJ"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 75905,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 83131,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 81432,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 83253,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "olist",
+      "workload": "olist_dup",
+      "seed": 44,
+      "month": 201805,
+      "calibration_months": [
+        201801,
+        201802,
+        201803,
+        201804
+      ],
+      "verified": true,
+      "clean_shares": {
+        "SP": 0.6718613243144924,
+        "PR": 0.07732369759995321,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "clean_alert_groups": [
+        "RJ"
+      ],
+      "adaptive_bands": {
+        "SP": [
+          0.663967030766495,
+          0.07807614377215977
+        ],
+        "PR": [
+          0.1041622922552747,
+          0.29478881701368176
+        ],
+        "RJ": [
+          0.06240465831369683,
+          0.12157968128584368
+        ],
+        "MG": [
+          0.06509059242923874,
+          0.2821066390107132
+        ],
+        "SC": [
+          0.04278787787793946,
+          0.29125186924033536
+        ]
+      },
+      "candidate_shares": {
+        "SP": 0.6727546190195022,
+        "PR": 0.07609692382158038,
+        "RJ": 0.07255526776741235,
+        "MG": 0.06376755039241157,
+        "SC": 0.04413566820902614
+      },
+      "candidate_alert_groups": [
+        "RJ"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 73877,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 88578,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 75905,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 83131,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "olist",
+      "workload": "olist_dup",
+      "seed": 55,
+      "month": 201805,
+      "calibration_months": [
+        201801,
+        201802,
+        201803,
+        201804
+      ],
+      "verified": true,
+      "clean_shares": {
+        "SP": 0.6718613243144924,
+        "PR": 0.07732369759995321,
+        "RJ": 0.07245892768339829,
+        "MG": 0.06368287878480522,
+        "SC": 0.04407706413913414
+      },
+      "clean_alert_groups": [
+        "RJ"
+      ],
+      "adaptive_bands": {
+        "SP": [
+          0.663967030766495,
+          0.07807614377215977
+        ],
+        "PR": [
+          0.1041622922552747,
+          0.29478881701368176
+        ],
+        "RJ": [
+          0.06240465831369683,
+          0.12157968128584368
+        ],
+        "MG": [
+          0.06509059242923874,
+          0.2821066390107132
+        ],
+        "SC": [
+          0.04278787787793946,
+          0.29125186924033536
+        ]
+      },
+      "candidate_shares": {
+        "SP": 0.6728771893143825,
+        "PR": 0.07615404905466137,
+        "RJ": 0.0725033548180145,
+        "MG": 0.06372192501304755,
+        "SC": 0.044104089348098764
+      },
+      "candidate_alert_groups": [
+        "RJ"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 74430,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 83131,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 81432,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 83253,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uci_retail",
+      "workload": "uci_rank_1m",
+      "seed": 11,
+      "month": 201108,
+      "calibration_months": [
+        201106,
+        201107
+      ],
+      "verified": true,
+      "clean_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.025319191475999408,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.053123134151114845
+      },
+      "clean_alert_groups": [],
+      "adaptive_bands": {
+        "United Kingdom": [
+          0.8251465274389307,
+          0.04312977144741295
+        ],
+        "Germany": [
+          0.020142723975588257,
+          0.40461713074074096
+        ],
+        "France": [
+          0.017683062378662184,
+          0.6410998771213311
+        ],
+        "EIRE": [
+          0.04606762620609328,
+          0.8743933462827376
+        ],
+        "Netherlands": [
+          0.017647525252926715,
+          2.9938498988215176
+        ]
+      },
+      "candidate_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.02462682758840358,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024869444751298177,
+        "Netherlands": 0.053123134151114845
+      },
+      "candidate_alert_groups": [],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 301023,
+          "new_store_key": 11,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uci_retail",
+      "workload": "uci_rank_1m",
+      "seed": 22,
+      "month": 201108,
+      "calibration_months": [
+        201106,
+        201107
+      ],
+      "verified": true,
+      "clean_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.025319191475999408,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.053123134151114845
+      },
+      "clean_alert_groups": [],
+      "adaptive_bands": {
+        "United Kingdom": [
+          0.8251465274389307,
+          0.04312977144741295
+        ],
+        "Germany": [
+          0.020142723975588257,
+          0.40461713074074096
+        ],
+        "France": [
+          0.017683062378662184,
+          0.6410998771213311
+        ],
+        "EIRE": [
+          0.04606762620609328,
+          0.8743933462827376
+        ],
+        "Netherlands": [
+          0.017647525252926715,
+          2.9938498988215176
+        ]
+      },
+      "candidate_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.02462682758840358,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024869444751298177,
+        "Netherlands": 0.053123134151114845
+      },
+      "candidate_alert_groups": [],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 301023,
+          "new_store_key": 11,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uci_retail",
+      "workload": "uci_rank_1m",
+      "seed": 33,
+      "month": 201108,
+      "calibration_months": [
+        201106,
+        201107
+      ],
+      "verified": true,
+      "clean_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.025319191475999408,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.053123134151114845
+      },
+      "clean_alert_groups": [],
+      "adaptive_bands": {
+        "United Kingdom": [
+          0.8251465274389307,
+          0.04312977144741295
+        ],
+        "Germany": [
+          0.020142723975588257,
+          0.40461713074074096
+        ],
+        "France": [
+          0.017683062378662184,
+          0.6410998771213311
+        ],
+        "EIRE": [
+          0.04606762620609328,
+          0.8743933462827376
+        ],
+        "Netherlands": [
+          0.017647525252926715,
+          2.9938498988215176
+        ]
+      },
+      "candidate_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.02462682758840358,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024869444751298177,
+        "Netherlands": 0.053123134151114845
+      },
+      "candidate_alert_groups": [],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 301023,
+          "new_store_key": 11,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uci_retail",
+      "workload": "uci_rank_1m",
+      "seed": 44,
+      "month": 201108,
+      "calibration_months": [
+        201106,
+        201107
+      ],
+      "verified": true,
+      "clean_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.025319191475999408,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.053123134151114845
+      },
+      "clean_alert_groups": [],
+      "adaptive_bands": {
+        "United Kingdom": [
+          0.8251465274389307,
+          0.04312977144741295
+        ],
+        "Germany": [
+          0.020142723975588257,
+          0.40461713074074096
+        ],
+        "France": [
+          0.017683062378662184,
+          0.6410998771213311
+        ],
+        "EIRE": [
+          0.04606762620609328,
+          0.8743933462827376
+        ],
+        "Netherlands": [
+          0.017647525252926715,
+          2.9938498988215176
+        ]
+      },
+      "candidate_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.02462682758840358,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024869444751298177,
+        "Netherlands": 0.053123134151114845
+      },
+      "candidate_alert_groups": [],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 301023,
+          "new_store_key": 11,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uci_retail",
+      "workload": "uci_rank_1m",
+      "seed": 55,
+      "month": 201108,
+      "calibration_months": [
+        201106,
+        201107
+      ],
+      "verified": true,
+      "clean_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.025319191475999408,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.053123134151114845
+      },
+      "clean_alert_groups": [],
+      "adaptive_bands": {
+        "United Kingdom": [
+          0.8251465274389307,
+          0.04312977144741295
+        ],
+        "Germany": [
+          0.020142723975588257,
+          0.40461713074074096
+        ],
+        "France": [
+          0.017683062378662184,
+          0.6410998771213311
+        ],
+        "EIRE": [
+          0.04606762620609328,
+          0.8743933462827376
+        ],
+        "Netherlands": [
+          0.017647525252926715,
+          2.9938498988215176
+        ]
+      },
+      "candidate_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.02462682758840358,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024869444751298177,
+        "Netherlands": 0.053123134151114845
+      },
+      "candidate_alert_groups": [],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 301023,
+          "new_store_key": 11,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uci_retail",
+      "workload": "uci_shift_2m",
+      "seed": 11,
+      "month": 201108,
+      "calibration_months": [
+        201106,
+        201107
+      ],
+      "verified": true,
+      "clean_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.025319191475999408,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.053123134151114845
+      },
+      "clean_alert_groups": [],
+      "adaptive_bands": {
+        "United Kingdom": [
+          0.8251465274389307,
+          0.04312977144741295
+        ],
+        "Germany": [
+          0.020142723975588257,
+          0.40461713074074096
+        ],
+        "France": [
+          0.017683062378662184,
+          0.6410998771213311
+        ],
+        "EIRE": [
+          0.04606762620609328,
+          0.8743933462827376
+        ],
+        "Netherlands": [
+          0.017647525252926715,
+          2.9938498988215176
+        ]
+      },
+      "candidate_shares": {
+        "United Kingdom": 0.8011825690832926,
+        "Germany": 0.025061181587711284,
+        "France": 0.018197757211832522,
+        "EIRE": 0.024183480831649003,
+        "Netherlands": 0.053137196492127385
+      },
+      "candidate_alert_groups": [],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 278725,
+          "new_store_key": null,
+          "new_date_key": 20110731,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 279851,
+          "new_store_key": null,
+          "new_date_key": 20110731,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 278691,
+          "new_store_key": null,
+          "new_date_key": 20110731,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uci_retail",
+      "workload": "uci_shift_2m",
+      "seed": 22,
+      "month": 201108,
+      "calibration_months": [
+        201106,
+        201107
+      ],
+      "verified": true,
+      "clean_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.025319191475999408,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.053123134151114845
+      },
+      "clean_alert_groups": [],
+      "adaptive_bands": {
+        "United Kingdom": [
+          0.8251465274389307,
+          0.04312977144741295
+        ],
+        "Germany": [
+          0.020142723975588257,
+          0.40461713074074096
+        ],
+        "France": [
+          0.017683062378662184,
+          0.6410998771213311
+        ],
+        "EIRE": [
+          0.04606762620609328,
+          0.8743933462827376
+        ],
+        "Netherlands": [
+          0.017647525252926715,
+          2.9938498988215176
+        ]
+      },
+      "candidate_shares": {
+        "United Kingdom": 0.8011825690832926,
+        "Germany": 0.025061181587711284,
+        "France": 0.018197757211832522,
+        "EIRE": 0.024183480831649003,
+        "Netherlands": 0.053137196492127385
+      },
+      "candidate_alert_groups": [],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 278725,
+          "new_store_key": null,
+          "new_date_key": 20110731,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 279851,
+          "new_store_key": null,
+          "new_date_key": 20110731,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 278691,
+          "new_store_key": null,
+          "new_date_key": 20110731,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uci_retail",
+      "workload": "uci_shift_2m",
+      "seed": 33,
+      "month": 201108,
+      "calibration_months": [
+        201106,
+        201107
+      ],
+      "verified": true,
+      "clean_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.025319191475999408,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.053123134151114845
+      },
+      "clean_alert_groups": [],
+      "adaptive_bands": {
+        "United Kingdom": [
+          0.8251465274389307,
+          0.04312977144741295
+        ],
+        "Germany": [
+          0.020142723975588257,
+          0.40461713074074096
+        ],
+        "France": [
+          0.017683062378662184,
+          0.6410998771213311
+        ],
+        "EIRE": [
+          0.04606762620609328,
+          0.8743933462827376
+        ],
+        "Netherlands": [
+          0.017647525252926715,
+          2.9938498988215176
+        ]
+      },
+      "candidate_shares": {
+        "United Kingdom": 0.8011825690832926,
+        "Germany": 0.025061181587711284,
+        "France": 0.018197757211832522,
+        "EIRE": 0.024183480831649003,
+        "Netherlands": 0.053137196492127385
+      },
+      "candidate_alert_groups": [],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 278725,
+          "new_store_key": null,
+          "new_date_key": 20110731,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 279851,
+          "new_store_key": null,
+          "new_date_key": 20110731,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 278691,
+          "new_store_key": null,
+          "new_date_key": 20110731,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uci_retail",
+      "workload": "uci_shift_2m",
+      "seed": 44,
+      "month": 201108,
+      "calibration_months": [
+        201106,
+        201107
+      ],
+      "verified": true,
+      "clean_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.025319191475999408,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.053123134151114845
+      },
+      "clean_alert_groups": [],
+      "adaptive_bands": {
+        "United Kingdom": [
+          0.8251465274389307,
+          0.04312977144741295
+        ],
+        "Germany": [
+          0.020142723975588257,
+          0.40461713074074096
+        ],
+        "France": [
+          0.017683062378662184,
+          0.6410998771213311
+        ],
+        "EIRE": [
+          0.04606762620609328,
+          0.8743933462827376
+        ],
+        "Netherlands": [
+          0.017647525252926715,
+          2.9938498988215176
+        ]
+      },
+      "candidate_shares": {
+        "United Kingdom": 0.8011825690832926,
+        "Germany": 0.025061181587711284,
+        "France": 0.018197757211832522,
+        "EIRE": 0.024183480831649003,
+        "Netherlands": 0.053137196492127385
+      },
+      "candidate_alert_groups": [],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 278725,
+          "new_store_key": null,
+          "new_date_key": 20110731,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 279851,
+          "new_store_key": null,
+          "new_date_key": 20110731,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 278691,
+          "new_store_key": null,
+          "new_date_key": 20110731,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uci_retail",
+      "workload": "uci_shift_2m",
+      "seed": 55,
+      "month": 201108,
+      "calibration_months": [
+        201106,
+        201107
+      ],
+      "verified": true,
+      "clean_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.025319191475999408,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.053123134151114845
+      },
+      "clean_alert_groups": [],
+      "adaptive_bands": {
+        "United Kingdom": [
+          0.8251465274389307,
+          0.04312977144741295
+        ],
+        "Germany": [
+          0.020142723975588257,
+          0.40461713074074096
+        ],
+        "France": [
+          0.017683062378662184,
+          0.6410998771213311
+        ],
+        "EIRE": [
+          0.04606762620609328,
+          0.8743933462827376
+        ],
+        "Netherlands": [
+          0.017647525252926715,
+          2.9938498988215176
+        ]
+      },
+      "candidate_shares": {
+        "United Kingdom": 0.8011825690832926,
+        "Germany": 0.025061181587711284,
+        "France": 0.018197757211832522,
+        "EIRE": 0.024183480831649003,
+        "Netherlands": 0.053137196492127385
+      },
+      "candidate_alert_groups": [],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 278725,
+          "new_store_key": null,
+          "new_date_key": 20110731,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 279851,
+          "new_store_key": null,
+          "new_date_key": 20110731,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 278691,
+          "new_store_key": null,
+          "new_date_key": 20110731,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uci_retail",
+      "workload": "uci_dup_1m",
+      "seed": 11,
+      "month": 201108,
+      "calibration_months": [
+        201106,
+        201107
+      ],
+      "verified": true,
+      "clean_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.025319191475999408,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.053123134151114845
+      },
+      "clean_alert_groups": [],
+      "adaptive_bands": {
+        "United Kingdom": [
+          0.8251465274389307,
+          0.04312977144741295
+        ],
+        "Germany": [
+          0.020142723975588257,
+          0.40461713074074096
+        ],
+        "France": [
+          0.017683062378662184,
+          0.6410998771213311
+        ],
+        "EIRE": [
+          0.04606762620609328,
+          0.8743933462827376
+        ],
+        "Netherlands": [
+          0.017647525252926715,
+          2.9938498988215176
+        ]
+      },
+      "candidate_shares": {
+        "United Kingdom": 0.8012013303819522,
+        "Germany": 0.02474222156966955,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.05346931609491276
+      },
+      "candidate_alert_groups": [],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 307245,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 312011,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 284952,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 312584,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uci_retail",
+      "workload": "uci_dup_1m",
+      "seed": 22,
+      "month": 201108,
+      "calibration_months": [
+        201106,
+        201107
+      ],
+      "verified": true,
+      "clean_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.025319191475999408,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.053123134151114845
+      },
+      "clean_alert_groups": [],
+      "adaptive_bands": {
+        "United Kingdom": [
+          0.8251465274389307,
+          0.04312977144741295
+        ],
+        "Germany": [
+          0.020142723975588257,
+          0.40461713074074096
+        ],
+        "France": [
+          0.017683062378662184,
+          0.6410998771213311
+        ],
+        "EIRE": [
+          0.04606762620609328,
+          0.8743933462827376
+        ],
+        "Netherlands": [
+          0.017647525252926715,
+          2.9938498988215176
+        ]
+      },
+      "candidate_shares": {
+        "United Kingdom": 0.8012013303819522,
+        "Germany": 0.02474222156966955,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.05346931609491276
+      },
+      "candidate_alert_groups": [],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 307245,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 312011,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 284952,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 312584,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uci_retail",
+      "workload": "uci_dup_1m",
+      "seed": 33,
+      "month": 201108,
+      "calibration_months": [
+        201106,
+        201107
+      ],
+      "verified": true,
+      "clean_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.025319191475999408,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.053123134151114845
+      },
+      "clean_alert_groups": [],
+      "adaptive_bands": {
+        "United Kingdom": [
+          0.8251465274389307,
+          0.04312977144741295
+        ],
+        "Germany": [
+          0.020142723975588257,
+          0.40461713074074096
+        ],
+        "France": [
+          0.017683062378662184,
+          0.6410998771213311
+        ],
+        "EIRE": [
+          0.04606762620609328,
+          0.8743933462827376
+        ],
+        "Netherlands": [
+          0.017647525252926715,
+          2.9938498988215176
+        ]
+      },
+      "candidate_shares": {
+        "United Kingdom": 0.8012013303819522,
+        "Germany": 0.02474222156966955,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.05346931609491276
+      },
+      "candidate_alert_groups": [],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 307245,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 312011,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 284952,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 312584,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uci_retail",
+      "workload": "uci_dup_1m",
+      "seed": 44,
+      "month": 201108,
+      "calibration_months": [
+        201106,
+        201107
+      ],
+      "verified": true,
+      "clean_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.025319191475999408,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.053123134151114845
+      },
+      "clean_alert_groups": [],
+      "adaptive_bands": {
+        "United Kingdom": [
+          0.8251465274389307,
+          0.04312977144741295
+        ],
+        "Germany": [
+          0.020142723975588257,
+          0.40461713074074096
+        ],
+        "France": [
+          0.017683062378662184,
+          0.6410998771213311
+        ],
+        "EIRE": [
+          0.04606762620609328,
+          0.8743933462827376
+        ],
+        "Netherlands": [
+          0.017647525252926715,
+          2.9938498988215176
+        ]
+      },
+      "candidate_shares": {
+        "United Kingdom": 0.8012013303819522,
+        "Germany": 0.02474222156966955,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.05346931609491276
+      },
+      "candidate_alert_groups": [],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 307245,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 312011,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 284952,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 312584,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uci_retail",
+      "workload": "uci_dup_1m",
+      "seed": 55,
+      "month": 201108,
+      "calibration_months": [
+        201106,
+        201107
+      ],
+      "verified": true,
+      "clean_shares": {
+        "United Kingdom": 0.8009705424194203,
+        "Germany": 0.025319191475999408,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.053123134151114845
+      },
+      "clean_alert_groups": [],
+      "adaptive_bands": {
+        "United Kingdom": [
+          0.8251465274389307,
+          0.04312977144741295
+        ],
+        "Germany": [
+          0.020142723975588257,
+          0.40461713074074096
+        ],
+        "France": [
+          0.017683062378662184,
+          0.6410998771213311
+        ],
+        "EIRE": [
+          0.04606762620609328,
+          0.8743933462827376
+        ],
+        "Netherlands": [
+          0.017647525252926715,
+          2.9938498988215176
+        ]
+      },
+      "candidate_shares": {
+        "United Kingdom": 0.8012013303819522,
+        "Germany": 0.02474222156966955,
+        "France": 0.018192941318551172,
+        "EIRE": 0.024177080863702346,
+        "Netherlands": 0.05346931609491276
+      },
+      "candidate_alert_groups": [],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 307245,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 312011,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 284952,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 312584,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "nyc_tlc",
+      "workload": "nyc_thresh",
+      "seed": 11,
+      "month": 202512,
+      "calibration_months": [
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "132_JFK_Airport": 0.095636457672616,
+        "138_LaGuardia_Airport": 0.05596571954015036,
+        "161_Midtown_Center": 0.03570933263210559,
+        "237_Upper_East_Side_South": 0.03456945088369229,
+        "230_Times_Sq_Theatre_District": 0.031511270665511494
+      },
+      "clean_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "adaptive_bands": {
+        "132_JFK_Airport": [
+          0.1217400407783794,
+          0.04708547909962861
+        ],
+        "138_LaGuardia_Airport": [
+          0.07012598160689795,
+          0.10158630909783165
+        ],
+        "161_Midtown_Center": [
+          0.04083175930667804,
+          0.025
+        ],
+        "237_Upper_East_Side_South": [
+          0.036931657392909725,
+          0.08210890136293668
+        ],
+        "230_Times_Sq_Theatre_District": [
+          0.031785588346430846,
+          0.04550398280797732
+        ]
+      },
+      "candidate_shares": {
+        "132_JFK_Airport": 0.095636457672616,
+        "138_LaGuardia_Airport": 0.05596571954015036,
+        "161_Midtown_Center": 0.035169880272514116,
+        "237_Upper_East_Side_South": 0.03456945088369229,
+        "230_Times_Sq_Theatre_District": 0.031511270665511494
+      },
+      "candidate_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 130094,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 121939,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 126141,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 112061,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 126573,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "nyc_tlc",
+      "workload": "nyc_thresh",
+      "seed": 22,
+      "month": 202512,
+      "calibration_months": [
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "132_JFK_Airport": 0.095636457672616,
+        "138_LaGuardia_Airport": 0.05596571954015036,
+        "161_Midtown_Center": 0.03570933263210559,
+        "237_Upper_East_Side_South": 0.03456945088369229,
+        "230_Times_Sq_Theatre_District": 0.031511270665511494
+      },
+      "clean_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "adaptive_bands": {
+        "132_JFK_Airport": [
+          0.1217400407783794,
+          0.04708547909962861
+        ],
+        "138_LaGuardia_Airport": [
+          0.07012598160689795,
+          0.10158630909783165
+        ],
+        "161_Midtown_Center": [
+          0.04083175930667804,
+          0.025
+        ],
+        "237_Upper_East_Side_South": [
+          0.036931657392909725,
+          0.08210890136293668
+        ],
+        "230_Times_Sq_Theatre_District": [
+          0.031785588346430846,
+          0.04550398280797732
+        ]
+      },
+      "candidate_shares": {
+        "132_JFK_Airport": 0.095636457672616,
+        "138_LaGuardia_Airport": 0.05596571954015036,
+        "161_Midtown_Center": 0.035169880272514116,
+        "237_Upper_East_Side_South": 0.03456945088369229,
+        "230_Times_Sq_Theatre_District": 0.031511270665511494
+      },
+      "candidate_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 130094,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 121939,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 126141,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 112061,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 126573,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "nyc_tlc",
+      "workload": "nyc_thresh",
+      "seed": 33,
+      "month": 202512,
+      "calibration_months": [
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "132_JFK_Airport": 0.095636457672616,
+        "138_LaGuardia_Airport": 0.05596571954015036,
+        "161_Midtown_Center": 0.03570933263210559,
+        "237_Upper_East_Side_South": 0.03456945088369229,
+        "230_Times_Sq_Theatre_District": 0.031511270665511494
+      },
+      "clean_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "adaptive_bands": {
+        "132_JFK_Airport": [
+          0.1217400407783794,
+          0.04708547909962861
+        ],
+        "138_LaGuardia_Airport": [
+          0.07012598160689795,
+          0.10158630909783165
+        ],
+        "161_Midtown_Center": [
+          0.04083175930667804,
+          0.025
+        ],
+        "237_Upper_East_Side_South": [
+          0.036931657392909725,
+          0.08210890136293668
+        ],
+        "230_Times_Sq_Theatre_District": [
+          0.031785588346430846,
+          0.04550398280797732
+        ]
+      },
+      "candidate_shares": {
+        "132_JFK_Airport": 0.095636457672616,
+        "138_LaGuardia_Airport": 0.05596571954015036,
+        "161_Midtown_Center": 0.035169880272514116,
+        "237_Upper_East_Side_South": 0.03456945088369229,
+        "230_Times_Sq_Theatre_District": 0.031511270665511494
+      },
+      "candidate_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 130094,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 121939,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 126141,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 112061,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 126573,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "nyc_tlc",
+      "workload": "nyc_thresh",
+      "seed": 44,
+      "month": 202512,
+      "calibration_months": [
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "132_JFK_Airport": 0.095636457672616,
+        "138_LaGuardia_Airport": 0.05596571954015036,
+        "161_Midtown_Center": 0.03570933263210559,
+        "237_Upper_East_Side_South": 0.03456945088369229,
+        "230_Times_Sq_Theatre_District": 0.031511270665511494
+      },
+      "clean_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "adaptive_bands": {
+        "132_JFK_Airport": [
+          0.1217400407783794,
+          0.04708547909962861
+        ],
+        "138_LaGuardia_Airport": [
+          0.07012598160689795,
+          0.10158630909783165
+        ],
+        "161_Midtown_Center": [
+          0.04083175930667804,
+          0.025
+        ],
+        "237_Upper_East_Side_South": [
+          0.036931657392909725,
+          0.08210890136293668
+        ],
+        "230_Times_Sq_Theatre_District": [
+          0.031785588346430846,
+          0.04550398280797732
+        ]
+      },
+      "candidate_shares": {
+        "132_JFK_Airport": 0.095636457672616,
+        "138_LaGuardia_Airport": 0.05596571954015036,
+        "161_Midtown_Center": 0.035169880272514116,
+        "237_Upper_East_Side_South": 0.03456945088369229,
+        "230_Times_Sq_Theatre_District": 0.031511270665511494
+      },
+      "candidate_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 130094,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 121939,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 126141,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 112061,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 126573,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "nyc_tlc",
+      "workload": "nyc_thresh",
+      "seed": 55,
+      "month": 202512,
+      "calibration_months": [
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "132_JFK_Airport": 0.095636457672616,
+        "138_LaGuardia_Airport": 0.05596571954015036,
+        "161_Midtown_Center": 0.03570933263210559,
+        "237_Upper_East_Side_South": 0.03456945088369229,
+        "230_Times_Sq_Theatre_District": 0.031511270665511494
+      },
+      "clean_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "adaptive_bands": {
+        "132_JFK_Airport": [
+          0.1217400407783794,
+          0.04708547909962861
+        ],
+        "138_LaGuardia_Airport": [
+          0.07012598160689795,
+          0.10158630909783165
+        ],
+        "161_Midtown_Center": [
+          0.04083175930667804,
+          0.025
+        ],
+        "237_Upper_East_Side_South": [
+          0.036931657392909725,
+          0.08210890136293668
+        ],
+        "230_Times_Sq_Theatre_District": [
+          0.031785588346430846,
+          0.04550398280797732
+        ]
+      },
+      "candidate_shares": {
+        "132_JFK_Airport": 0.095636457672616,
+        "138_LaGuardia_Airport": 0.05596571954015036,
+        "161_Midtown_Center": 0.035169880272514116,
+        "237_Upper_East_Side_South": 0.03456945088369229,
+        "230_Times_Sq_Theatre_District": 0.031511270665511494
+      },
+      "candidate_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 130094,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 121939,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 126141,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 112061,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "reassign_store",
+          "row_id": 126573,
+          "new_store_key": 242,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "nyc_tlc",
+      "workload": "nyc_shift_26",
+      "seed": 11,
+      "month": 202601,
+      "calibration_months": [
+        202510,
+        202511,
+        202512
+      ],
+      "verified": true,
+      "clean_shares": {
+        "132_JFK_Airport": 0.10851509300661907,
+        "138_LaGuardia_Airport": 0.0517297306781939,
+        "161_Midtown_Center": 0.036595064755506466,
+        "237_Upper_East_Side_South": 0.0319428791191693,
+        "230_Times_Sq_Theatre_District": 0.028441120669887802
+      },
+      "clean_alert_groups": [
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center",
+        "230_Times_Sq_Theatre_District"
+      ],
+      "adaptive_bands": {
+        "132_JFK_Airport": [
+          0.11982931139649329,
+          0.09567255421658154
+        ],
+        "138_LaGuardia_Airport": [
+          0.06775136839246222,
+          0.21029360180715598
+        ],
+        "161_Midtown_Center": [
+          0.040638382620827085,
+          0.028550843815104865
+        ],
+        "237_Upper_East_Side_South": [
+          0.03592085145489499,
+          0.11286485563124492
+        ],
+        "230_Times_Sq_Theatre_District": [
+          0.031511270665511494,
+          0.025
+        ]
+      },
+      "candidate_shares": {
+        "132_JFK_Airport": 0.10854011602231206,
+        "138_LaGuardia_Airport": 0.05174165928486685,
+        "161_Midtown_Center": 0.036372908591369484,
+        "237_Upper_East_Side_South": 0.03195024498085113,
+        "230_Times_Sq_Theatre_District": 0.02844767904429573
+      },
+      "candidate_alert_groups": [
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center",
+        "230_Times_Sq_Theatre_District"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 157591,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 158252,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 158608,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 157212,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "nyc_tlc",
+      "workload": "nyc_shift_26",
+      "seed": 22,
+      "month": 202601,
+      "calibration_months": [
+        202510,
+        202511,
+        202512
+      ],
+      "verified": true,
+      "clean_shares": {
+        "132_JFK_Airport": 0.10851509300661907,
+        "138_LaGuardia_Airport": 0.0517297306781939,
+        "161_Midtown_Center": 0.036595064755506466,
+        "237_Upper_East_Side_South": 0.0319428791191693,
+        "230_Times_Sq_Theatre_District": 0.028441120669887802
+      },
+      "clean_alert_groups": [
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center",
+        "230_Times_Sq_Theatre_District"
+      ],
+      "adaptive_bands": {
+        "132_JFK_Airport": [
+          0.11982931139649329,
+          0.09567255421658154
+        ],
+        "138_LaGuardia_Airport": [
+          0.06775136839246222,
+          0.21029360180715598
+        ],
+        "161_Midtown_Center": [
+          0.040638382620827085,
+          0.028550843815104865
+        ],
+        "237_Upper_East_Side_South": [
+          0.03592085145489499,
+          0.11286485563124492
+        ],
+        "230_Times_Sq_Theatre_District": [
+          0.031511270665511494,
+          0.025
+        ]
+      },
+      "candidate_shares": {
+        "132_JFK_Airport": 0.10854011602231206,
+        "138_LaGuardia_Airport": 0.05174165928486685,
+        "161_Midtown_Center": 0.036372908591369484,
+        "237_Upper_East_Side_South": 0.03195024498085113,
+        "230_Times_Sq_Theatre_District": 0.02844767904429573
+      },
+      "candidate_alert_groups": [
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center",
+        "230_Times_Sq_Theatre_District"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 157591,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 158252,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 158608,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 157212,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "nyc_tlc",
+      "workload": "nyc_shift_26",
+      "seed": 33,
+      "month": 202601,
+      "calibration_months": [
+        202510,
+        202511,
+        202512
+      ],
+      "verified": true,
+      "clean_shares": {
+        "132_JFK_Airport": 0.10851509300661907,
+        "138_LaGuardia_Airport": 0.0517297306781939,
+        "161_Midtown_Center": 0.036595064755506466,
+        "237_Upper_East_Side_South": 0.0319428791191693,
+        "230_Times_Sq_Theatre_District": 0.028441120669887802
+      },
+      "clean_alert_groups": [
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center",
+        "230_Times_Sq_Theatre_District"
+      ],
+      "adaptive_bands": {
+        "132_JFK_Airport": [
+          0.11982931139649329,
+          0.09567255421658154
+        ],
+        "138_LaGuardia_Airport": [
+          0.06775136839246222,
+          0.21029360180715598
+        ],
+        "161_Midtown_Center": [
+          0.040638382620827085,
+          0.028550843815104865
+        ],
+        "237_Upper_East_Side_South": [
+          0.03592085145489499,
+          0.11286485563124492
+        ],
+        "230_Times_Sq_Theatre_District": [
+          0.031511270665511494,
+          0.025
+        ]
+      },
+      "candidate_shares": {
+        "132_JFK_Airport": 0.10854011602231206,
+        "138_LaGuardia_Airport": 0.05174165928486685,
+        "161_Midtown_Center": 0.036372908591369484,
+        "237_Upper_East_Side_South": 0.03195024498085113,
+        "230_Times_Sq_Theatre_District": 0.02844767904429573
+      },
+      "candidate_alert_groups": [
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center",
+        "230_Times_Sq_Theatre_District"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 157591,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 158252,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 158608,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 157212,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "nyc_tlc",
+      "workload": "nyc_shift_26",
+      "seed": 44,
+      "month": 202601,
+      "calibration_months": [
+        202510,
+        202511,
+        202512
+      ],
+      "verified": true,
+      "clean_shares": {
+        "132_JFK_Airport": 0.10851509300661907,
+        "138_LaGuardia_Airport": 0.0517297306781939,
+        "161_Midtown_Center": 0.036595064755506466,
+        "237_Upper_East_Side_South": 0.0319428791191693,
+        "230_Times_Sq_Theatre_District": 0.028441120669887802
+      },
+      "clean_alert_groups": [
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center",
+        "230_Times_Sq_Theatre_District"
+      ],
+      "adaptive_bands": {
+        "132_JFK_Airport": [
+          0.11982931139649329,
+          0.09567255421658154
+        ],
+        "138_LaGuardia_Airport": [
+          0.06775136839246222,
+          0.21029360180715598
+        ],
+        "161_Midtown_Center": [
+          0.040638382620827085,
+          0.028550843815104865
+        ],
+        "237_Upper_East_Side_South": [
+          0.03592085145489499,
+          0.11286485563124492
+        ],
+        "230_Times_Sq_Theatre_District": [
+          0.031511270665511494,
+          0.025
+        ]
+      },
+      "candidate_shares": {
+        "132_JFK_Airport": 0.10854011602231206,
+        "138_LaGuardia_Airport": 0.05174165928486685,
+        "161_Midtown_Center": 0.036372908591369484,
+        "237_Upper_East_Side_South": 0.03195024498085113,
+        "230_Times_Sq_Theatre_District": 0.02844767904429573
+      },
+      "candidate_alert_groups": [
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center",
+        "230_Times_Sq_Theatre_District"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 157591,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 158252,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 158608,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 157212,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "nyc_tlc",
+      "workload": "nyc_shift_26",
+      "seed": 55,
+      "month": 202601,
+      "calibration_months": [
+        202510,
+        202511,
+        202512
+      ],
+      "verified": true,
+      "clean_shares": {
+        "132_JFK_Airport": 0.10851509300661907,
+        "138_LaGuardia_Airport": 0.0517297306781939,
+        "161_Midtown_Center": 0.036595064755506466,
+        "237_Upper_East_Side_South": 0.0319428791191693,
+        "230_Times_Sq_Theatre_District": 0.028441120669887802
+      },
+      "clean_alert_groups": [
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center",
+        "230_Times_Sq_Theatre_District"
+      ],
+      "adaptive_bands": {
+        "132_JFK_Airport": [
+          0.11982931139649329,
+          0.09567255421658154
+        ],
+        "138_LaGuardia_Airport": [
+          0.06775136839246222,
+          0.21029360180715598
+        ],
+        "161_Midtown_Center": [
+          0.040638382620827085,
+          0.028550843815104865
+        ],
+        "237_Upper_East_Side_South": [
+          0.03592085145489499,
+          0.11286485563124492
+        ],
+        "230_Times_Sq_Theatre_District": [
+          0.031511270665511494,
+          0.025
+        ]
+      },
+      "candidate_shares": {
+        "132_JFK_Airport": 0.10854011602231206,
+        "138_LaGuardia_Airport": 0.05174165928486685,
+        "161_Midtown_Center": 0.036372908591369484,
+        "237_Upper_East_Side_South": 0.03195024498085113,
+        "230_Times_Sq_Theatre_District": 0.02844767904429573
+      },
+      "candidate_alert_groups": [
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center",
+        "230_Times_Sq_Theatre_District"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 157591,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 158252,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 158608,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 157212,
+          "new_store_key": null,
+          "new_date_key": 20251231,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "nyc_tlc",
+      "workload": "nyc_dup",
+      "seed": 11,
+      "month": 202512,
+      "calibration_months": [
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "132_JFK_Airport": 0.095636457672616,
+        "138_LaGuardia_Airport": 0.05596571954015036,
+        "161_Midtown_Center": 0.03570933263210559,
+        "237_Upper_East_Side_South": 0.03456945088369229,
+        "230_Times_Sq_Theatre_District": 0.031511270665511494
+      },
+      "clean_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "adaptive_bands": {
+        "132_JFK_Airport": [
+          0.1217400407783794,
+          0.04708547909962861
+        ],
+        "138_LaGuardia_Airport": [
+          0.07012598160689795,
+          0.10158630909783165
+        ],
+        "161_Midtown_Center": [
+          0.04083175930667804,
+          0.025
+        ],
+        "237_Upper_East_Side_South": [
+          0.036931657392909725,
+          0.08210890136293668
+        ],
+        "230_Times_Sq_Theatre_District": [
+          0.031785588346430846,
+          0.04550398280797732
+        ]
+      },
+      "candidate_shares": {
+        "132_JFK_Airport": 0.09564321505419801,
+        "138_LaGuardia_Airport": 0.055969673907884675,
+        "161_Midtown_Center": 0.035401683038758854,
+        "237_Upper_East_Side_South": 0.03457189345607929,
+        "230_Times_Sq_Theatre_District": 0.03166153481985184
+      },
+      "candidate_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 110904,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 150696,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 116957,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 110043,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 96068,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 103293,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 121869,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 122526,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "nyc_tlc",
+      "workload": "nyc_dup",
+      "seed": 22,
+      "month": 202512,
+      "calibration_months": [
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "132_JFK_Airport": 0.095636457672616,
+        "138_LaGuardia_Airport": 0.05596571954015036,
+        "161_Midtown_Center": 0.03570933263210559,
+        "237_Upper_East_Side_South": 0.03456945088369229,
+        "230_Times_Sq_Theatre_District": 0.031511270665511494
+      },
+      "clean_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "adaptive_bands": {
+        "132_JFK_Airport": [
+          0.1217400407783794,
+          0.04708547909962861
+        ],
+        "138_LaGuardia_Airport": [
+          0.07012598160689795,
+          0.10158630909783165
+        ],
+        "161_Midtown_Center": [
+          0.04083175930667804,
+          0.025
+        ],
+        "237_Upper_East_Side_South": [
+          0.036931657392909725,
+          0.08210890136293668
+        ],
+        "230_Times_Sq_Theatre_District": [
+          0.031785588346430846,
+          0.04550398280797732
+        ]
+      },
+      "candidate_shares": {
+        "132_JFK_Airport": 0.09564321505419801,
+        "138_LaGuardia_Airport": 0.055969673907884675,
+        "161_Midtown_Center": 0.035401683038758854,
+        "237_Upper_East_Side_South": 0.03457189345607929,
+        "230_Times_Sq_Theatre_District": 0.03166153481985184
+      },
+      "candidate_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 110904,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 150696,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 116957,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 110043,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 96068,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 103293,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 121869,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 122526,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "nyc_tlc",
+      "workload": "nyc_dup",
+      "seed": 33,
+      "month": 202512,
+      "calibration_months": [
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "132_JFK_Airport": 0.095636457672616,
+        "138_LaGuardia_Airport": 0.05596571954015036,
+        "161_Midtown_Center": 0.03570933263210559,
+        "237_Upper_East_Side_South": 0.03456945088369229,
+        "230_Times_Sq_Theatre_District": 0.031511270665511494
+      },
+      "clean_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "adaptive_bands": {
+        "132_JFK_Airport": [
+          0.1217400407783794,
+          0.04708547909962861
+        ],
+        "138_LaGuardia_Airport": [
+          0.07012598160689795,
+          0.10158630909783165
+        ],
+        "161_Midtown_Center": [
+          0.04083175930667804,
+          0.025
+        ],
+        "237_Upper_East_Side_South": [
+          0.036931657392909725,
+          0.08210890136293668
+        ],
+        "230_Times_Sq_Theatre_District": [
+          0.031785588346430846,
+          0.04550398280797732
+        ]
+      },
+      "candidate_shares": {
+        "132_JFK_Airport": 0.09564321505419801,
+        "138_LaGuardia_Airport": 0.055969673907884675,
+        "161_Midtown_Center": 0.035401683038758854,
+        "237_Upper_East_Side_South": 0.03457189345607929,
+        "230_Times_Sq_Theatre_District": 0.03166153481985184
+      },
+      "candidate_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 110904,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 150696,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 116957,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 110043,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 96068,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 103293,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 121869,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 122526,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "nyc_tlc",
+      "workload": "nyc_dup",
+      "seed": 44,
+      "month": 202512,
+      "calibration_months": [
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "132_JFK_Airport": 0.095636457672616,
+        "138_LaGuardia_Airport": 0.05596571954015036,
+        "161_Midtown_Center": 0.03570933263210559,
+        "237_Upper_East_Side_South": 0.03456945088369229,
+        "230_Times_Sq_Theatre_District": 0.031511270665511494
+      },
+      "clean_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "adaptive_bands": {
+        "132_JFK_Airport": [
+          0.1217400407783794,
+          0.04708547909962861
+        ],
+        "138_LaGuardia_Airport": [
+          0.07012598160689795,
+          0.10158630909783165
+        ],
+        "161_Midtown_Center": [
+          0.04083175930667804,
+          0.025
+        ],
+        "237_Upper_East_Side_South": [
+          0.036931657392909725,
+          0.08210890136293668
+        ],
+        "230_Times_Sq_Theatre_District": [
+          0.031785588346430846,
+          0.04550398280797732
+        ]
+      },
+      "candidate_shares": {
+        "132_JFK_Airport": 0.09564321505419801,
+        "138_LaGuardia_Airport": 0.055969673907884675,
+        "161_Midtown_Center": 0.035401683038758854,
+        "237_Upper_East_Side_South": 0.03457189345607929,
+        "230_Times_Sq_Theatre_District": 0.03166153481985184
+      },
+      "candidate_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 110904,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 150696,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 116957,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 110043,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 96068,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 103293,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 121869,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 122526,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "nyc_tlc",
+      "workload": "nyc_dup",
+      "seed": 55,
+      "month": 202512,
+      "calibration_months": [
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "132_JFK_Airport": 0.095636457672616,
+        "138_LaGuardia_Airport": 0.05596571954015036,
+        "161_Midtown_Center": 0.03570933263210559,
+        "237_Upper_East_Side_South": 0.03456945088369229,
+        "230_Times_Sq_Theatre_District": 0.031511270665511494
+      },
+      "clean_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "adaptive_bands": {
+        "132_JFK_Airport": [
+          0.1217400407783794,
+          0.04708547909962861
+        ],
+        "138_LaGuardia_Airport": [
+          0.07012598160689795,
+          0.10158630909783165
+        ],
+        "161_Midtown_Center": [
+          0.04083175930667804,
+          0.025
+        ],
+        "237_Upper_East_Side_South": [
+          0.036931657392909725,
+          0.08210890136293668
+        ],
+        "230_Times_Sq_Theatre_District": [
+          0.031785588346430846,
+          0.04550398280797732
+        ]
+      },
+      "candidate_shares": {
+        "132_JFK_Airport": 0.09564321505419801,
+        "138_LaGuardia_Airport": 0.055969673907884675,
+        "161_Midtown_Center": 0.035401683038758854,
+        "237_Upper_East_Side_South": 0.03457189345607929,
+        "230_Times_Sq_Theatre_District": 0.03166153481985184
+      },
+      "candidate_alert_groups": [
+        "132_JFK_Airport",
+        "138_LaGuardia_Airport",
+        "161_Midtown_Center"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 110904,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 150696,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 116957,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 110043,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 96068,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 103293,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 121869,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 122526,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uk_land_registry",
+      "workload": "uk_thresh",
+      "seed": 11,
+      "month": 202512,
+      "calibration_months": [
+        202501,
+        202502,
+        202503,
+        202504,
+        202505,
+        202506,
+        202507,
+        202508,
+        202509,
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.030716074879707518,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "clean_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "adaptive_bands": {
+        "GREATER LONDON": [
+          0.213378879771473,
+          0.09675852067456202
+        ],
+        "GREATER MANCHESTER": [
+          0.033982171729676144,
+          0.08824419507590482
+        ],
+        "SURREY": [
+          0.03415290694950934,
+          0.18990609204124442
+        ],
+        "ESSEX": [
+          0.03210470880047496,
+          0.19578918194550984
+        ],
+        "KENT": [
+          0.030806030094378146,
+          0.07195709583086345
+        ]
+      },
+      "candidate_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.02998139901075844,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "candidate_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 1004281,
+          "new_store_key": 113,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uk_land_registry",
+      "workload": "uk_thresh",
+      "seed": 22,
+      "month": 202512,
+      "calibration_months": [
+        202501,
+        202502,
+        202503,
+        202504,
+        202505,
+        202506,
+        202507,
+        202508,
+        202509,
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.030716074879707518,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "clean_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "adaptive_bands": {
+        "GREATER LONDON": [
+          0.213378879771473,
+          0.09675852067456202
+        ],
+        "GREATER MANCHESTER": [
+          0.033982171729676144,
+          0.08824419507590482
+        ],
+        "SURREY": [
+          0.03415290694950934,
+          0.18990609204124442
+        ],
+        "ESSEX": [
+          0.03210470880047496,
+          0.19578918194550984
+        ],
+        "KENT": [
+          0.030806030094378146,
+          0.07195709583086345
+        ]
+      },
+      "candidate_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.02998139901075844,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "candidate_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 1004281,
+          "new_store_key": 113,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uk_land_registry",
+      "workload": "uk_thresh",
+      "seed": 33,
+      "month": 202512,
+      "calibration_months": [
+        202501,
+        202502,
+        202503,
+        202504,
+        202505,
+        202506,
+        202507,
+        202508,
+        202509,
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.030716074879707518,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "clean_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "adaptive_bands": {
+        "GREATER LONDON": [
+          0.213378879771473,
+          0.09675852067456202
+        ],
+        "GREATER MANCHESTER": [
+          0.033982171729676144,
+          0.08824419507590482
+        ],
+        "SURREY": [
+          0.03415290694950934,
+          0.18990609204124442
+        ],
+        "ESSEX": [
+          0.03210470880047496,
+          0.19578918194550984
+        ],
+        "KENT": [
+          0.030806030094378146,
+          0.07195709583086345
+        ]
+      },
+      "candidate_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.02998139901075844,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "candidate_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 1004281,
+          "new_store_key": 113,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uk_land_registry",
+      "workload": "uk_thresh",
+      "seed": 44,
+      "month": 202512,
+      "calibration_months": [
+        202501,
+        202502,
+        202503,
+        202504,
+        202505,
+        202506,
+        202507,
+        202508,
+        202509,
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.030716074879707518,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "clean_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "adaptive_bands": {
+        "GREATER LONDON": [
+          0.213378879771473,
+          0.09675852067456202
+        ],
+        "GREATER MANCHESTER": [
+          0.033982171729676144,
+          0.08824419507590482
+        ],
+        "SURREY": [
+          0.03415290694950934,
+          0.18990609204124442
+        ],
+        "ESSEX": [
+          0.03210470880047496,
+          0.19578918194550984
+        ],
+        "KENT": [
+          0.030806030094378146,
+          0.07195709583086345
+        ]
+      },
+      "candidate_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.02998139901075844,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "candidate_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 1004281,
+          "new_store_key": 113,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uk_land_registry",
+      "workload": "uk_thresh",
+      "seed": 55,
+      "month": 202512,
+      "calibration_months": [
+        202501,
+        202502,
+        202503,
+        202504,
+        202505,
+        202506,
+        202507,
+        202508,
+        202509,
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.030716074879707518,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "clean_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "adaptive_bands": {
+        "GREATER LONDON": [
+          0.213378879771473,
+          0.09675852067456202
+        ],
+        "GREATER MANCHESTER": [
+          0.033982171729676144,
+          0.08824419507590482
+        ],
+        "SURREY": [
+          0.03415290694950934,
+          0.18990609204124442
+        ],
+        "ESSEX": [
+          0.03210470880047496,
+          0.19578918194550984
+        ],
+        "KENT": [
+          0.030806030094378146,
+          0.07195709583086345
+        ]
+      },
+      "candidate_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.02998139901075844,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "candidate_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "reassign_store",
+          "row_id": 1004281,
+          "new_store_key": 113,
+          "new_date_key": null,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uk_land_registry",
+      "workload": "uk_shift",
+      "seed": 11,
+      "month": 202512,
+      "calibration_months": [
+        202501,
+        202502,
+        202503,
+        202504,
+        202505,
+        202506,
+        202507,
+        202508,
+        202509,
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.030716074879707518,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "clean_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "adaptive_bands": {
+        "GREATER LONDON": [
+          0.213378879771473,
+          0.09675852067456202
+        ],
+        "GREATER MANCHESTER": [
+          0.033982171729676144,
+          0.08824419507590482
+        ],
+        "SURREY": [
+          0.03415290694950934,
+          0.18990609204124442
+        ],
+        "ESSEX": [
+          0.03210470880047496,
+          0.19578918194550984
+        ],
+        "KENT": [
+          0.030806030094378146,
+          0.07195709583086345
+        ]
+      },
+      "candidate_shares": {
+        "GREATER LONDON": 0.19368225853529933,
+        "GREATER MANCHESTER": 0.03879010449627748,
+        "SURREY": 0.030400628332587918,
+        "ESSEX": 0.030677358588459283,
+        "KENT": 0.029264742454048247
+      },
+      "candidate_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 925529,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 927370,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 925476,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 925339,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 925914,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 922460,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 927810,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uk_land_registry",
+      "workload": "uk_shift",
+      "seed": 22,
+      "month": 202512,
+      "calibration_months": [
+        202501,
+        202502,
+        202503,
+        202504,
+        202505,
+        202506,
+        202507,
+        202508,
+        202509,
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.030716074879707518,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "clean_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "adaptive_bands": {
+        "GREATER LONDON": [
+          0.213378879771473,
+          0.09675852067456202
+        ],
+        "GREATER MANCHESTER": [
+          0.033982171729676144,
+          0.08824419507590482
+        ],
+        "SURREY": [
+          0.03415290694950934,
+          0.18990609204124442
+        ],
+        "ESSEX": [
+          0.03210470880047496,
+          0.19578918194550984
+        ],
+        "KENT": [
+          0.030806030094378146,
+          0.07195709583086345
+        ]
+      },
+      "candidate_shares": {
+        "GREATER LONDON": 0.19368225853529933,
+        "GREATER MANCHESTER": 0.03879010449627748,
+        "SURREY": 0.030400628332587918,
+        "ESSEX": 0.030677358588459283,
+        "KENT": 0.029264742454048247
+      },
+      "candidate_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 925529,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 927370,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 925476,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 925339,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 925914,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 922460,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 927810,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uk_land_registry",
+      "workload": "uk_shift",
+      "seed": 33,
+      "month": 202512,
+      "calibration_months": [
+        202501,
+        202502,
+        202503,
+        202504,
+        202505,
+        202506,
+        202507,
+        202508,
+        202509,
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.030716074879707518,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "clean_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "adaptive_bands": {
+        "GREATER LONDON": [
+          0.213378879771473,
+          0.09675852067456202
+        ],
+        "GREATER MANCHESTER": [
+          0.033982171729676144,
+          0.08824419507590482
+        ],
+        "SURREY": [
+          0.03415290694950934,
+          0.18990609204124442
+        ],
+        "ESSEX": [
+          0.03210470880047496,
+          0.19578918194550984
+        ],
+        "KENT": [
+          0.030806030094378146,
+          0.07195709583086345
+        ]
+      },
+      "candidate_shares": {
+        "GREATER LONDON": 0.19368225853529933,
+        "GREATER MANCHESTER": 0.03879010449627748,
+        "SURREY": 0.030400628332587918,
+        "ESSEX": 0.030677358588459283,
+        "KENT": 0.029264742454048247
+      },
+      "candidate_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 925529,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 927370,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 925476,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 925339,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 925914,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 922460,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 927810,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uk_land_registry",
+      "workload": "uk_shift",
+      "seed": 44,
+      "month": 202512,
+      "calibration_months": [
+        202501,
+        202502,
+        202503,
+        202504,
+        202505,
+        202506,
+        202507,
+        202508,
+        202509,
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.030716074879707518,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "clean_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "adaptive_bands": {
+        "GREATER LONDON": [
+          0.213378879771473,
+          0.09675852067456202
+        ],
+        "GREATER MANCHESTER": [
+          0.033982171729676144,
+          0.08824419507590482
+        ],
+        "SURREY": [
+          0.03415290694950934,
+          0.18990609204124442
+        ],
+        "ESSEX": [
+          0.03210470880047496,
+          0.19578918194550984
+        ],
+        "KENT": [
+          0.030806030094378146,
+          0.07195709583086345
+        ]
+      },
+      "candidate_shares": {
+        "GREATER LONDON": 0.19368225853529933,
+        "GREATER MANCHESTER": 0.03879010449627748,
+        "SURREY": 0.030400628332587918,
+        "ESSEX": 0.030677358588459283,
+        "KENT": 0.029264742454048247
+      },
+      "candidate_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 925529,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 927370,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 925476,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 925339,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 925914,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 922460,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 927810,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uk_land_registry",
+      "workload": "uk_shift",
+      "seed": 55,
+      "month": 202512,
+      "calibration_months": [
+        202501,
+        202502,
+        202503,
+        202504,
+        202505,
+        202506,
+        202507,
+        202508,
+        202509,
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.030716074879707518,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "clean_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "adaptive_bands": {
+        "GREATER LONDON": [
+          0.213378879771473,
+          0.09675852067456202
+        ],
+        "GREATER MANCHESTER": [
+          0.033982171729676144,
+          0.08824419507590482
+        ],
+        "SURREY": [
+          0.03415290694950934,
+          0.18990609204124442
+        ],
+        "ESSEX": [
+          0.03210470880047496,
+          0.19578918194550984
+        ],
+        "KENT": [
+          0.030806030094378146,
+          0.07195709583086345
+        ]
+      },
+      "candidate_shares": {
+        "GREATER LONDON": 0.19368225853529933,
+        "GREATER MANCHESTER": 0.03879010449627748,
+        "SURREY": 0.030400628332587918,
+        "ESSEX": 0.030677358588459283,
+        "KENT": 0.029264742454048247
+      },
+      "candidate_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "date_shift",
+          "row_id": 925529,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 927370,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 925476,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 925339,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 925914,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 922460,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        },
+        {
+          "op_type": "date_shift",
+          "row_id": 927810,
+          "new_store_key": null,
+          "new_date_key": 20251130,
+          "omit_row_id": null,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uk_land_registry",
+      "workload": "uk_dup",
+      "seed": 11,
+      "month": 202512,
+      "calibration_months": [
+        202501,
+        202502,
+        202503,
+        202504,
+        202505,
+        202506,
+        202507,
+        202508,
+        202509,
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.030716074879707518,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "clean_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "adaptive_bands": {
+        "GREATER LONDON": [
+          0.213378879771473,
+          0.09675852067456202
+        ],
+        "GREATER MANCHESTER": [
+          0.033982171729676144,
+          0.08824419507590482
+        ],
+        "SURREY": [
+          0.03415290694950934,
+          0.18990609204124442
+        ],
+        "ESSEX": [
+          0.03210470880047496,
+          0.19578918194550984
+        ],
+        "KENT": [
+          0.030806030094378146,
+          0.07195709583086345
+        ]
+      },
+      "candidate_shares": {
+        "GREATER LONDON": 0.19365622658835915,
+        "GREATER MANCHESTER": 0.038784890895663324,
+        "SURREY": 0.030530947751554648,
+        "ESSEX": 0.030673235384934713,
+        "KENT": 0.029260809113800443
+      },
+      "candidate_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 849873,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 943175,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 889542,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 978463,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uk_land_registry",
+      "workload": "uk_dup",
+      "seed": 22,
+      "month": 202512,
+      "calibration_months": [
+        202501,
+        202502,
+        202503,
+        202504,
+        202505,
+        202506,
+        202507,
+        202508,
+        202509,
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.030716074879707518,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "clean_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "adaptive_bands": {
+        "GREATER LONDON": [
+          0.213378879771473,
+          0.09675852067456202
+        ],
+        "GREATER MANCHESTER": [
+          0.033982171729676144,
+          0.08824419507590482
+        ],
+        "SURREY": [
+          0.03415290694950934,
+          0.18990609204124442
+        ],
+        "ESSEX": [
+          0.03210470880047496,
+          0.19578918194550984
+        ],
+        "KENT": [
+          0.030806030094378146,
+          0.07195709583086345
+        ]
+      },
+      "candidate_shares": {
+        "GREATER LONDON": 0.19365593535162995,
+        "GREATER MANCHESTER": 0.0387848325676407,
+        "SURREY": 0.030532405721694852,
+        "ESSEX": 0.03067318925591059,
+        "KENT": 0.029260765108903262
+      },
+      "candidate_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 875616,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 1003386,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 841382,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 1001831,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uk_land_registry",
+      "workload": "uk_dup",
+      "seed": 33,
+      "month": 202512,
+      "calibration_months": [
+        202501,
+        202502,
+        202503,
+        202504,
+        202505,
+        202506,
+        202507,
+        202508,
+        202509,
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.030716074879707518,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "clean_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "adaptive_bands": {
+        "GREATER LONDON": [
+          0.213378879771473,
+          0.09675852067456202
+        ],
+        "GREATER MANCHESTER": [
+          0.033982171729676144,
+          0.08824419507590482
+        ],
+        "SURREY": [
+          0.03415290694950934,
+          0.18990609204124442
+        ],
+        "ESSEX": [
+          0.03210470880047496,
+          0.19578918194550984
+        ],
+        "KENT": [
+          0.030806030094378146,
+          0.07195709583086345
+        ]
+      },
+      "candidate_shares": {
+        "GREATER LONDON": 0.19365535288079946,
+        "GREATER MANCHESTER": 0.03878471591212175,
+        "SURREY": 0.03053532164881958,
+        "ESSEX": 0.03067309699827859,
+        "KENT": 0.029260677099505965
+      },
+      "candidate_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 837175,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 943175,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 841382,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 978297,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uk_land_registry",
+      "workload": "uk_dup",
+      "seed": 44,
+      "month": 202512,
+      "calibration_months": [
+        202501,
+        202502,
+        202503,
+        202504,
+        202505,
+        202506,
+        202507,
+        202508,
+        202509,
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.030716074879707518,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "clean_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "adaptive_bands": {
+        "GREATER LONDON": [
+          0.213378879771473,
+          0.09675852067456202
+        ],
+        "GREATER MANCHESTER": [
+          0.033982171729676144,
+          0.08824419507590482
+        ],
+        "SURREY": [
+          0.03415290694950934,
+          0.18990609204124442
+        ],
+        "ESSEX": [
+          0.03210470880047496,
+          0.19578918194550984
+        ],
+        "KENT": [
+          0.030806030094378146,
+          0.07195709583086345
+        ]
+      },
+      "candidate_shares": {
+        "GREATER LONDON": 0.19365680906444546,
+        "GREATER MANCHESTER": 0.03878500755223489,
+        "SURREY": 0.03052803179811846,
+        "ESSEX": 0.03067332764339919,
+        "KENT": 0.02926089712399188
+      },
+      "candidate_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 835893,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 1003386,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 836872,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 978463,
+          "new_version_key": null
+        }
+      ]
+    },
+    {
+      "dataset": "uk_land_registry",
+      "workload": "uk_dup",
+      "seed": 55,
+      "month": 202512,
+      "calibration_months": [
+        202501,
+        202502,
+        202503,
+        202504,
+        202505,
+        202506,
+        202507,
+        202508,
+        202509,
+        202510,
+        202511
+      ],
+      "verified": true,
+      "clean_shares": {
+        "GREATER LONDON": 0.19361924653108545,
+        "GREATER MANCHESTER": 0.038777484640197424,
+        "SURREY": 0.030716074879707518,
+        "ESSEX": 0.030667378108764007,
+        "KENT": 0.029255221550642956
+      },
+      "clean_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "adaptive_bands": {
+        "GREATER LONDON": [
+          0.213378879771473,
+          0.09675852067456202
+        ],
+        "GREATER MANCHESTER": [
+          0.033982171729676144,
+          0.08824419507590482
+        ],
+        "SURREY": [
+          0.03415290694950934,
+          0.18990609204124442
+        ],
+        "ESSEX": [
+          0.03210470880047496,
+          0.19578918194550984
+        ],
+        "KENT": [
+          0.030806030094378146,
+          0.07195709583086345
+        ]
+      },
+      "candidate_shares": {
+        "GREATER LONDON": 0.19365506164669818,
+        "GREATER MANCHESTER": 0.03878465758462543,
+        "SURREY": 0.030536779605804143,
+        "ESSEX": 0.0306730508696707,
+        "KENT": 0.029260633095005848
+      },
+      "candidate_alert_groups": [
+        "GREATER MANCHESTER"
+      ],
+      "newly_alerting_groups": [],
+      "edits": [
+        {
+          "op_type": "dup_omit",
+          "row_id": 836872,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 978463,
+          "new_version_key": null
+        },
+        {
+          "op_type": "dup_omit",
+          "row_id": 843169,
+          "new_store_key": null,
+          "new_date_key": null,
+          "omit_row_id": 978297,
+          "new_version_key": null
+        }
+      ]
+    }
+  ]
+}

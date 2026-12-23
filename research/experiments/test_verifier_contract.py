@@ -6,6 +6,7 @@ from dataclasses import replace
 import pytest
 
 from research.faults.grammar import EditOp, FaultGrammar
+from research.method.v2_structure_aware import run_v2_structure_aware
 from research.schemas.warehouse import WarehouseSpec, build_clean_warehouse
 from research.verifier.duckdb_verifier import verify_edits_duckdb
 from research.workloads.specs import WorkloadSpec, eval_kpi_sql
@@ -57,3 +58,35 @@ def test_verifier_preserves_a_one_cent_decision_above_double_integer_precision()
         )
         assert not result.valid
         assert result.reason == "decision_unchanged"
+
+
+def test_store_month_balance_blocks_a_count_preserving_boundary_swap():
+    with closing(build_clean_warehouse(WarehouseSpec("synthetic", max_fact_rows=4))) as con:
+        con.execute("DELETE FROM FactSales WHERE row_id > 2")
+        con.execute("""
+            UPDATE FactSales
+            SET store_key = 1,
+                store_version_key = (SELECT MIN(version_key) FROM DimStoreSCD2 WHERE store_id = 'S1'),
+                date_key = CASE row_id WHEN 1 THEN 20250131 ELSE 20250201 END,
+                sales_cents = CASE row_id WHEN 1 THEN 200 ELSE 100 END
+        """)
+        window = WorkloadSpec(
+            "swap", "store_rev", "threshold_ge", 202501,
+            window_start_date_key=20250131, window_end_date_key=20250201,
+            target_group="S1", threshold_cents=150,
+            preserve_category_balance=True, preserve_store_balance=True,
+        )
+        monthly = replace(window, preserve_store_month_balance=True)
+        grammar = FaultGrammar(("date_shift",), max_date_shift_days=1, max_edit_cost=2)
+        edits = [
+            EditOp("date_shift", 1, new_date_key=20250201),
+            EditOp("date_shift", 2, new_date_key=20250131),
+        ]
+        assert verify_edits_duckdb(con, window, grammar, edits).valid
+        assert verify_edits_duckdb(con, monthly, grammar, edits).reason.startswith(
+            "store_month_sum_balance_failed:"
+        )
+        assert run_v2_structure_aware(con, window, grammar).found
+        result = run_v2_structure_aware(con, monthly, grammar)
+        assert result.status == "NO_WITNESS_FOUND"
+        assert result.candidates_evaluated == 0

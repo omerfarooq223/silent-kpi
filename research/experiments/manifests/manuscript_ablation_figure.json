@@ -1,0 +1,25 @@
+{
+  "source": "ablation_runs.csv",
+  "denominator": "v1_cpsat",
+  "precision": 1,
+  "metrics": {
+    "elapsed": {
+      "v1_dep_proj": 14.6,
+      "v1_dep_cap": 14.6,
+      "v1_dep_hints": 17.5,
+      "v2_structure": 0.8
+    },
+    "variables": {
+      "v1_dep_proj": 17.2,
+      "v1_dep_cap": 17.2,
+      "v1_dep_hints": 17.2,
+      "v2_structure": 0.6
+    },
+    "python_memory": {
+      "v1_dep_proj": 25.9,
+      "v1_dep_cap": 25.9,
+      "v1_dep_hints": 25.9,
+      "v2_structure": 11.6
+    }
+  }
+}

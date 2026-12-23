@@ -1,0 +1,239 @@
+{
+  "total_pairs": 40,
+  "discovery_pairs": 35,
+  "workloads": 7,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "budget_sec": 8.0,
+  "duckdb_threads": 1,
+  "cp_sat_workers": 1,
+  "ranked": {
+    "verified_at_run_end": 35,
+    "verified_by_deadline": 35,
+    "first_prefix_by_deadline": 35,
+    "full_pool_by_deadline": 0,
+    "status_counts": {
+      "WITNESS_FOUND": 35
+    },
+    "median_elapsed_sec": 0.03388,
+    "elapsed_iqr_sec": 0.016312
+  },
+  "random": {
+    "verified_at_run_end": 35,
+    "verified_by_deadline": 35,
+    "first_prefix_by_deadline": 21,
+    "full_pool_by_deadline": 0,
+    "status_counts": {
+      "WITNESS_FOUND": 35
+    },
+    "median_elapsed_sec": 0.070806,
+    "elapsed_iqr_sec": 0.0655645
+  },
+  "infeasible_control": {
+    "v2_random_prefix": {
+      "INFEASIBLE": 5
+    },
+    "v2_structure": {
+      "INFEASIBLE": 5
+    }
+  },
+  "median_random_to_ranked_elapsed_ratio": 1.0949533166534449,
+  "median_capped_ratio": 1.0949533166534449,
+  "workload_bootstrap_ci95_capped_ratio": [
+    1.0402513432292142,
+    1.9352017402019797
+  ],
+  "capped_elapsed_wins": {
+    "ranked": 32,
+    "random": 3,
+    "ties": 0
+  },
+  "matched_costs": {
+    "pairs": 35,
+    "equal": 7,
+    "ranked_lower": 28,
+    "random_lower": 0
+  },
+  "by_workload": {
+    "ds_margin_tight": {
+      "fault": "reassign_store",
+      "ranked": {
+        "verified_at_run_end": 5,
+        "verified_by_deadline": 5,
+        "first_prefix_by_deadline": 5,
+        "full_pool_by_deadline": 0,
+        "status_counts": {
+          "WITNESS_FOUND": 5
+        },
+        "median_elapsed_sec": 0.02999,
+        "elapsed_iqr_sec": 0.0008659999999999987
+      },
+      "random": {
+        "verified_at_run_end": 5,
+        "verified_by_deadline": 5,
+        "first_prefix_by_deadline": 5,
+        "full_pool_by_deadline": 0,
+        "status_counts": {
+          "WITNESS_FOUND": 5
+        },
+        "median_elapsed_sec": 0.030597,
+        "elapsed_iqr_sec": 0.0011570000000000018
+      }
+    },
+    "ds_tier_strong": {
+      "fault": "reassign_store",
+      "ranked": {
+        "verified_at_run_end": 5,
+        "verified_by_deadline": 5,
+        "first_prefix_by_deadline": 5,
+        "full_pool_by_deadline": 0,
+        "status_counts": {
+          "WITNESS_FOUND": 5
+        },
+        "median_elapsed_sec": 0.033041,
+        "elapsed_iqr_sec": 0.00040299999999999364
+      },
+      "random": {
+        "verified_at_run_end": 5,
+        "verified_by_deadline": 5,
+        "first_prefix_by_deadline": 3,
+        "full_pool_by_deadline": 0,
+        "status_counts": {
+          "WITNESS_FOUND": 5
+        },
+        "median_elapsed_sec": 0.035818,
+        "elapsed_iqr_sec": 0.035686999999999997
+      }
+    },
+    "ds_rank_catbal": {
+      "fault": "reassign_store",
+      "ranked": {
+        "verified_at_run_end": 5,
+        "verified_by_deadline": 5,
+        "first_prefix_by_deadline": 5,
+        "full_pool_by_deadline": 0,
+        "status_counts": {
+          "WITNESS_FOUND": 5
+        },
+        "median_elapsed_sec": 0.040632,
+        "elapsed_iqr_sec": 0.0014380000000000018
+      },
+      "random": {
+        "verified_at_run_end": 5,
+        "verified_by_deadline": 5,
+        "first_prefix_by_deadline": 1,
+        "full_pool_by_deadline": 0,
+        "status_counts": {
+          "WITNESS_FOUND": 5
+        },
+        "median_elapsed_sec": 0.10175,
+        "elapsed_iqr_sec": 0.007569999999999993
+      }
+    },
+    "ds_period_shift": {
+      "fault": "date_shift",
+      "ranked": {
+        "verified_at_run_end": 5,
+        "verified_by_deadline": 5,
+        "first_prefix_by_deadline": 5,
+        "full_pool_by_deadline": 0,
+        "status_counts": {
+          "WITNESS_FOUND": 5
+        },
+        "median_elapsed_sec": 0.033024,
+        "elapsed_iqr_sec": 0.0009269999999999973
+      },
+      "random": {
+        "verified_at_run_end": 5,
+        "verified_by_deadline": 5,
+        "first_prefix_by_deadline": 5,
+        "full_pool_by_deadline": 0,
+        "status_counts": {
+          "WITNESS_FOUND": 5
+        },
+        "median_elapsed_sec": 0.034803,
+        "elapsed_iqr_sec": 0.0016170000000000004
+      }
+    },
+    "ds_dup_omit": {
+      "fault": "dup_omit",
+      "ranked": {
+        "verified_at_run_end": 5,
+        "verified_by_deadline": 5,
+        "first_prefix_by_deadline": 5,
+        "full_pool_by_deadline": 0,
+        "status_counts": {
+          "WITNESS_FOUND": 5
+        },
+        "median_elapsed_sec": 0.028359,
+        "elapsed_iqr_sec": 0.00046500000000000014
+      },
+      "random": {
+        "verified_at_run_end": 5,
+        "verified_by_deadline": 5,
+        "first_prefix_by_deadline": 5,
+        "full_pool_by_deadline": 0,
+        "status_counts": {
+          "WITNESS_FOUND": 5
+        },
+        "median_elapsed_sec": 0.034211,
+        "elapsed_iqr_sec": 0.04758799999999999
+      }
+    },
+    "olist_rank_cat": {
+      "fault": "reassign_store",
+      "ranked": {
+        "verified_at_run_end": 5,
+        "verified_by_deadline": 5,
+        "first_prefix_by_deadline": 5,
+        "full_pool_by_deadline": 0,
+        "status_counts": {
+          "WITNESS_FOUND": 5
+        },
+        "median_elapsed_sec": 0.049105,
+        "elapsed_iqr_sec": 0.00031699999999999784
+      },
+      "random": {
+        "verified_at_run_end": 5,
+        "verified_by_deadline": 5,
+        "first_prefix_by_deadline": 0,
+        "full_pool_by_deadline": 0,
+        "status_counts": {
+          "WITNESS_FOUND": 5
+        },
+        "median_elapsed_sec": 0.094986,
+        "elapsed_iqr_sec": 0.0014390000000000097
+      }
+    },
+    "uci_rank_1m": {
+      "fault": "reassign_store",
+      "ranked": {
+        "verified_at_run_end": 5,
+        "verified_by_deadline": 5,
+        "first_prefix_by_deadline": 5,
+        "full_pool_by_deadline": 0,
+        "status_counts": {
+          "WITNESS_FOUND": 5
+        },
+        "median_elapsed_sec": 0.104767,
+        "elapsed_iqr_sec": 0.007447999999999996
+      },
+      "random": {
+        "verified_at_run_end": 5,
+        "verified_by_deadline": 5,
+        "first_prefix_by_deadline": 2,
+        "full_pool_by_deadline": 0,
+        "status_counts": {
+          "WITNESS_FOUND": 5
+        },
+        "median_elapsed_sec": 0.180389,
+        "elapsed_iqr_sec": 0.024530999999999997
+      }
+    }
+  }
+}

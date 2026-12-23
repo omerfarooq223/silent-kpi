@@ -4,6 +4,8 @@ on TPC-DS and Olist, and (2) Closing the RQ4 loop with a boundary-flux SQL guard
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import json
 import random
 import time
@@ -245,7 +247,7 @@ def _eval_boundary_flux_guard(clean_con: duckdb.DuckDBPyConnection, wl: Workload
         clean_con.execute("DROP SCHEMA IF EXISTS flx CASCADE;")
 
 
-def main() -> None:
+def main(manifest_dir: Path = Path("research/experiments/manifests")) -> None:
     seeds = [11, 22, 33, 44, 55]
 
     # 1. Mixed-Op evaluation on TPC-DS and Olist
@@ -335,7 +337,6 @@ def main() -> None:
 
     print(f"\n=== 4-RULE FLUX GUARD ON REAL DATE_SHIFT ===")
     print(f"Commercial date_shift detected: {flux_det}/{flux_tot} | Benign FPs: {benign_fp}/20 | Med 4-rule sec: {pd.Series(flux_times).median():.4f}")
-    from pathlib import Path
     out_json = {
         "mixed": df_mix.groupby("workload").agg(
             reass_succ=("v2_reass_succ", "mean"),
@@ -356,7 +357,7 @@ def main() -> None:
             "median_4rule_sec": round(float(pd.Series(flux_times).median()), 6),
         },
     }
-    Path("research/experiments/manifests/mixed_and_flux.json").write_text(json.dumps(out_json, indent=2))
+    (manifest_dir / "mixed_and_flux.json").write_text(json.dumps(out_json, indent=2))
     con_ds.close(); con_o.close(); con_u.close()
 
 

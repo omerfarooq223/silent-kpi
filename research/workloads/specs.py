@@ -39,6 +39,7 @@ class WorkloadSpec:
     preserve_category_balance: bool = False
     preserve_store_balance: bool = False  # per-store SUM & COUNT balance (for SCD2 split)
     having_min_cnt: int | None = None
+    preserve_store_month_balance: bool = False
 
 
 def pick_default_months(con: duckdb.DuckDBPyConnection) -> tuple[int, int, int, int]:
@@ -249,4 +250,16 @@ def eval_reconciliation_sql(con: duckdb.DuckDBPyConnection, wl: WorkloadSpec, sc
         for sid, s, cnt in st_rows:
             res[f"store_sum::{sid}"] = int(s)
             res[f"store_cnt::{sid}"] = int(cnt)
+    if wl.preserve_store_month_balance:
+        store_month_rows = con.execute(f"""
+            SELECT s.store_id, d.calendar_month, SUM(f.sales_cents), COUNT(*)
+            FROM {p}FactSales f
+            JOIN {p}DimStore s ON f.store_key = s.store_key
+            JOIN {p}DimDate d ON f.date_key = d.date_key
+            WHERE f.date_key BETWEEN ? AND ?
+            GROUP BY s.store_id, d.calendar_month;
+        """, [wl.window_start_date_key, wl.window_end_date_key]).fetchall()
+        for sid, month, sales, count in store_month_rows:
+            res[f"store_month_sum::{month}::{sid}"] = int(sales)
+            res[f"store_month_cnt::{month}::{sid}"] = int(count)
     return res

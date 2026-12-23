@@ -1,0 +1,176 @@
+{
+  "system_info": "Darwin arm64 | Python 3.12.13 | DuckDB 2.0.1 | OR-Tools 9.15.6755",
+  "warehouse": {
+    "benchmark": "tpcds",
+    "scale_factor": 1.0,
+    "seed": 42,
+    "max_fact_rows": 10000
+  },
+  "workload": {
+    "workload_id": "ds_rank_catbal",
+    "query_template": "store_rev",
+    "decision_type": "pairwise_rank",
+    "target_month": 200212,
+    "prev_month": 200211,
+    "window_start_date_key": 2452580,
+    "window_end_date_key": 2452640,
+    "threshold_cents": null,
+    "target_group": "AAAAAAAACAAAAAAA",
+    "compare_group": "AAAAAAAAIAAAAAAA",
+    "eta_cents": 0,
+    "validation_tier": "schema_balancing",
+    "subgroup_max_rel_shift": 0.25,
+    "preserve_category_balance": true,
+    "preserve_store_balance": false,
+    "having_min_cnt": null
+  },
+  "grammar": {
+    "allowed_ops": [
+      "reassign_store"
+    ],
+    "max_date_shift_days": 3,
+    "max_edit_cost": 20,
+    "same_region_only": false
+  },
+  "seed": 11,
+  "budget_sec": 8,
+  "duckdb_threads": 1,
+  "runs": [
+    {
+      "cp_sat_workers": 1,
+      "result": {
+        "method": "v1_cpsat",
+        "found": true,
+        "edits": [
+          {
+            "op_type": "reassign_store",
+            "row_id": 5572,
+            "new_store_key": 9,
+            "new_date_key": null,
+            "omit_row_id": null,
+            "new_version_key": null
+          },
+          {
+            "op_type": "reassign_store",
+            "row_id": 6953,
+            "new_store_key": 9,
+            "new_date_key": null,
+            "omit_row_id": null,
+            "new_version_key": null
+          },
+          {
+            "op_type": "reassign_store",
+            "row_id": 8397,
+            "new_store_key": 9,
+            "new_date_key": null,
+            "omit_row_id": null,
+            "new_version_key": null
+          },
+          {
+            "op_type": "reassign_store",
+            "row_id": 9427,
+            "new_store_key": 9,
+            "new_date_key": null,
+            "omit_row_id": null,
+            "new_version_key": null
+          }
+        ],
+        "verification": {
+          "valid": true,
+          "reason": "VALID_WITNESS",
+          "edit_cost": 4,
+          "clean_decision": true,
+          "perturbed_decision": false,
+          "max_h_diff": 0,
+          "kpi_clean_target": 165385262,
+          "kpi_perturbed_target": 160319128
+        },
+        "time_to_first_sec": 2.4442710840012296,
+        "total_time_sec": 2.4442710840012296,
+        "candidates_evaluated": 1,
+        "status": "WITNESS_FOUND"
+      },
+      "metrics": {
+        "sql_prep_sec": 0.016374166996683925,
+        "solver_sec": 1.1418978340007016,
+        "verify_sec": 0.011137374996906146,
+        "n_solver_vars": 120000,
+        "model_build_sec": 1.2059364999950049,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "cp_sat_workers": 8,
+      "result": {
+        "method": "v1_cpsat",
+        "found": true,
+        "edits": [
+          {
+            "op_type": "reassign_store",
+            "row_id": 5572,
+            "new_store_key": 9,
+            "new_date_key": null,
+            "omit_row_id": null,
+            "new_version_key": null
+          },
+          {
+            "op_type": "reassign_store",
+            "row_id": 6953,
+            "new_store_key": 9,
+            "new_date_key": null,
+            "omit_row_id": null,
+            "new_version_key": null
+          },
+          {
+            "op_type": "reassign_store",
+            "row_id": 7097,
+            "new_store_key": 9,
+            "new_date_key": null,
+            "omit_row_id": null,
+            "new_version_key": null
+          },
+          {
+            "op_type": "reassign_store",
+            "row_id": 7178,
+            "new_store_key": 9,
+            "new_date_key": null,
+            "omit_row_id": null,
+            "new_version_key": null
+          }
+        ],
+        "verification": {
+          "valid": true,
+          "reason": "VALID_WITNESS",
+          "edit_cost": 4,
+          "clean_decision": true,
+          "perturbed_decision": false,
+          "max_h_diff": 0,
+          "kpi_clean_target": 165385262,
+          "kpi_perturbed_target": 160880170
+        },
+        "time_to_first_sec": 2.3504710839988547,
+        "total_time_sec": 2.3504710839988547,
+        "candidates_evaluated": 1,
+        "status": "WITNESS_FOUND"
+      },
+      "metrics": {
+        "sql_prep_sec": 0.013198374996136408,
+        "solver_sec": 1.0532337500044378,
+        "verify_sec": 0.009769416996277869,
+        "n_solver_vars": 120000,
+        "model_build_sec": 1.2105005410048761,
+        "cp_sat_attempts": [
+          {
+            "status": "OPTIMAL",
+            "objective_bound": 4.0
+          }
+        ]
+      }
+    }
+  ]
+}
