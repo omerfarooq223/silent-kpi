@@ -129,6 +129,8 @@ The experiment uses M=max(10,mB) in 80 runs across four workloads and five seeds
 
 Ten seeds per workload, 60 pairs. Elapsed times and verified edit costs are medians. Cost agreement is measured against the witness returned by the full-projection model.
 
+The manuscript's 90-pair result comes from a separate [objective-bound audit](../manifests/manuscript_projection_objective_probe.json). In that audit, all 90 full-projection solves reported optimal status and all 90 ranked-prefix costs matched the objective bound for the corresponding projected model.
+
 ## Witness discovery, runtime and edit cost for Olist and UCI Online Retail
 
 | Workload | Rows | Operator | Targeted discovery | Full discovery | Full median s (cost) | Prefix median s (cost) |

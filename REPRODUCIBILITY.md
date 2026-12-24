@@ -38,7 +38,7 @@ curl -4 -fSL "http://prod.publicdata.landregistry.gov.uk.s3-website-eu-west-1.am
 ## 3. SQL Workloads, Fault Grammar & Solvers
 - **SQL KPI & Validation Templates:** [research/workloads/specs.py](research/workloads/specs.py) (`store_rev`, `store_cat_rev`, `store_cnt`, `period_delta`, `store_avg_ticket`, `having_filtered_rev`, `window_rolling_rank`, `scd_tier_rev`).
 - **Operational Fault Grammar $E(D)$:** [research/faults/grammar.py](research/faults/grammar.py) (`reassign_store` cost 1, `date_shift` cost 1 with $|\Delta d| \le 3$, `dup_omit` cost 2, `scd_version_split` cost 1).
-- **Mandatory DuckDB Oracle:** [research/verifier/duckdb_verifier.py](research/verifier/duckdb_verifier.py) executes every candidate edit set inside an isolated transaction/schema check verifying `V(D') = PASS`, `|H(D') - H(D)| <= eta`, `|F'| = |F|`, decision flip `f(Q(D')) != f(Q(D))`, and `cost <= B`.
+- **Mandatory DuckDB Oracle:** [research/verifier/duckdb_verifier.py](research/verifier/duckdb_verifier.py) checks the edit grammar and budget, applies the edits in a scratch schema, reruns the validation and decision queries, and requires a decision flip. The fault grammar preserves the fact row count. The balancing and strong-subgroup tiers also enforce the enabled reconciliation checks, including exact reporting-window row counts. The schema-only tier records the global revenue difference for diagnostics.
 - **Baselines & Structure-Aware Method:**
   - `V0-Random`, `V0-Stratified`, `V0-Targeted`: [research/baselines/v0_mutations.py](research/baselines/v0_mutations.py)
   - `V1` (Monolithic OR-Tools CP-SAT & Z3 SMT): [research/baselines/v1_generic_solver.py](research/baselines/v1_generic_solver.py)
