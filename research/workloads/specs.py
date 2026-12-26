@@ -12,6 +12,14 @@ DecisionType = Literal["threshold_ge", "pairwise_rank", "period_sign"]
 ValidationTier = Literal["schema_only", "schema_balancing", "strong_subgroup"]
 
 
+def integer_subgroup_bound(clean_value: int, relative_limit: float) -> int:
+    """Largest integral KPI delta allowed by the subgroup check."""
+    if clean_value == 0:
+        return 0
+    numerator, denominator = (relative_limit + 1e-9).as_integer_ratio()
+    return abs(clean_value) * numerator // denominator
+
+
 @dataclass(frozen=True)
 class WorkloadSpec:
     workload_id: str

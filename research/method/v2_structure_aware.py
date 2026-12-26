@@ -4,7 +4,7 @@ conservation capacity bounds, and margin-ranked local CP-SAT realization.
 
 from __future__ import annotations
 
-import math
+from bisect import bisect_left
 import random
 import time
 import duckdb
@@ -16,7 +16,7 @@ from research.verifier.duckdb_verifier import (
     _setup_clean_baseline_tables,
     verify_edits_duckdb,
 )
-from research.workloads.specs import WorkloadSpec
+from research.workloads.specs import KpiValue, WorkloadSpec, integer_subgroup_bound
 
 
 def _row_group_key(row: tuple, wl: WorkloadSpec) -> str:
@@ -55,7 +55,7 @@ def _solve_subproblem_cpsat(
     scd_by_store: dict[str, list[tuple[int, str]]],
     wl: WorkloadSpec,
     grammar: FaultGrammar,
-    kpi_clean: dict[str, float],
+    kpi_clean: dict[str, KpiValue],
     dec_clean: bool | str,
     h_clean: dict[str, int],
     fixed_group_sums: dict[str, int],
@@ -162,6 +162,8 @@ def _solve_subproblem_cpsat(
                 elif wl.query_template == "window_rolling_rank":
                     if c_month == wl.target_month or (wl.prev_month is not None and c_month == wl.prev_month):
                         group_terms.setdefault(sid, []).append(amt * v)
+                    if c_month == wl.target_month:
+                        group_cnt_terms.setdefault(sid, []).append(v)
                 elif wl.query_template == "scd_tier_rev":
                     if c_month == wl.target_month:
                         group_terms.setdefault(str(row[11]), []).append(amt * v)
@@ -225,6 +227,8 @@ def _solve_subproblem_cpsat(
                 elif wl.query_template == "window_rolling_rank":
                     if m == wl.target_month or (wl.prev_month is not None and m == wl.prev_month):
                         group_terms.setdefault(sid, []).append(amt * v)
+                    if m == wl.target_month:
+                        group_cnt_terms.setdefault(sid, []).append(v)
                 elif wl.query_template == "scd_tier_rev":
                     if m == wl.target_month:
                         group_terms.setdefault(str(row[11]), []).append(amt * v)
@@ -284,6 +288,8 @@ def _solve_subproblem_cpsat(
             elif wl.query_template == "window_rolling_rank":
                 if c_month == wl.target_month or (wl.prev_month is not None and c_month == wl.prev_month):
                     group_terms.setdefault(sid, []).append(amt * mult)
+                if c_month == wl.target_month:
+                    group_cnt_terms.setdefault(sid, []).append(mult)
             elif wl.query_template == "scd_tier_rev":
                 if c_month == wl.target_month:
                     group_terms.setdefault(str(row[11]), []).append(amt * mult)
@@ -343,60 +349,106 @@ def _solve_subproblem_cpsat(
                     model.Add(c_expr >= clean_c - wl.eta_cents)
                     model.Add(c_expr <= clean_c + wl.eta_cents)
 
+    def group_sum(grp: str):
+        return sum(group_terms.get(grp, ()))
+
+    def group_count(grp: str):
+        return sum(group_cnt_terms.get(grp, ()))
+
+    def present(grp: str, minimum: int):
+        count = group_count(grp)
+        flag = model.NewBoolVar(f"present_{grp}")
+        model.Add(count >= minimum).OnlyEnforceIf(flag)
+        model.Add(count < minimum).OnlyEnforceIf(flag.Not())
+        return flag
+
+    active_amount = sum(row[9] for row in rows_sub)
+    if op_type == "dup_omit":
+        active_amount *= 2
+
+    def constrain_average(grp: str, too_low, too_high):
+        """Convert DuckDB's DOUBLE average test to integer SUM intervals by COUNT."""
+        numerator = group_sum(grp)
+        count = group_count(grp)
+        clean_count = fixed_group_cnts.get(grp, 0) + sum(
+            row[6] == wl.target_month and _row_group_key(row, wl) == grp for row in rows_sub
+        )
+        max_sum = active_amount + fixed_group_sums.get(grp, 0)
+        values = range(max_sum + 1)
+        budget = grammar.max_edit_cost
+        for n in range(max(1, clean_count - budget), clean_count + budget + 1):
+            first = bisect_left(values, True, key=lambda total: not too_low(float(total) / n))
+            last = bisect_left(values, True, key=lambda total: too_high(float(total) / n)) - 1
+            this_count = model.NewBoolVar(f"average_count_{grp}_{n}")
+            model.Add(count == n).OnlyEnforceIf(this_count)
+            model.Add(count != n).OnlyEnforceIf(this_count.Not())
+            model.AddLinearConstraint(numerator, first, last).OnlyEnforceIf(this_count)
+
+    if wl.query_template in ("having_filtered_rev", "window_rolling_rank"):
+        minimum = max(1, wl.having_min_cnt or 1) if wl.query_template == "having_filtered_rev" else 1
+        for grp in (kpi_clean.keys() | {wl.target_group, wl.compare_group}) - {None}:
+            if grp not in group_terms:
+                continue
+            total = group_sum(grp)
+            visible = present(grp, minimum)
+            value = model.NewIntVar(0, active_amount + fixed_group_sums.get(grp, 0),
+                                    f"visible_{grp}")
+            model.Add(value == total).OnlyEnforceIf(visible)
+            model.Add(value == 0).OnlyEnforceIf(visible.Not())
+            group_terms[grp] = [value]
+
     if wl.validation_tier == "strong_subgroup":
         beta = wl.subgroup_max_rel_shift
         for grp, clean_val in kpi_clean.items():
             if wl.query_template == "store_avg_ticket":
-                s_expr = sum(group_terms.get(grp, [0]))
-                c_expr = sum(group_cnt_terms.get(grp, [0]))
-                lo = int((1.0 - beta) * clean_val)
-                hi = int((1.0 + beta) * clean_val) + 1
-                model.Add(s_expr >= lo * c_expr)
-                model.Add(s_expr <= hi * c_expr)
+                # The verifier checks the relative delta of a floating
+                # average. Convert this monotone interval per possible count.
+                limit = beta + 1e-9
+                def admissible(value):
+                    return abs(value - clean_val) / abs(clean_val) <= limit
+
+                constrain_average(grp, lambda value: value < clean_val and not admissible(value),
+                                  lambda value: value > clean_val and not admissible(value))
+                if not admissible(0):
+                    model.Add(group_count(grp) >= 1)
             else:
-                g_expr = sum(group_terms.get(grp, [0]))
-                bound = int(abs(clean_val) * beta)
-                model.Add(g_expr >= int(round(clean_val)) - bound)
-                model.Add(g_expr <= int(round(clean_val)) + bound)
+                bound = integer_subgroup_bound(clean_val, beta)
+                value = group_sum(grp)
+                model.AddLinearConstraint(value, clean_val - bound, clean_val + bound)
 
     if wl.decision_type == "threshold_ge":
         assert wl.target_group is not None and wl.threshold_cents is not None
+        target = group_sum(wl.target_group)
         if wl.query_template == "store_avg_ticket":
-            s_expr = sum(group_terms.get(wl.target_group, [0]))
-            c_expr = sum(group_cnt_terms.get(wl.target_group, [0]))
-            model.Add(c_expr >= 1)
-            model.Add(s_expr < wl.threshold_cents * c_expr if dec_clean else s_expr >= wl.threshold_cents * c_expr)
-        elif wl.query_template == "having_filtered_rev":
-            t_expr = sum(group_terms.get(wl.target_group, [0]))
-            c_expr = sum(group_cnt_terms.get(wl.target_group, [0]))
-            min_c = int(wl.having_min_cnt or 1)
-            if dec_clean:
-                b_rev = model.NewBoolVar("flip_rev")
-                b_cnt = model.NewBoolVar("flip_cnt")
-                model.Add(t_expr < wl.threshold_cents).OnlyEnforceIf(b_rev)
-                model.Add(c_expr < min_c).OnlyEnforceIf(b_cnt)
-                model.AddBoolOr([b_rev, b_cnt])
-            else:
-                model.Add(t_expr >= wl.threshold_cents)
-                model.Add(c_expr >= min_c)
+            count = group_count(wl.target_group)
+            visible = present(wl.target_group, 1)
+            threshold = wl.threshold_cents
+            constrain_average(wl.target_group, lambda value: not dec_clean and value < threshold,
+                              lambda value: dec_clean and value >= threshold)
+            if (0 >= wl.threshold_cents) == dec_clean:
+                model.Add(visible == 1)
         else:
-            t_expr = sum(group_terms.get(wl.target_group, [0]))
-            model.Add(t_expr < wl.threshold_cents if dec_clean else t_expr >= wl.threshold_cents)
+            model.Add(target < wl.threshold_cents if dec_clean else target >= wl.threshold_cents)
     elif wl.decision_type == "pairwise_rank":
         assert wl.target_group is not None and wl.compare_group is not None
-        e1 = sum(group_terms.get(wl.target_group, [0]))
-        e2 = sum(group_terms.get(wl.compare_group, [0]))
+        e1 = group_sum(wl.target_group)
+        e2 = group_sum(wl.compare_group)
         model.Add(e1 <= e2 if dec_clean else e1 > e2)
     elif wl.decision_type == "period_sign":
         assert wl.target_group is not None
-        e_t = sum(group_terms.get(wl.target_group, [0]))
-        model.Add(e_t <= 0 if dec_clean else e_t > 0)
+        target = group_sum(wl.target_group)
+        model.Add(target <= 0 if dec_clean else target > 0)
 
     model.Minimize(total_cost)
     if metrics_out is not None:
         metrics_out["model_build_sec"] = metrics_out.get("model_build_sec", 0.0) + (time.perf_counter() - build_start)
     solver = cp_model.CpSolver()
-    solver.parameters.max_time_in_seconds = max(0.05, time_budget_sec)
+    remaining = time_budget_sec if build_deadline is None else build_deadline - time.perf_counter()
+    if remaining <= 0:
+        if metrics_out is not None:
+            metrics_out["timed_out"] = True
+        return None
+    solver.parameters.max_time_in_seconds = remaining
     solver.parameters.random_seed = seed
     solver.parameters.num_workers = 1
     if metrics_out is not None:
@@ -409,8 +461,10 @@ def _solve_subproblem_cpsat(
             "status": solver.StatusName(status),
             "objective_bound": solver.BestObjectiveBound() if status in (cp_model.OPTIMAL, cp_model.FEASIBLE, cp_model.UNKNOWN) else None,
         })
+    if status == cp_model.MODEL_INVALID:
+        raise ValueError(f"{wl.workload_id}: invalid CP-SAT subproblem: {model.Validate()}")
     if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-        if metrics_out is not None and status != cp_model.INFEASIBLE:
+        if metrics_out is not None and status == cp_model.UNKNOWN:
             metrics_out["timed_out"] = True
         return None
 
@@ -485,15 +539,16 @@ def run_v2_structure_aware(
             [wl.window_start_date_key, wl.window_end_date_key],
         ).fetchall()
     ]
-    date_obj_by_key = {d[0]: d[1] for d in dates}
-    date_month_by_key = {d[0]: d[2] for d in dates}
     scd_by_store: dict[str, list[tuple[int, str]]] = {}
     for r in con.execute("SELECT version_key, store_id, tier FROM DimStoreSCD2 ORDER BY version_key").fetchall():
         scd_by_store.setdefault(str(r[1]), []).append((int(r[0]), str(r[2])))
 
-    # SQL-level aggregate baselines over clean window
-    active_months = [wl.target_month] + ([wl.prev_month] if wl.prev_month is not None else [])
-    rows_all = con.execute("""
+    # Reconciliation is window-scoped. SQL KPIs read complete calendar
+    # months, so rows outside the edit window still supply fixed KPI offsets.
+    active_months = {wl.target_month}
+    if wl.query_template in ("period_delta", "window_rolling_rank") and wl.prev_month is not None:
+        active_months.add(wl.prev_month)
+    joined_rows = con.execute("""
         SELECT f.row_id, f.store_key, s.store_id, s.region, f.date_key, d.full_date, d.calendar_month,
                f.product_key, p.category, f.sales_cents, f.store_version_key, scd.tier
         FROM FactSales f
@@ -501,103 +556,67 @@ def run_v2_structure_aware(
         JOIN DimStoreSCD2 scd ON f.store_version_key = scd.version_key
         JOIN DimDate d ON f.date_key = d.date_key
         JOIN DimProduct p ON f.product_key = p.product_key
-        WHERE f.date_key BETWEEN ? AND ?
+        WHERE f.date_key BETWEEN ? AND ? OR d.calendar_month IN (SELECT UNNEST(?))
         ORDER BY f.row_id;
-    """, [wl.window_start_date_key, wl.window_end_date_key]).fetchall()
+    """, [wl.window_start_date_key, wl.window_end_date_key, sorted(active_months)]).fetchall()
+    rows_all = [row for row in joined_rows if wl.window_start_date_key <= row[4] <= wl.window_end_date_key]
 
-    if not rows_all:
+    def no_witness() -> SearchOutcome:
+        if metrics_out is not None:
+            metrics_out["sql_prep_sec"] = time.perf_counter() - t0
         return SearchOutcome(method_label, False, [], None, None, time.perf_counter() - t0, 0, "NO_WITNESS_FOUND")
 
-    # Stage 1: Relational / Temporal Dependency Projection
-    target_groups = {wl.target_group} if wl.target_group else set()
-    if wl.compare_group:
-        target_groups.add(wl.compare_group)
+    if not rows_all or (op_type == "scd_version_split" and wl.query_template != "scd_tier_rev"):
+        return no_witness()
 
-    eligible_rows: list[tuple] = []
-    if not use_dep_proj:
-        eligible_rows = list(rows_all)
-    elif op_type == "reassign_store":
-        # Rows outside active_months never change Q(D) and always preserve global/cat balance
-        # Furthermore, for threshold_ge / period_sign when dec_clean is True (need to reduce target),
-        # only rows IN target_group (or, when dec_clean is False, rows OUTSIDE target_group) need to move!
-        for row in rows_all:
-            if int(row[6]) not in active_months:
-                continue
-            grp = _row_group_key(row, wl)
-            if wl.decision_type in ("threshold_ge", "period_sign") and wl.query_template != "store_avg_ticket":
-                if dec_clean and grp in target_groups:
-                    eligible_rows.append(row)
-                elif (not dec_clean) and grp not in target_groups:
-                    eligible_rows.append(row)
-                elif wl.query_template == "period_delta" and grp in target_groups:
-                    eligible_rows.append(row)
-            else:
-                if wl.decision_type == "pairwise_rank" and wl.validation_tier != "strong_subgroup":
-                    if grp in target_groups:
-                        eligible_rows.append(row)
-                else:
-                    eligible_rows.append(row)
+    # Keep any row that can affect either the decision or its subgroup
+    # validation. Replay can need a compensating row outside the KPI months.
+    target_groups = {grp for grp in (wl.target_group, wl.compare_group) if grp is not None}
+    eligible_rows = rows_all
+    if use_dep_proj and op_type == "reassign_store":
+        eligible_rows = [row for row in rows_all if row[6] in active_months]
+        if (wl.query_template in ("store_rev", "store_cat_rev", "store_cnt")
+                and wl.decision_type == "threshold_ge"
+                and wl.validation_tier != "strong_subgroup"
+                and not (wl.preserve_store_balance or wl.preserve_store_month_balance)):
+            eligible_rows = [
+                row for row in eligible_rows
+                if (_row_group_key(row, wl) == wl.target_group) == dec_clean
+            ]
+        elif wl.preserve_store_balance:
+            # Inactive months can compensate changes in window-wide totals.
+            eligible_rows = rows_all
+    elif use_dep_proj and op_type == "date_shift":
+        shiftable_dates = {
+            dk for dk, day, month in dates
+            if any(other_month != month and abs((other_day - day).days) <= grammar.max_date_shift_days
+                   for _, other_day, other_month in dates)
+        }
+        eligible_rows = [row for row in rows_all if row[4] in shiftable_dates]
+    elif use_dep_proj and op_type == "scd_version_split":
+        eligible_rows = [
+            row for row in rows_all
+            if row[6] == wl.target_month and len(scd_by_store.get(str(row[2]), ())) > 1
+        ]
 
-    elif op_type == "date_shift":
-        # Prune any row whose valid date-shift neighborhood cannot cross a month boundary
-        shiftable_dks: set[int] = set()
-        for dk1, d1, m1 in dates:
-            if any(
-                abs((d2 - d1).days) <= grammar.max_date_shift_days and m2 != m1
-                for dk2, d2, m2 in dates
-            ):
-                shiftable_dks.add(dk1)
-        for row in rows_all:
-            if int(row[4]) in shiftable_dks:
-                if wl.decision_type == "pairwise_rank" and wl.validation_tier == "strong_subgroup":
-                    eligible_rows.append(row)
-                elif _row_group_key(row, wl) in target_groups:
-                    eligible_rows.append(row)
-
-    elif op_type == "dup_omit":
-        # Only active_months rows affect Q(D); for non-target groups, only rows matching or near target amounts help
-        eligible_rows = [row for row in rows_all if int(row[6]) in active_months]
-
-    elif op_type == "scd_version_split":
-        # Only rows in active target_month whose store_id has >1 SCD2 version and (for threshold) belong to target tier
-        for row in rows_all:
-            if int(row[6]) != wl.target_month:
-                continue
-            if len(scd_by_store.get(str(row[2]), [])) <= 1:
-                continue
-            grp = _row_group_key(row, wl)
-            if wl.decision_type == "threshold_ge":
-                if dec_clean and grp in target_groups:
-                    eligible_rows.append(row)
-                elif (not dec_clean) and grp not in target_groups:
-                    eligible_rows.append(row)
-            else:
-                eligible_rows.append(row)
-
-    # Stage 2: Exact Capacity & Margin Bound Pruning
-    if use_cap_prune and wl.decision_type == "threshold_ge" and wl.query_template == "store_rev" and wl.target_group:
-        t_clean = kpi_clean.get(wl.target_group, 0.0)
-        assert wl.threshold_cents is not None
-        if dec_clean:
-            req_shift = t_clean - wl.threshold_cents + 1
-            donor_amts = sorted(
-                [int(r[9]) for r in eligible_rows if _row_group_key(r, wl) == wl.target_group],
-                reverse=True,
-            )
-            max_out = sum(donor_amts[: grammar.max_edit_cost])
-            if max_out < req_shift:
-                if metrics_out is not None:
-                    metrics_out["sql_prep_sec"] = time.perf_counter() - t0
-                return SearchOutcome(method_label, False, [], None, None, time.perf_counter() - t0, 0, "NO_WITNESS_FOUND")
-            if wl.validation_tier == "strong_subgroup":
-                beta = wl.subgroup_max_rel_shift
-                total_headroom = sum(
-                    int(abs(v) * beta) for g, v in kpi_clean.items() if g != wl.target_group
-                )
-                if min(int(abs(t_clean) * beta), total_headroom) < req_shift:
-                    if metrics_out is not None:
-                        metrics_out["sql_prep_sec"] = time.perf_counter() - t0
-                    return SearchOutcome(method_label, False, [], None, None, time.perf_counter() - t0, 0, "NO_WITNESS_FOUND")
+    # A downward target-month revenue flip must remove enough original
+    # target revenue. It need not transfer that revenue to another store
+    # in the same month, and new groups need not have a clean KPI bound.
+    if (use_cap_prune and dec_clean and wl.decision_type == "threshold_ge"
+            and wl.query_template == "store_rev"):
+        assert wl.target_group is not None and wl.threshold_cents is not None
+        target = kpi_clean.get(wl.target_group, 0)
+        required = target - wl.threshold_cents + 1
+        donors = sorted(
+            (row[9] for row in eligible_rows
+             if row[6] == wl.target_month and _row_group_key(row, wl) == wl.target_group),
+            reverse=True,
+        )
+        capacity = sum(donors[:grammar.max_edit_cost])
+        if wl.validation_tier == "strong_subgroup":
+            capacity = min(capacity, integer_subgroup_bound(target, wl.subgroup_max_rel_shift))
+        if capacity < required:
+            return no_witness()
 
     # Stage 3: Margin-Ranked Progressive Subproblem Solving
     def _rank_key(row: tuple) -> float:
@@ -690,14 +709,15 @@ def run_v2_structure_aware(
     full_cat_sums: dict[str, int] = {}
     full_global_sum = 0
     full_global_cnt = len(rows_all)
-    for row in rows_all:
+    for row in joined_rows:
         amt = int(row[9])
         cat = str(row[8])
         c_month = int(row[6])
         sid = str(row[2])
         grp = str(row[11]) if wl.query_template == "scd_tier_rev" else (f"{sid}|{cat}" if wl.query_template == "store_cat_rev" else sid)
-        full_global_sum += amt
-        full_cat_sums[cat] = full_cat_sums.get(cat, 0) + amt
+        if wl.window_start_date_key <= row[4] <= wl.window_end_date_key:
+            full_global_sum += amt
+            full_cat_sums[cat] = full_cat_sums.get(cat, 0) + amt
         if wl.query_template == "store_cnt":
             if c_month == wl.target_month:
                 full_group_sums[grp] = full_group_sums.get(grp, 0) + 1
@@ -713,6 +733,8 @@ def run_v2_structure_aware(
         elif wl.query_template == "window_rolling_rank":
             if c_month == wl.target_month or (wl.prev_month is not None and c_month == wl.prev_month):
                 full_group_sums[grp] = full_group_sums.get(grp, 0) + amt
+            if c_month == wl.target_month:
+                full_group_cnts[grp] = full_group_cnts.get(grp, 0) + 1
         else:
             if c_month == wl.target_month:
                 full_group_sums[grp] = full_group_sums.get(grp, 0) + amt
@@ -727,7 +749,6 @@ def run_v2_structure_aware(
             return SearchOutcome(method_label, False, [], None, None, time.perf_counter() - t0, eval_count, "TIMEOUT")
 
         sub_rows = ranked_pool[:w_sz] if idx_w < len(window_sizes) - 1 else eligible_rows
-        sub_ids = {int(r[0]) for r in sub_rows}
 
         # Compute exact fixed residuals for rows NOT in sub_rows
         fixed_group_sums = dict(full_group_sums)
@@ -759,6 +780,8 @@ def run_v2_structure_aware(
             elif wl.query_template == "window_rolling_rank":
                 if c_month == wl.target_month or (wl.prev_month is not None and c_month == wl.prev_month):
                     fixed_group_sums[grp] -= amt
+                if c_month == wl.target_month:
+                    fixed_group_cnts[grp] -= 1
             else:
                 if c_month == wl.target_month:
                     fixed_group_sums[grp] -= amt

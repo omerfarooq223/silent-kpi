@@ -178,3 +178,30 @@ The runner checks that the planned prefix sizes and projected row counts match
 within pairs. It writes the run-level CSV and summary JSON to
 \`research/experiments/manifests/\`. Re-running it replaces those two outputs with
 the newly measured timings.
+
+## ACI revision checks
+
+The archived performance manifests describe the original solver. Use [v1.0.1](https://github.com/omerfarooq223/silent-kpi/releases/tag/v1.0.1) to rerun those timing comparisons. The published ACI revision records are:
+
+- [Exhaustive small-instance audit](research/experiments/manifests/aci_small_witness_audit.json).
+- [Held-out release-control comparison](research/experiments/manifests/aci_heldout_controls.json) and its [protocol](research/experiments/aci_heldout_protocol.md).
+- [Authorized-posting follow-up](research/experiments/manifests/aci_authorized_posting.json) and its [protocol](research/experiments/aci_authorized_posting_protocol.md).
+
+After installing the pinned dependencies with `uv sync --locked`, check the revised single-operator V2, its DuckDB verifier and the held-out controls with:
+
+```sh
+uv run --no-sync python -m research.experiments.run_small_witness_audit --output /tmp/aci-small-audit.json
+uv run --no-sync python -m research.experiments.recheck_saved_witnesses
+uv run --no-sync python -m research.experiments.run_aci_heldout_controls --output /tmp/aci-heldout-controls.json
+```
+
+The held-out runner reads February through September 2026 `yellow_tripdata_2026-MM.parquet` and `pp-2026.csv` from `research/data/heldout_controls/`. Use the [NYC TLC trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) and the [Land Registry yearly CSV](https://www.gov.uk/government/statistical-data-sets/price-paid-data-yearly-file). The Land Registry file is updated by the provider, so verify every input against the SHA-256 values in the held-out manifest. See [the study protocol](research/experiments/aci_heldout_protocol.md) for the sample, controls, deadlines, and interpretation. Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0.
+
+### Authorized posting corrections
+
+The [follow-up protocol](research/experiments/aci_authorized_posting_protocol.md) compares the frozen reference with a reference adjusted by a trusted, release-scoped approval list. Place the official `pp-2024.csv` and October 2026 `yellow_tripdata_2026-10.parquet` in `research/data/authorized_controls/`. The runner also reads the September 2026 taxi file from the prior study as context for the October window. The follow-up manifest records all input hashes, individual search outcomes, and guard signals.
+
+```sh
+uv run --no-sync python -m research.experiments.run_aci_authorized_posting --output /tmp/aci-authorized-posting.json
+uv run --no-sync python -m pytest -q research/method/test_approved_posting_control.py
+```

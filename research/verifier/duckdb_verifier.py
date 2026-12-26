@@ -12,6 +12,7 @@ from research.workloads.specs import (
     eval_decision,
     eval_kpi_sql,
     eval_reconciliation_sql,
+    integer_subgroup_bound,
 )
 
 
@@ -91,10 +92,12 @@ def verify_edits_duckdb(
                     return VerificationResult(False, "duplicate_row_edit", cost, dec_clean, None, 0, None, None)
                 touched_rows.add(e.row_id)
                 row = clean_con.execute(
-                    "SELECT store_key FROM cand.FactSales WHERE row_id = ?", [e.row_id]
+                    "SELECT store_key, date_key FROM cand.FactSales WHERE row_id = ?", [e.row_id]
                 ).fetchone()
                 if row is None or int(row[0]) == int(e.new_store_key):
                     return VerificationResult(False, "noop_or_missing_row", cost, dec_clean, None, 0, None, None)
+                if not window_start <= row[1] <= window_end:
+                    return VerificationResult(False, "reassign_outside_workload_window", cost, dec_clean, None, 0, None, None)
                 if grammar.same_region_only:
                     regs = clean_con.execute(
                         "SELECT s1.region, s2.region FROM cand.DimStore s1, cand.DimStore s2 WHERE s1.store_key = ? AND s2.store_key = ?",
@@ -153,6 +156,7 @@ def verify_edits_duckdb(
                     "INSERT INTO cand.FactSales VALUES (?, ?, ?, ?, ?, ?, ?)",
                     [next_row_id, *dup_row],
                 )
+                touched_rows.add(next_row_id)
                 next_row_id += 1
 
             elif e.op_type == "scd_version_split":
@@ -161,7 +165,7 @@ def verify_edits_duckdb(
                     return VerificationResult(False, "duplicate_row_edit", cost, dec_clean, None, 0, None, None)
                 touched_rows.add(e.row_id)
                 cur = clean_con.execute("""
-                    SELECT f.store_version_key, s1.store_id, s2.store_id
+                    SELECT f.store_version_key, s1.store_id, s2.store_id, f.date_key
                     FROM cand.FactSales f
                     JOIN cand.DimStoreSCD2 s1 ON f.store_version_key = s1.version_key
                     LEFT JOIN cand.DimStoreSCD2 s2 ON s2.version_key = ?
@@ -169,10 +173,19 @@ def verify_edits_duckdb(
                 """, [int(e.new_version_key), int(e.row_id)]).fetchone()
                 if cur is None or cur[2] is None or cur[1] != cur[2] or int(cur[0]) == int(e.new_version_key):
                     return VerificationResult(False, "invalid_scd_version_split", cost, dec_clean, None, 0, None, None)
+                if not window_start <= cur[3] <= window_end:
+                    return VerificationResult(False, "scd_split_outside_workload_window", cost, dec_clean, None, 0, None, None)
                 clean_con.execute(
                     "UPDATE cand.FactSales SET store_version_key = ? WHERE row_id = ?",
                     [int(e.new_version_key), int(e.row_id)],
                 )
+
+        clean_count, edited_count = clean_con.execute("""
+            SELECT (SELECT COUNT(*) FROM main.FactSales),
+                   (SELECT COUNT(*) FROM cand.FactSales)
+        """).fetchone()
+        if edited_count != clean_count:
+            return VerificationResult(False, "fact_count_mismatch", cost, dec_clean, None, 0, None, None)
 
         # (ii) Check validation suite V(D') in SQL
         v_fail = _check_validations_sql(clean_con, wl, kpi_clean)
@@ -206,18 +219,13 @@ def verify_edits_duckdb(
                     None,
                 )
             if wl.preserve_category_balance:
-                for k, v in h_clean.items():
-                    if k.startswith("cat_sum::") and abs(h_pert.get(k, 0) - v) > wl.eta_cents:
-                        return VerificationResult(
-                            False,
-                            f"category_balance_failed:{k}",
-                            cost,
-                            dec_clean,
-                            None,
-                            abs(h_pert.get(k, 0) - v),
-                            None,
-                            None,
-                        )
+                for k in sorted(h_clean.keys() | h_pert.keys()):
+                    if not k.startswith("cat_sum::"):
+                        continue
+                    difference = abs(h_pert.get(k, 0) - h_clean.get(k, 0))
+                    if difference > wl.eta_cents:
+                        return VerificationResult(False, f"category_balance_failed:{k}", cost, dec_clean, None, difference, None, None)
+                    max_sum_diff = max(max_sum_diff, difference)
             if wl.preserve_store_balance or wl.preserve_store_month_balance:
                 for k in sorted(h_clean.keys() | h_pert.keys()):
                     kind = k.split("::", 1)[0]
@@ -303,8 +311,11 @@ def _check_validations_sql(
         # Subgroup semantic assertion: no store KPI deviates by more than subgroup_max_rel_shift
         kpi_pert = eval_kpi_sql(con, wl, schema_prefix="cand")
         for grp, clean_v in kpi_clean.items():
-            pert_v = kpi_pert.get(grp, 0.0)
-            if abs(clean_v) > 1e-9:
+            pert_v = kpi_pert.get(grp, 0)
+            if isinstance(clean_v, int):
+                if abs(pert_v - clean_v) > integer_subgroup_bound(clean_v, wl.subgroup_max_rel_shift):
+                    return f"validation_subgroup_shift:{grp}"
+            elif abs(clean_v) > 1e-9:
                 rel = abs(pert_v - clean_v) / abs(clean_v)
                 if rel > wl.subgroup_max_rel_shift + 1e-9:
                     return f"validation_subgroup_shift:{grp}:{rel:.3f}"
