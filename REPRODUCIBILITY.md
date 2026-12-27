@@ -181,7 +181,7 @@ the newly measured timings.
 
 ## ACI revision checks
 
-The archived performance manifests describe the original solver. Use [v1.0.1](https://github.com/omerfarooq223/silent-kpi/releases/tag/v1.0.1) to rerun those timing comparisons. The published ACI revision records are:
+The archived performance manifests describe the original solver. Use [commit `bb8c015`](https://github.com/omerfarooq223/silent-kpi/tree/bb8c015ba42f0069a3136eae5377cd4f3a34df13) to rerun those timing comparisons. The published ACI revision records are:
 
 - [Exhaustive small-instance audit](research/experiments/manifests/aci_small_witness_audit.json).
 - [Held-out release-control comparison](research/experiments/manifests/aci_heldout_controls.json) and its [protocol](research/experiments/aci_heldout_protocol.md).
